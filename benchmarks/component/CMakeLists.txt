@@ -1,0 +1,7 @@
+add_subdirectory(rag_vector_search)
+add_subdirectory(rag_embedding)
+add_subdirectory(tool_wasm_sandbox)
+add_subdirectory(tool_python_sim)
+add_subdirectory(orchestration_mcts)
+add_subdirectory(orchestration_prompt)
+add_subdirectory(edge_voice)

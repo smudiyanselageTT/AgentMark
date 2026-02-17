@@ -1,0 +1,8 @@
+{
+  "benchmark": "micro.quantized_gemm",
+  "version": "1.0.0",
+  "verification": {
+    "result_sum": 33554432,
+    "result_xor_fold": 0
+  }
+}

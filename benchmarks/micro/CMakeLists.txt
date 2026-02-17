@@ -1,0 +1,10 @@
+# Noop benchmark (Phase 1)
+add_executable(bench_noop noop/main.cpp)
+target_link_libraries(bench_noop PRIVATE agentmark_common)
+target_include_directories(bench_noop PRIVATE ${CMAKE_SOURCE_DIR}/benchmarks/common/include)
+
+add_subdirectory(json_parse)
+add_subdirectory(tokenizer)
+add_subdirectory(regex_extract)
+add_subdirectory(quantized_gemm)
+add_subdirectory(composite)

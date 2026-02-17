@@ -1,0 +1,3 @@
+add_subdirectory(research_assistant)
+add_subdirectory(autonomous_coder)
+add_subdirectory(edge_voice_agent)

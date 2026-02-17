@@ -1,0 +1,8 @@
+{
+  "benchmark": "micro.regex_extract",
+  "version": "1.0.0",
+  "verification": {
+    "total_captured_bytes": 995240,
+    "match_count_per_pattern": [17772, 17773, 17773, 17772, 17772, 17772, 0, 17772, 17773, 35544]
+  }
+}

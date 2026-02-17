@@ -1,0 +1,8 @@
+{
+  "benchmark": "component.orchestration_mcts",
+  "version": "1.0.0",
+  "verification": {
+    "total_nodes_expanded": 90000,
+    "best_path": [0, 4, 17, 70, 283, 1136, 4545, 18182, 72731]
+  }
+}

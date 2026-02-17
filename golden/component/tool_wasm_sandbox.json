@@ -1,0 +1,1 @@
+{"benchmark":"component.tool_wasm_sandbox","version":"1.0.0","verification":{"output_sum":42000,"roundtrip_count":1000}}

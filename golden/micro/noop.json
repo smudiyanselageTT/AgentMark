@@ -1,0 +1,9 @@
+{
+  "benchmark": "micro.noop",
+  "version": "1.0.0",
+  "verification": {
+    "constant": 42,
+    "success": true,
+    "shape": [1, 1]
+  }
+}

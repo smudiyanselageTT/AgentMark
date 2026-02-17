@@ -1,0 +1,27 @@
+# Build
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# AgentMark generated / local
+*.log
+agentmark_publish/
+e2e_results.json
+e2e_run_results.json
+
+# Optional: downloaded models (keep script, ignore large binaries)
+data/models/downloaded/
