@@ -5,7 +5,7 @@ A CPU benchmark suite for AI agent workloads. AgentMark measures the CPU's abili
 ## Tiers
 
 - **Micro-benchmarks**: Tokenizer stress, JSON parse, regex extraction, quantized GEMM, composite pipeline.
-- **Component workloads**: RAG vector search (HNSW), RAG embedding (mock), tool sandbox (process worker or optional WAMR), data-ops simulation, MCTS planner, prompt templating, edge voice (FFT + keyword).
+- **Component workloads**: RAG vector search (HNSW), RAG embedding (mock), tool sandbox (WAMR in-process when built, else process worker), data-ops simulation, MCTS planner, prompt templating, edge voice (FFT + keyword).
 - **E2E personas**: Research Assistant (chunk + embed + index + query), Autonomous Coder (MCTS + sandbox loop), Edge Voice Agent (FFT + keyword).
 
 ## Requirements
@@ -76,6 +76,30 @@ The RAG embedding benchmark uses deterministic mock embeddings by default. To us
   ```bash
   python3 agentmark.py publish --result build/results.json --output build/publish_dir
   ```
+- **Update goldens** (after intentional benchmark or data changes):
+  ```bash
+  python3 agentmark.py update-golden --skip-integrity
+  ```
+- **Compare to baseline** (fail if current run regresses by more than threshold):
+  ```bash
+  python3 agentmark.py compare --baseline baseline_results.json --current build/results.json --threshold 0.10
+  ```
+
+When WAMR is built (default), the harness runs the in-process WAMR benchmark for the tool sandbox; otherwise it runs the process-based worker.
+
+## CI
+
+CI runs on push and pull requests to `main`/`master`: it generates data, builds the project, runs CTest, runs all benchmarks with verification, and runs the harness and E2E tests. See [.github/workflows/ci.yml](.github/workflows/ci.yml).
+
+## Development and testing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a benchmark, update goldens, and run tests. Quick test commands:
+
+```bash
+python3 -m unittest tests.test_harness -v
+python3 -m unittest tests.test_e2e.TestE2ERunOnly -v   # after build
+cd build && ctest --output-on-failure
+```
 
 ## Verification
 

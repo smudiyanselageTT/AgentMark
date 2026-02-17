@@ -49,9 +49,15 @@ BENCHMARK_SUBPATHS = {
 }
 
 def get_executable_path(build_dir: Path, tier: str, name: str) -> Path:
-    """Resolve benchmark executable path. tier is micro/component/e2e."""
+    """Resolve benchmark executable path. tier is micro/component/e2e.
+    For bench_tool_wasm_sandbox, prefer bench_tool_wasm_sandbox_wamr when present."""
     base = build_dir / "benchmarks" / tier
     sub = BENCHMARK_SUBPATHS.get(name)
     if sub:
-        return base / sub / name
+        path = base / sub / name
+        if name == "bench_tool_wasm_sandbox":
+            wamr_path = base / sub / "bench_tool_wasm_sandbox_wamr"
+            if wamr_path.exists():
+                return wamr_path
+        return path
     return base / name

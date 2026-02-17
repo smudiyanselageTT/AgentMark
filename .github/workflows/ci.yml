@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  data:
+    name: Generate data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Generate benchmark data
+        run: |
+          python3 data/generators/gen_json_payload.py
+          python3 data/generators/gen_vocab.py
+          python3 data/generators/gen_tokenizer_input.py
+          python3 data/generators/gen_model_output.py
+          python3 data/generators/gen_documents.py
+      - name: Upload data
+        uses: actions/upload-artifact@v4
+        with:
+          name: agentmark-data
+          path: |
+            data/json/
+            data/vocab/
+            data/documents/
+
+  build-and-run:
+    name: Build, run benchmarks, and test
+    runs-on: ubuntu-latest
+    needs: data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Download data
+        uses: actions/download-artifact@v4
+        with:
+          name: agentmark-data
+      - name: Run harness unit tests
+        run: python3 -m unittest tests.test_harness -v
+      - name: Configure and build
+        run: |
+          mkdir -p build
+          cd build
+          cmake .. -DCMAKE_BUILD_TYPE=Release
+          cmake --build . --config Release
+          ctest --output-on-failure
+      - name: Run benchmarks
+        run: |
+          python3 agentmark.py run --skip-integrity --report build/results.json --timeout 300
+      - name: Check all passed
+        run: |
+          python3 -c "
+          import json
+          with open('build/results.json') as f:
+            d = json.load(f)
+          s = d.get('summary', {})
+          total = s.get('total', 0)
+          passed = s.get('passed', 0)
+          assert total > 0, 'No benchmarks ran'
+          assert passed == total, f'Expected {total} passed, got {passed}'
+          "
+      - name: Run E2E run-only test
+        run: python3 -m unittest tests.test_e2e.TestE2ERunOnly -v
+      - name: Compare to baseline (optional)
+        run: |
+          if [ -f baseline_results.json ]; then
+            python3 agentmark.py compare --baseline baseline_results.json --current build/results.json --threshold 0.10
+          else
+            echo "No baseline_results.json; skipping regression check."
+          fi
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: build/results.json

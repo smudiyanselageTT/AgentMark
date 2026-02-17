@@ -192,6 +192,115 @@ def cmd_run_all(args):
     return cmd_run(args)
 
 
+def _compare_results(baseline_path: Path, current_path: Path, threshold: float) -> tuple[bool, list[str]]:
+    """Compare current results to baseline. Returns (ok, messages). ok is False if any benchmark regressed beyond threshold."""
+    import json
+    baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+    current = json.loads(current_path.read_text(encoding="utf-8"))
+    by_name = {}
+    for b in baseline.get("benchmarks", []):
+        name = b.get("benchmark")
+        if name:
+            timing = b.get("timing") or {}
+            wall = timing.get("median_wall_ms") or timing.get("wall_clock_ms")
+            if wall is not None:
+                by_name[name] = {"baseline_ms": float(wall)}
+    messages = []
+    regressed = False
+    for b in current.get("benchmarks", []):
+        name = b.get("benchmark")
+        if not name:
+            continue
+        timing = b.get("timing") or {}
+        wall = timing.get("median_wall_ms") or timing.get("wall_clock_ms")
+        if wall is None:
+            continue
+        current_ms = float(wall)
+        if name not in by_name:
+            messages.append(f"  {name}: no baseline (current {current_ms:.2f} ms)")
+            continue
+        base_ms = by_name[name]["baseline_ms"]
+        if base_ms <= 0:
+            continue
+        ratio = current_ms / base_ms
+        pct = (ratio - 1.0) * 100.0
+        if ratio > 1.0 + threshold:
+            regressed = True
+            messages.append(f"  {name}: REGRESSION {current_ms:.2f} ms vs {base_ms:.2f} ms ({pct:+.1f}%)")
+        else:
+            messages.append(f"  {name}: {current_ms:.2f} ms vs {base_ms:.2f} ms ({pct:+.1f}%)")
+    return not regressed, messages
+
+
+def cmd_compare(args):
+    """Compare current result JSON to a baseline; exit non-zero if regression exceeds threshold."""
+    baseline_path = Path(args.baseline)
+    current_path = Path(args.current)
+    threshold = float(args.threshold)
+    if not baseline_path.exists():
+        print(f"Baseline file not found: {baseline_path}")
+        return 1
+    if not current_path.exists():
+        print(f"Current result file not found: {current_path}")
+        return 1
+    ok, messages = _compare_results(baseline_path, current_path, threshold)
+    print("Comparison (current vs baseline):")
+    for m in messages:
+        print(m)
+    if not ok:
+        print(f"\nRegression(s) exceed threshold {threshold * 100:.0f}%.")
+        return 1
+    print("\nNo regression.")
+    return 0
+
+
+def cmd_update_golden(args):
+    """Run each benchmark once and write current verification output to golden files."""
+    build_dir = Path(args.build_dir) if args.build_dir else BUILD_DIR
+    skip_integrity = getattr(args, "skip_integrity", False)
+    if not skip_integrity:
+        ok, errs = verify_integrity()
+        if not ok:
+            print("Source integrity check failed. Run 'seal' or use --skip-integrity.")
+            for e in errs:
+                print("  ", e)
+            return 1
+    import json
+    updated = 0
+    for tier, names in BENCHMARKS.items():
+        for name in names:
+            exe = get_executable_path(build_dir, tier, name)
+            if not exe.exists():
+                print(f"Skip (not built): {name}")
+                continue
+            success, stdout, stderr, _ = run_benchmark(
+                exe, timeout_seconds=args.timeout, cwd=ROOT
+            )
+            result = parse_result_line(stdout)
+            if not result:
+                print(f"Skip (no JSON): {name}")
+                if stderr:
+                    print(stderr, file=sys.stderr)
+                continue
+            bench_id = name.replace("bench_", "")
+            gold_path = golden_path(tier, bench_id)
+            verification = result.get("verification")
+            if not verification:
+                print(f"Skip (no verification): {name}")
+                continue
+            gold_path.parent.mkdir(parents=True, exist_ok=True)
+            gold_data = {
+                "benchmark": result.get("benchmark", f"{tier}.{bench_id}"),
+                "version": result.get("version", "1.0.0"),
+                "verification": verification,
+            }
+            gold_path.write_text(json.dumps(gold_data, indent=2), encoding="utf-8")
+            print(f"Updated: {gold_path}")
+            updated += 1
+    print(f"Updated {updated} golden file(s). Commit the changes if intentional.")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(prog="agentmark", description="AgentMark benchmark harness")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -237,6 +346,18 @@ def main():
     p_all.add_argument("--warmup", type=int, default=0)
     p_all.set_defaults(func=cmd_run_all)
 
+    # compare
+    p_compare = sub.add_parser("compare", help="Compare current results to baseline; fail if regression exceeds threshold")
+    p_compare.add_argument("--baseline", required=True, help="Path to baseline results JSON")
+    p_compare.add_argument("--current", required=True, help="Path to current results JSON")
+    p_compare.add_argument("--threshold", type=float, default=0.10, help="Regression threshold (fraction, e.g. 0.10 = 10%%)")
+    p_compare.set_defaults(func=cmd_compare)
+    # update-golden
+    p_golden = sub.add_parser("update-golden", help="Run benchmarks and write verification output to golden files")
+    p_golden.add_argument("--build-dir", default="")
+    p_golden.add_argument("--timeout", type=int, default=300)
+    p_golden.add_argument("--skip-integrity", action="store_true", help="Skip source integrity check")
+    p_golden.set_defaults(func=cmd_update_golden)
     # publish
     p_pub = sub.add_parser("publish", help="Package results + machine info + source SHA for upload")
     p_pub.add_argument("--result", default="", help="Path to result JSON (from run --report)")
