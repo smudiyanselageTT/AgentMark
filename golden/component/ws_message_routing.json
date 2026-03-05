@@ -1,0 +1,9 @@
+{
+  "benchmark": "component.ws_message_routing",
+  "version": "1.0.0",
+  "verification": {
+    "total_dispatched": 100000,
+    "session_hit_count": 100000,
+    "routing_checksum": 3589304216
+  }
+}

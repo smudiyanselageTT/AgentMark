@@ -19,6 +19,9 @@ BENCHMARKS = {
         "bench_regex_extract",
         "bench_quantized_gemm",
         "bench_composite",
+        "bench_toolcall_xml_parse",
+        "bench_message_chunking",
+        "bench_crypto_aead",
     ],
     "component": [
         "bench_rag_vector_search",
@@ -28,11 +31,21 @@ BENCHMARKS = {
         "bench_orchestration_mcts",
         "bench_orchestration_prompt",
         "bench_edge_voice",
+        "bench_env_simulation",
+        "bench_replay_sum_tree",
+        "bench_rollout_ipc",
+        "bench_advantage_gae",
+        "bench_memory_sqlite",
+        "bench_provider_roundtrip",
+        "bench_ws_message_routing",
+        "bench_session_lifecycle",
     ],
     "e2e": [
         "bench_research_assistant",
         "bench_autonomous_coder",
         "bench_edge_voice_agent",
+        "bench_agent_turn",
+        "bench_cold_start",
     ],
 }
 

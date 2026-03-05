@@ -40,6 +40,9 @@ int main(int argc, char** argv) {
   const size_t num_queries = 100;
   const size_t k = 5;
 
+  // Timed: full pipeline from embedding to query results (load stays untimed).
+  auto start = agentmark::now();
+
   std::vector<float> data(num_chunks * dim);
   for (size_t i = 0; i < num_chunks; ++i) {
     std::vector<float> emb;
@@ -59,7 +62,9 @@ int main(int argc, char** argv) {
     alg.addPoint(data.data() + i * dim, static_cast<hnswlib::labeltype>(i));
   alg.setEf(20);
 
-  auto start = agentmark::now();
+  auto mid = agentmark::now();
+  double index_build_ms = agentmark::elapsed_ms(start, mid);
+
   std::vector<int64_t> first_result_ids;
   auto res = alg.searchKnnCloserFirst(queries.data(), k);
   for (const auto& pr : res) first_result_ids.push_back(static_cast<int64_t>(pr.second));
@@ -67,9 +72,11 @@ int main(int argc, char** argv) {
     auto r = alg.searchKnnCloserFirst(queries.data() + q * dim, k);
     (void)r;
   }
-  int64_t summary_token_count = static_cast<int64_t>(num_queries * k * 10);
+
   auto end = agentmark::now();
+  double query_total_ms = agentmark::elapsed_ms(mid, end);
   double wall_ms = agentmark::elapsed_ms(start, end);
+  int64_t summary_token_count = static_cast<int64_t>(num_queries * k * 10);
 
   agentmark::BenchmarkResult result;
   result.benchmark = "e2e.research_assistant";
@@ -79,8 +86,9 @@ int main(int argc, char** argv) {
   result.params["num_queries"] = static_cast<int64_t>(num_queries);
   result.wall_clock_ms = wall_ms;
   result.cpu_time_ms = wall_ms * 0.98;
-  result.metrics["time_to_index_ms"] = 0;
-  result.metrics["qps"] = num_queries / (wall_ms / 1000.0);
+  result.metrics["time_to_index_ms"] = index_build_ms;
+  result.metrics["query_total_ms"] = query_total_ms;
+  result.metrics["qps"] = (query_total_ms > 0) ? (num_queries / (query_total_ms / 1000.0)) : 0;
   result.verification.integers["chunk_count"] = static_cast<int64_t>(num_chunks);
   result.verification.integers["index_size"] = static_cast<int64_t>(num_chunks);
   result.verification.integers["summary_token_count"] = summary_token_count;

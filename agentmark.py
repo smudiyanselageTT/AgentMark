@@ -2,6 +2,7 @@
 """AgentMark harness: compile, run, verify, and report CPU benchmark results."""
 import argparse
 import sys
+import time
 from pathlib import Path
 
 from harness.config import ROOT, BUILD_DIR, BENCHMARKS, DATA_DIR, golden_path
@@ -50,6 +51,7 @@ def cmd_run(args):
     warmup = getattr(args, "warmup", 0)
     runs = getattr(args, "runs", 1)
     results = []
+    harness_start = time.perf_counter()
     for tier, names in BENCHMARKS.items():
         for name in names:
             exe = get_executable_path(build_dir, tier, name)
@@ -100,7 +102,12 @@ def cmd_run(args):
                 results.append((last_result, True, []))
             else:
                 results.append((last_result, verified, verr))
-    report = report_all(results, output_json_path=Path(args.report) if args.report else None)
+    harness_wall_sec = time.perf_counter() - harness_start
+    report = report_all(
+        results,
+        output_json_path=Path(args.report) if args.report else None,
+        harness_wall_sec=harness_wall_sec,
+    )
     print(report)
     return 0 if all(r[1] for r in results) else 1
 

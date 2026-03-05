@@ -1,0 +1,8 @@
+{
+  "benchmark": "component.memory_sqlite",
+  "version": "1.0.0",
+  "verification": {
+    "final_row_count": 1000,
+    "recall_checksum": 9938
+  }
+}

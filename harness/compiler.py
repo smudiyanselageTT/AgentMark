@@ -43,9 +43,22 @@ BENCHMARK_SUBPATHS = {
     "bench_orchestration_mcts": "orchestration_mcts",
     "bench_orchestration_prompt": "orchestration_prompt",
     "bench_edge_voice": "edge_voice",
+    "bench_env_simulation": "env_simulation",
+    "bench_replay_sum_tree": "replay_sum_tree",
+    "bench_rollout_ipc": "rollout_ipc",
+    "bench_advantage_gae": "advantage_gae",
     "bench_research_assistant": "research_assistant",
     "bench_autonomous_coder": "autonomous_coder",
     "bench_edge_voice_agent": "edge_voice_agent",
+    "bench_toolcall_xml_parse": "toolcall_xml_parse",
+    "bench_message_chunking": "message_chunking",
+    "bench_crypto_aead": "crypto_aead",
+    "bench_memory_sqlite": "memory_sqlite",
+    "bench_provider_roundtrip": "provider_roundtrip",
+    "bench_ws_message_routing": "ws_message_routing",
+    "bench_session_lifecycle": "session_lifecycle",
+    "bench_agent_turn": "agent_turn",
+    "bench_cold_start": "cold_start",
 }
 
 def get_executable_path(build_dir: Path, tier: str, name: str) -> Path:

@@ -39,9 +39,22 @@ BENCHMARK_WEIGHTS = {
     "component.orchestration_mcts": 0.05,
     "component.orchestration_prompt": 0.05,
     "component.edge_voice": 0.05,
+    "component.env_simulation": 0.04,
+    "component.replay_sum_tree": 0.04,
+    "component.rollout_ipc": 0.04,
+    "component.advantage_gae": 0.04,
     "e2e.research_assistant": 0.02,
     "e2e.autonomous_coder": 0.02,
     "e2e.edge_voice_agent": 0.02,
+    "micro.toolcall_xml_parse": 0.02,
+    "micro.message_chunking": 0.02,
+    "micro.crypto_aead": 0.02,
+    "component.memory_sqlite": 0.02,
+    "component.provider_roundtrip": 0.02,
+    "component.ws_message_routing": 0.02,
+    "component.session_lifecycle": 0.02,
+    "e2e.agent_turn": 0.02,
+    "e2e.cold_start": 0.02,
 }
 
 
@@ -60,8 +73,35 @@ def _normalized_score(result: dict) -> float:
         return min(1.0, (metrics["qps"] or 0) / 20000.0)
     if "throughput_mb_per_sec" in metrics:
         return min(1.0, (metrics["throughput_mb_per_sec"] or 0) / 500.0)
+    if "ipc_throughput_mb_per_sec" in metrics:
+        return min(1.0, (metrics["ipc_throughput_mb_per_sec"] or 0) / 500.0)
     if "gflops" in metrics:
         return min(1.0, (metrics["gflops"] or 0) / 10.0)
+    if "env_steps_per_sec" in metrics:
+        return min(1.0, (metrics["env_steps_per_sec"] or 0) / 500000.0)
+    if "samples_per_sec" in metrics:
+        return min(1.0, (metrics["samples_per_sec"] or 0) / 200000.0)
+    lat_us = metrics.get("sampling_latency_us")
+    if lat_us is not None and lat_us > 0:
+        return min(1.0, 100.0 / (lat_us or 1.0))
+    if "gae_computation_ms" in metrics:
+        return max(0.0, 1.0 - (metrics["gae_computation_ms"] or 0) / 10000.0)
+    if "parses_per_sec" in metrics:
+        return min(1.0, (metrics["parses_per_sec"] or 0) / 500000.0)
+    if "splits_per_sec" in metrics:
+        return min(1.0, (metrics["splits_per_sec"] or 0) / 1000000.0)
+    if "ops_per_sec" in metrics:
+        return min(1.0, (metrics["ops_per_sec"] or 0) / 1000000.0)
+    if "recalls_per_sec" in metrics:
+        return min(1.0, (metrics["recalls_per_sec"] or 0) / 100000.0)
+    if "roundtrips_per_sec" in metrics:
+        return min(1.0, (metrics["roundtrips_per_sec"] or 0) / 50000.0)
+    if "dispatches_per_sec" in metrics:
+        return min(1.0, (metrics["dispatches_per_sec"] or 0) / 2000000.0)
+    if "creates_per_sec" in metrics:
+        return min(1.0, (metrics["creates_per_sec"] or 0) / 50000.0)
+    if "turns_per_sec" in metrics:
+        return min(1.0, (metrics["turns_per_sec"] or 0) / 5000.0)
     return max(0.0, 1.0 - wall_ms / 10000.0)
 
 
@@ -95,9 +135,21 @@ def report_single(result: dict, verified: bool, errors: list[str]) -> str:
     return f"  {name}: {wall:.2f} ms  [{status}]  {err_str}"
 
 
+def _sum_benchmark_ms(results: list[tuple[dict, bool, list[str]]]) -> float:
+    """Sum of each benchmark's reported wall_clock_ms (or median_wall_ms)."""
+    total_ms = 0.0
+    for result, _verified, _errors in results:
+        timing = result.get("timing") or {}
+        wall = timing.get("median_wall_ms") or timing.get("wall_clock_ms")
+        if wall is not None:
+            total_ms += float(wall)
+    return total_ms
+
+
 def report_all(
     results: list[tuple[dict, bool, list[str]]],
     output_json_path: Path | None = None,
+    harness_wall_sec: float | None = None,
 ) -> str:
     """Aggregate results and optionally write JSON. Returns terminal summary."""
     lines = ["AgentMark Results", "=================="]
@@ -109,22 +161,39 @@ def report_all(
     }
     for result, verified, errors in results:
         lines.append(report_single(result, verified, errors))
-        report_data["benchmarks"].append({
-            "benchmark": result.get("benchmark"),
+        bench_name = result.get("benchmark", "")
+        entry = {
+            "benchmark": bench_name,
             "verified": verified,
             "errors": errors,
             "timing": result.get("timing"),
             "metrics": result.get("metrics"),
-        })
+        }
+        if verified:
+            entry["normalized_score"] = round(_normalized_score(result), 6)
+            entry["weight"] = BENCHMARK_WEIGHTS.get(bench_name, 0.05)
+        report_data["benchmarks"].append(entry)
         report_data["summary"]["total"] += 1
         if verified:
             report_data["summary"]["passed"] += 1
         else:
             report_data["summary"]["failed"] += 1
     report_data["summary"]["agentmark_score"] = compute_agentmark_score(results)
+    sum_benchmark_ms = _sum_benchmark_ms(results)
+    if harness_wall_sec is not None:
+        report_data["summary"]["sum_benchmark_ms"] = round(sum_benchmark_ms, 2)
+        report_data["summary"]["harness_wall_sec"] = round(harness_wall_sec, 2)
     lines.append("")
     lines.append(f"Total: {report_data['summary']['passed']}/{report_data['summary']['total']} passed")
-    lines.append(f"AgentMark Score: {report_data['summary']['agentmark_score']}")
+    if harness_wall_sec is not None and report_data["summary"]["total"] > 0:
+        lines.append(
+            f"Sum of benchmark times: {sum_benchmark_ms / 1000:.2f} s  |  "
+            f"Harness wall time: {harness_wall_sec:.2f} s (includes process spawn and overhead)"
+        )
+    lines.append(
+        f"AgentMark Score: {report_data['summary']['agentmark_score']}  "
+        "(weighted geometric mean of per-benchmark normalized scores 0–100 from metrics or latency)"
+    )
     if output_json_path:
         output_json_path.parent.mkdir(parents=True, exist_ok=True)
         output_json_path.write_text(json.dumps(report_data, indent=2), encoding="utf-8")

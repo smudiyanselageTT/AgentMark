@@ -1,0 +1,8 @@
+{
+  "benchmark": "micro.toolcall_xml_parse",
+  "version": "1.0.0",
+  "verification": {
+    "total_tool_calls_found": 16680,
+    "name_checksum": 7714421907669660307
+  }
+}

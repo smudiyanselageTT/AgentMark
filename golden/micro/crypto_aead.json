@@ -1,0 +1,8 @@
+{
+  "benchmark": "micro.crypto_aead",
+  "version": "1.0.0",
+  "verification": {
+    "ciphertext_checksum": 0,
+    "all_decrypted_ok": true
+  }
+}

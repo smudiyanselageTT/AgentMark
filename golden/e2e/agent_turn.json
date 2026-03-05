@@ -1,0 +1,8 @@
+{
+  "benchmark": "e2e.agent_turn",
+  "version": "1.0.0",
+  "verification": {
+    "total_turns": 1000,
+    "final_text_checksum": 0
+  }
+}

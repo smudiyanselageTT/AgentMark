@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(AgentMark VERSION 1.0.0 LANGUAGES CXX)
+project(AgentMark VERSION 1.0.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -85,6 +85,19 @@ FetchContent_Declare(
   GIT_REPOSITORY https://github.com/nmslib/hnswlib.git
   GIT_TAG v0.7.0
 )
+# SQLite3 amalgamation
+FetchContent_Declare(
+  sqlite3
+  URL https://www.sqlite.org/2024/sqlite-amalgamation-3450100.zip
+)
+FetchContent_MakeAvailable(sqlite3)
+add_library(sqlite3_lib STATIC ${sqlite3_SOURCE_DIR}/sqlite3.c)
+target_include_directories(sqlite3_lib PUBLIC ${sqlite3_SOURCE_DIR})
+set_target_properties(sqlite3_lib PROPERTIES C_STANDARD 11)
+if(UNIX)
+  target_link_libraries(sqlite3_lib PRIVATE dl pthread)
+endif()
+
 FetchContent_GetProperties(hnswlib)
 if(NOT hnswlib_POPULATED)
   FetchContent_Populate(hnswlib)
