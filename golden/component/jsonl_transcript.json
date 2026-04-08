@@ -1,0 +1,13 @@
+{
+  "benchmark": "component.jsonl_transcript",
+  "version": "1.0.0",
+  "verification": {
+    "append_bytes": 659741,
+    "assistant_msg_count": 2015,
+    "content_checksum": 969093552103277660,
+    "tool_result_count": 1213,
+    "tool_use_assistant_count": 488,
+    "total_lines_parsed": 5000,
+    "user_msg_count": 1772
+  }
+}

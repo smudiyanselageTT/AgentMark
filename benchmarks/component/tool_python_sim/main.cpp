@@ -1,5 +1,6 @@
 #include "agentmark/checksum.h"
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <algorithm>
 #include <cstdint>
@@ -12,7 +13,9 @@ static uint32_t lcg(uint32_t* s) {
 }
 
 int main() {
-  const int rows = 100000, cols = 20;
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const int rows = ref ? 10000000 : 100000, cols = 20;
   const int iterations = 5;
   uint32_t seed = 42;
 

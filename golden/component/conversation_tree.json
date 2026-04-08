@@ -1,0 +1,11 @@
+{
+  "benchmark": "component.conversation_tree",
+  "version": "1.0.0",
+  "verification": {
+    "context_assembly_checksum": -9031256843920981874,
+    "max_depth": 60,
+    "total_branches": 1653,
+    "total_compaction_nodes": 633,
+    "total_nodes": 12098
+  }
+}

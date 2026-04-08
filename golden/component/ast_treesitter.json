@@ -1,0 +1,13 @@
+{
+  "benchmark": "component.ast_treesitter",
+  "version": "2.0.0",
+  "verification": {
+    "array_node_count": 33981,
+    "max_depth": 9,
+    "node_type_checksum": -4119273397702472102,
+    "number_node_count": 135920,
+    "object_node_count": 101940,
+    "string_node_count": 883338,
+    "total_nodes": 3193768
+  }
+}

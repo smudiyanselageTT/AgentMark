@@ -1,0 +1,11 @@
+{
+  "benchmark": "component.agent_pubsub",
+  "version": "1.0.0",
+  "verification": {
+    "expected_received": 500000,
+    "routing_checksum": 66993252612,
+    "total_published": 100000,
+    "total_received": 500000,
+    "delivery_complete": true
+  }
+}

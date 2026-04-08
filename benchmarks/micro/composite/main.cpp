@@ -1,5 +1,6 @@
 #include "agentmark/checksum.h"
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <nlohmann/json.hpp>
 #include <re2/re2.h>
@@ -16,8 +17,10 @@ namespace fs = std::filesystem;
 using json = nlohmann::json;
 
 int main(int argc, char** argv) {
-  std::string json_path = "data/json/payload_5mb.json";
-  std::string vocab_path = "data/vocab/bpe_vocab.txt";
+  agentmark::init_thread_config();
+  std::string size = agentmark::get_data_size();
+  std::string json_path = "data/json/" + size + "/payload.json";
+  std::string vocab_path = "data/vocab/" + size + "/bpe_vocab.txt";
   if (argc >= 2) json_path = argv[1];
   if (argc >= 3) vocab_path = argv[2];
   fs::path jp = json_path, vp = vocab_path;

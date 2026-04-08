@@ -4,6 +4,7 @@ import argparse
 import sys
 import time
 from pathlib import Path
+from typing import Optional
 
 from harness.config import ROOT, BUILD_DIR, BENCHMARKS, DATA_DIR, golden_path
 from harness.compiler import build, get_executable_path
@@ -14,10 +15,69 @@ from harness.integrity import verify as verify_integrity, seal as seal_manifest,
 from harness.machine_info import collect as collect_machine_info
 
 
+def _resolve_profile(args) -> Optional[dict]:
+    """Build a resolved profile dict from config file + CLI overrides."""
+    profile_name = getattr(args, "profile", None)
+    cli_threads = getattr(args, "threads", None)
+    cli_bind = getattr(args, "bind", None)
+    cli_cxx_flags = getattr(args, "cxx_flags", None)
+    cfg_path = getattr(args, "config_file", None)
+
+    if not any([profile_name, cli_threads is not None, cli_bind, cli_cxx_flags, cfg_path]):
+        return None
+
+    from harness.config_file import load_config, resolve_profile
+    cfg = load_config(Path(cfg_path) if cfg_path else None)
+    return resolve_profile(
+        cfg,
+        profile_name=profile_name,
+        cli_threads=cli_threads,
+        cli_bind=cli_bind,
+        cli_cxx_flags=cli_cxx_flags,
+    )
+
+
+def _run_threads(args) -> Optional[int]:
+    profile = _resolve_profile(args)
+    if profile:
+        return profile.get("threads") or None
+    return getattr(args, "threads", None)
+
+
+def _run_bind(args) -> Optional[str]:
+    profile = _resolve_profile(args)
+    if profile:
+        b = profile.get("bind", "none")
+        return b if b != "none" else None
+    b = getattr(args, "bind", None)
+    return b if b and b != "none" else None
+
+
+def _add_runtime_args(parser: argparse.ArgumentParser) -> None:
+    """Add --size, --threads, --bind, --profile, --cxx-flags, --config-file, --min-duration to a parser."""
+    parser.add_argument("--size", default=None, choices=("test", "ref"),
+                        help="Workload size: test (seconds, CI) or ref (minutes, production)")
+    parser.add_argument("--min-duration", type=int, default=None, dest="min_duration",
+                        help="Minimum seconds each benchmark must run (0=use default iterations)")
+    parser.add_argument("--threads", type=int, default=None,
+                        help="Max threads for benchmarks (0=auto, 1=single-thread)")
+    parser.add_argument("--bind", default=None,
+                        choices=("none", "sequential", "numa"),
+                        help="CPU affinity policy (none|sequential|numa)")
+    parser.add_argument("--profile", default=None,
+                        help="Config profile to use (base|peak|hardware.single_thread|...)")
+    parser.add_argument("--cxx-flags", default=None, dest="cxx_flags",
+                        help="Override C++ compiler flags (e.g. \"-O3 -march=znver4\")")
+    parser.add_argument("--config-file", default=None, dest="config_file",
+                        help="Path to agentmark.cfg config file")
+
+
 def cmd_build(args):
+    profile = _resolve_profile(args)
     ok = build(
         build_dir=Path(args.build_dir) if args.build_dir else BUILD_DIR,
         config=args.config,
+        profile=profile,
     )
     return 0 if ok else 1
 
@@ -48,8 +108,37 @@ def cmd_run(args):
             for e in errs:
                 print("  ", e)
             return 1
+
+    profile = _resolve_profile(args)
     warmup = getattr(args, "warmup", 0)
     runs = getattr(args, "runs", 1)
+    if profile:
+        warmup = warmup or profile.get("warmup", 0)
+        runs = runs if runs > 1 else profile.get("runs", 1)
+
+    run_threads = None
+    run_bind = None
+    if profile:
+        t = profile.get("threads", 0)
+        if t > 0:
+            run_threads = t
+        b = profile.get("bind", "none")
+        if b != "none":
+            run_bind = b
+    if getattr(args, "threads", None) is not None:
+        run_threads = args.threads if args.threads > 0 else None
+    if getattr(args, "bind", None) and args.bind != "none":
+        run_bind = args.bind
+
+    run_min_duration = getattr(args, "min_duration", None)
+    run_size = getattr(args, "size", None) or "test"
+
+    pname = profile.get("profile", "default") if profile else "default"
+    thread_str = str(run_threads) if run_threads else "auto"
+    bind_str = run_bind or "none"
+    dur_str = f"{run_min_duration}s" if run_min_duration else "default"
+    print(f"Profile: {pname} | size: {run_size} | threads: {thread_str} | bind: {bind_str} | min-duration: {dur_str}")
+
     results = []
     harness_start = time.perf_counter()
     for tier, names in BENCHMARKS.items():
@@ -58,17 +147,19 @@ def cmd_run(args):
             if not exe.exists():
                 print(f"Skip (not built): {name}")
                 continue
-            # Warmup runs (discard output)
             for _ in range(warmup):
-                run_benchmark(exe, timeout_seconds=args.timeout, cwd=ROOT)
-            # Timed runs
+                run_benchmark(exe, timeout_seconds=args.timeout, cwd=ROOT,
+                              threads=run_threads, bind=run_bind,
+                              min_duration=run_min_duration, size=run_size)
             wall_times_ms = []
             last_stdout = ""
             last_result = None
             last_stderr = ""
             for _ in range(runs):
                 success, stdout, stderr, _ = run_benchmark(
-                    exe, timeout_seconds=args.timeout, cwd=ROOT
+                    exe, timeout_seconds=args.timeout, cwd=ROOT,
+                    threads=run_threads, bind=run_bind,
+                    min_duration=run_min_duration, size=run_size,
                 )
                 last_stdout = stdout
                 last_stderr = stderr or ""
@@ -83,11 +174,10 @@ def cmd_run(args):
                 if last_stderr:
                     print(last_stderr, file=sys.stderr)
                 continue
-            # Build timing with median/p95 when multiple runs
             timing = dict(last_result.get("timing") or {})
             if len(wall_times_ms) >= 1:
                 timing["median_wall_ms"] = _median(wall_times_ms)
-                timing["wall_clock_ms"] = timing["median_wall_ms"]  # backward compat
+                timing["wall_clock_ms"] = timing["median_wall_ms"]
                 timing["runs"] = len(wall_times_ms)
                 if len(wall_times_ms) > 1:
                     timing["p95_wall_ms"] = _p95(wall_times_ms)
@@ -107,6 +197,7 @@ def cmd_run(args):
         results,
         output_json_path=Path(args.report) if args.report else None,
         harness_wall_sec=harness_wall_sec,
+        profile=profile,
     )
     print(report)
     return 0 if all(r[1] for r in results) else 1
@@ -191,6 +282,26 @@ def cmd_publish(args):
     return 0
 
 
+def cmd_gen_data(args):
+    """Generate benchmark input data for the specified size."""
+    import subprocess as sp
+    size = getattr(args, "size", "test") or "test"
+    gen_dir = ROOT / "data" / "generators"
+    generators = sorted(gen_dir.glob("gen_*.py"))
+    if not generators:
+        print("No generators found.")
+        return 1
+    failed = 0
+    for gen in generators:
+        print(f"Running {gen.name} --size {size} ...")
+        rc = sp.run([sys.executable, str(gen), "--size", size], cwd=str(ROOT)).returncode
+        if rc != 0:
+            print(f"  FAILED (exit {rc})")
+            failed += 1
+    print(f"Done. {len(generators) - failed}/{len(generators)} generators succeeded.")
+    return 1 if failed else 0
+
+
 def cmd_run_all(args):
     """Build, then run, verify, and report (with optional integrity check)."""
     args.skip_integrity = getattr(args, "skip_integrity", False)
@@ -199,8 +310,8 @@ def cmd_run_all(args):
     return cmd_run(args)
 
 
-def _compare_results(baseline_path: Path, current_path: Path, threshold: float) -> tuple[bool, list[str]]:
-    """Compare current results to baseline. Returns (ok, messages). ok is False if any benchmark regressed beyond threshold."""
+def _compare_results(baseline_path: Path, current_path: Path, threshold: float) -> tuple:
+    """Compare current results to baseline. Returns (ok, messages)."""
     import json
     baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
     current = json.loads(current_path.read_text(encoding="utf-8"))
@@ -311,37 +422,52 @@ def cmd_update_golden(args):
 def main():
     parser = argparse.ArgumentParser(prog="agentmark", description="AgentMark benchmark harness")
     sub = parser.add_subparsers(dest="command", required=True)
+
     # build
     p_build = sub.add_parser("build", help="Configure and build benchmarks")
     p_build.add_argument("--build-dir", default="", help="Build directory")
     p_build.add_argument("--config", default="Release", choices=("Debug", "Release", "RelWithDebInfo"))
+    _add_runtime_args(p_build)
     p_build.set_defaults(func=cmd_build)
+
     # seal
     p_seal = sub.add_parser("seal", help="Write source SHA-256 manifest")
     p_seal.set_defaults(func=cmd_seal)
+
+    # gen-data
+    p_gen = sub.add_parser("gen-data", help="Generate benchmark input data")
+    p_gen.add_argument("--size", default="test", choices=("test", "ref"),
+                       help="Data size: test (small, CI) or ref (large, production)")
+    p_gen.set_defaults(func=cmd_gen_data)
+
     # verify-integrity
     p_int = sub.add_parser("verify-integrity", help="Verify source tree against manifest")
     p_int.set_defaults(func=cmd_verify_integrity)
+
     # run
     p_run = sub.add_parser("run", help="Run benchmarks and verify against golden")
     p_run.add_argument("--build-dir", default="")
     p_run.add_argument("--timeout", type=int, default=300)
     p_run.add_argument("--report", default="", help="Write results JSON to path")
     p_run.add_argument("--skip-integrity", action="store_true", help="Skip source integrity check")
-    p_run.add_argument("--runs", type=int, default=1, help="Number of timed runs per benchmark (median/p95 reported)")
-    p_run.add_argument("--warmup", type=int, default=0, help="Number of warmup runs per benchmark before timed runs")
+    p_run.add_argument("--runs", type=int, default=1, help="Number of timed runs per benchmark")
+    p_run.add_argument("--warmup", type=int, default=0, help="Number of warmup runs before timed runs")
+    _add_runtime_args(p_run)
     p_run.set_defaults(func=cmd_run)
+
     # verify
     p_verify = sub.add_parser("verify", help="Run benchmarks and verify (no build)")
     p_verify.add_argument("--build-dir", default="")
     p_verify.add_argument("--timeout", type=int, default=300)
     p_verify.add_argument("--skip-integrity", action="store_true")
     p_verify.set_defaults(func=cmd_verify)
+
     # report
     p_report = sub.add_parser("report", help="Print report from result JSON")
     p_report.add_argument("input", help="Path to result JSON")
     p_report.add_argument("--html", default="", help="Also write HTML report to path")
     p_report.set_defaults(func=cmd_report)
+
     # run-all
     p_all = sub.add_parser("run-all", help="Build, run, verify, and report")
     p_all.add_argument("--build-dir", default="")
@@ -351,24 +477,27 @@ def main():
     p_all.add_argument("--skip-integrity", action="store_true")
     p_all.add_argument("--runs", type=int, default=1)
     p_all.add_argument("--warmup", type=int, default=0)
+    _add_runtime_args(p_all)
     p_all.set_defaults(func=cmd_run_all)
 
     # compare
-    p_compare = sub.add_parser("compare", help="Compare current results to baseline; fail if regression exceeds threshold")
-    p_compare.add_argument("--baseline", required=True, help="Path to baseline results JSON")
-    p_compare.add_argument("--current", required=True, help="Path to current results JSON")
-    p_compare.add_argument("--threshold", type=float, default=0.10, help="Regression threshold (fraction, e.g. 0.10 = 10%%)")
+    p_compare = sub.add_parser("compare", help="Compare current results to baseline")
+    p_compare.add_argument("--baseline", required=True)
+    p_compare.add_argument("--current", required=True)
+    p_compare.add_argument("--threshold", type=float, default=0.10)
     p_compare.set_defaults(func=cmd_compare)
+
     # update-golden
-    p_golden = sub.add_parser("update-golden", help="Run benchmarks and write verification output to golden files")
+    p_golden = sub.add_parser("update-golden", help="Run benchmarks and write verification to golden files")
     p_golden.add_argument("--build-dir", default="")
     p_golden.add_argument("--timeout", type=int, default=300)
-    p_golden.add_argument("--skip-integrity", action="store_true", help="Skip source integrity check")
+    p_golden.add_argument("--skip-integrity", action="store_true")
     p_golden.set_defaults(func=cmd_update_golden)
+
     # publish
-    p_pub = sub.add_parser("publish", help="Package results + machine info + source SHA for upload")
-    p_pub.add_argument("--result", default="", help="Path to result JSON (from run --report)")
-    p_pub.add_argument("--output", default="", help="Output archive path")
+    p_pub = sub.add_parser("publish", help="Package results + machine info + source SHA")
+    p_pub.add_argument("--result", default="")
+    p_pub.add_argument("--output", default="")
     p_pub.set_defaults(func=cmd_publish)
 
     args = parser.parse_args()

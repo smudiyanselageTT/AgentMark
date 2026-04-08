@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <cmath>
 #include <cstdint>
@@ -9,13 +10,15 @@ static uint32_t lcg(uint32_t* s) {
   return *s;
 }
 
-static const int T = 10000;
-static const int E = 100;
 static const double gamma = 0.99;
 static const double lambda = 0.95;
 static const uint32_t seed = 42;
 
 int main() {
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const int T = ref ? 500000 : 10000;
+  const int E = ref ? 500 : 100;
   std::vector<double> r(T * E), V((T + 1) * E), delta(T * E), A(T * E);
   uint32_t state = seed;
   for (int i = 0; i < T * E; ++i)

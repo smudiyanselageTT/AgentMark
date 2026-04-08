@@ -12,11 +12,11 @@
 
 2. **Generate data** (deterministic inputs for benchmarks):
    ```bash
-   python3 data/generators/gen_json_payload.py
-   python3 data/generators/gen_vocab.py
-   python3 data/generators/gen_tokenizer_input.py
-   python3 data/generators/gen_model_output.py
-   python3 data/generators/gen_documents.py
+   # Fast CI data (seconds per benchmark)
+   python3 agentmark.py gen-data --size test
+
+   # Production reference data (minutes per benchmark)
+   python3 agentmark.py gen-data --size ref
    ```
 
 3. **Run benchmarks** (after sealing the source tree, or use `--skip-integrity`):

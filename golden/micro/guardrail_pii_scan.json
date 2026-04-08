@@ -1,0 +1,13 @@
+{
+  "benchmark": "micro.guardrail_pii_scan",
+  "version": "1.0.0",
+  "verification": {
+    "api_key_count": 0,
+    "cc_count": 1984,
+    "clean_count": 5944,
+    "email_count": 4056,
+    "phone_count": 1984,
+    "ssn_count": 1984,
+    "total_pii_found": 10008
+  }
+}

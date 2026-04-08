@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <cstdint>
 #include <cstring>
@@ -86,7 +87,9 @@ static bool decrypt(const uint8_t* cipher, size_t len, const uint32_t key[8],
 }
 
 int main() {
-  const int N = 100000;
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const int N = ref ? 20000000 : 100000;
   const size_t MSG_LEN = 64;
   const uint32_t seed = 42;
   uint32_t state = seed;

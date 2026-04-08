@@ -1,5 +1,6 @@
 #include "agentmark/checksum.h"
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <nlohmann/json.hpp>
 #include <algorithm>
@@ -30,7 +31,9 @@ static void count_element(const json& el, int depth, std::vector<int64_t>& key_c
 }
 
 int main(int argc, char** argv) {
-  std::string path = "data/json/payload_5mb.json";
+  agentmark::init_thread_config();
+  std::string size = agentmark::get_data_size();
+  std::string path = "data/json/" + size + "/payload.json";
   if (argc >= 2)
     path = argv[1];
   fs::path data_path = path;

@@ -1,5 +1,6 @@
 #include "agentmark/checksum.h"
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <re2/re2.h>
 #include <re2/stringpiece.h>
@@ -14,7 +15,9 @@
 namespace fs = std::filesystem;
 
 int main(int argc, char** argv) {
-  std::string input_path = "data/vocab/model_output_2mb.txt";
+  agentmark::init_thread_config();
+  std::string size = agentmark::get_data_size();
+  std::string input_path = "data/vocab/" + size + "/model_output.txt";
   if (argc >= 2) input_path = argv[1];
   fs::path ip = input_path;
   if (!ip.is_absolute()) ip = fs::current_path() / ip;

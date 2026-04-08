@@ -1,0 +1,13 @@
+{
+  "benchmark": "micro.markdown_parse",
+  "version": "2.0.0",
+  "verification": {
+    "ast_node_count": 2909,
+    "code_block_count": 117,
+    "heading_count": 88,
+    "link_count": 74,
+    "list_item_count": 644,
+    "max_depth": 5,
+    "total_text_bytes": 261353
+  }
+}

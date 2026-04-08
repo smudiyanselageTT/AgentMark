@@ -2,7 +2,7 @@
   "benchmark": "micro.message_chunking",
   "version": "1.0.0",
   "verification": {
-    "total_chunks_produced": 69550,
-    "chunk_length_checksum": 36
+    "chunk_length_checksum": 36,
+    "total_chunks_produced": 69550
   }
 }

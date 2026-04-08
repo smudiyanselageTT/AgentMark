@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <sqlite3.h>
 #include <cstdint>
@@ -25,9 +26,11 @@ static void exec_sql(sqlite3* db, const char* sql) {
 }
 
 int main() {
-  const int STORES = 1000;
-  const int RECALLS = 10000;
-  const int UPDATES = 1000;
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const int STORES = ref ? 100000 : 1000;
+  const int RECALLS = ref ? 1000000 : 10000;
+  const int UPDATES = ref ? 100000 : 1000;
   const uint32_t seed = 42;
   uint32_t state = seed;
 

@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <cstdint>
 #include <vector>
@@ -16,7 +17,10 @@ struct Node {
 };
 
 int main() {
-  const int depth = 8, width = 4, rollouts = 10000;
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const int depth = 8, width = 4;
+  const int rollouts = ref ? 2000000 : 10000;
   const uint32_t seed = 42;
   uint32_t state = seed;
 

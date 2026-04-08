@@ -1,13 +1,22 @@
 #!/usr/bin/env python3
 """Generate a deterministic BPE-style vocab file for tokenizer benchmark."""
+import argparse
 import sys
 from pathlib import Path
 
 SEED = 42
-VOCAB_SIZE = 8192
+SIZES = {
+    "test": 8192,
+    "ref":  65536,
+}
 
 def main():
-    out_dir = Path(__file__).resolve().parent.parent / "vocab"
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--size", default="test", choices=("test", "ref"))
+    args = ap.parse_args()
+
+    VOCAB_SIZE = SIZES[args.size]
+    out_dir = Path(__file__).resolve().parent.parent / "vocab" / args.size
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "bpe_vocab.txt"
     rng = __import__("random").Random(SEED)

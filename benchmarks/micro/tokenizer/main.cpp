@@ -1,5 +1,6 @@
 #include "agentmark/checksum.h"
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <cstdint>
 #include <filesystem>
@@ -13,8 +14,10 @@
 namespace fs = std::filesystem;
 
 int main(int argc, char** argv) {
-  std::string vocab_path = "data/vocab/bpe_vocab.txt";
-  std::string input_path = "data/vocab/tokenizer_input_1mb.txt";
+  agentmark::init_thread_config();
+  std::string size = agentmark::get_data_size();
+  std::string vocab_path = "data/vocab/" + size + "/bpe_vocab.txt";
+  std::string input_path = "data/vocab/" + size + "/tokenizer_input.txt";
   if (argc >= 2) input_path = argv[1];
   if (argc >= 3) vocab_path = argv[2];
   fs::path vp = vocab_path, ip = input_path;

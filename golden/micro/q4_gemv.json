@@ -1,0 +1,9 @@
+{
+  "benchmark": "micro.q4_gemv",
+  "version": "1.0.0",
+  "verification": {
+    "output_checksum": 6659563193368217181,
+    "total_elements": 4949278720,
+    "total_ops": 100
+  }
+}

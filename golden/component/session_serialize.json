@@ -1,0 +1,11 @@
+{
+  "benchmark": "component.session_serialize",
+  "version": "1.0.0",
+  "verification": {
+    "listing_bytes": 8005,
+    "serialize_checksum": 4729619597311032168,
+    "total_serialize_bytes": 2975773,
+    "total_sessions": 50,
+    "total_skills_hashes": 1414
+  }
+}

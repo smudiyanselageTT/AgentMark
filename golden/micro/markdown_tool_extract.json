@@ -1,0 +1,11 @@
+{
+  "benchmark": "micro.markdown_tool_extract",
+  "version": "1.0.0",
+  "verification": {
+    "clean_responses": 1248,
+    "content_checksum": 4708158443219600268,
+    "malformed_count": 471,
+    "tool_calls_found": 5807,
+    "total_responses": 5000
+  }
+}

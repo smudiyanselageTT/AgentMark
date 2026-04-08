@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <cmath>
 #include <cstdint>
@@ -14,11 +15,13 @@ static uint32_t lcg(uint32_t* s) {
 // Leaves at indices [capacity-1, 2*capacity-2). capacity = 524288 -> 1048575 nodes.
 static const int64_t capacity = 524288;  // leaves
 static const int64_t tree_size = 2 * capacity - 1;
-static const int num_samples = 100000;
-static const int num_updates = 100000;
 static const uint32_t seed = 42;
 
 int main() {
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const int num_samples = ref ? 10000000 : 100000;
+  const int num_updates = ref ? 10000000 : 100000;
   std::vector<double> tree(tree_size);
   uint32_t state = seed;
   for (int64_t i = capacity - 1; i < tree_size; ++i)

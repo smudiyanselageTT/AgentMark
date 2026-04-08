@@ -1,18 +1,26 @@
 #!/usr/bin/env python3
-"""Generate 50 documents and 500 chunks for RAG embedding benchmark."""
+"""Generate document chunks for RAG embedding benchmark."""
+import argparse
 import sys
 from pathlib import Path
 
 SEED = 42
-NUM_DOCS = 50
-CHUNKS_PER_DOC = 10
+SIZES = {
+    "test": (50, 10),    # 50 docs x 10 chunks = 500 chunks
+    "ref":  (500, 20),   # 500 docs x 20 chunks = 10K chunks
+}
 CHARS_PER_CHUNK = 256
 
 
 def main():
-    out_dir = Path(__file__).resolve().parent.parent / "documents"
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--size", default="test", choices=("test", "ref"))
+    args = ap.parse_args()
+
+    NUM_DOCS, CHUNKS_PER_DOC = SIZES[args.size]
+    out_dir = Path(__file__).resolve().parent.parent / "documents" / args.size
     out_dir.mkdir(parents=True, exist_ok=True)
-    chunks_path = out_dir / "chunks_500.txt"
+    chunks_path = out_dir / "chunks.txt"
     rng = __import__("random").Random(SEED)
     words = [f"word_{i}" for i in range(1000)]
     chunks = []

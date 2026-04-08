@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <atomic>
 #include <cstdint>
@@ -14,14 +15,16 @@
 #endif
 
 #ifdef AGENTMARK_HAVE_SHM
-static const int NUM_WORKERS = 32;
+static const int DEFAULT_NUM_WORKERS = 32;
 static const int BLOCK_SIZE = 256;
-static const int TOTAL_WRITES = 32000;  // 32 workers * 1000 each
 static const char SHM_NAME[] = "/agentmark_rollout_ipc_bench";
 #endif
 
 int main() {
+  auto tcfg = agentmark::init_thread_config();
 #ifdef AGENTMARK_HAVE_SHM
+  const int NUM_WORKERS = agentmark::effective_threads(tcfg, DEFAULT_NUM_WORKERS);
+  const int TOTAL_WRITES = NUM_WORKERS * 1000;
   const size_t header = 16;
   const size_t buf_size = static_cast<size_t>(TOTAL_WRITES) * BLOCK_SIZE;
   const size_t total_size = header + buf_size;

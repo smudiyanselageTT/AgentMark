@@ -74,7 +74,7 @@ def verify_output(
     return len(errors) == 0, errors
 
 
-def parse_result_line(stdout: str) -> dict | None:
+def parse_result_line(stdout: str):
     """Parse the last JSON line from stdout into a result dict."""
     try:
         lines = [l.strip() for l in stdout.strip().splitlines() if l.strip()]
@@ -85,7 +85,7 @@ def parse_result_line(stdout: str) -> dict | None:
         return None
 
 
-def get_wall_ms(result: dict) -> float | None:
+def get_wall_ms(result: dict):
     """Extract wall_clock_ms from a parsed result. Returns None if missing."""
     timing = result.get("timing") if isinstance(result.get("timing"), dict) else {}
     if not timing:

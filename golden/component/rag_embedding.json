@@ -2,8 +2,8 @@
   "benchmark": "component.rag_embedding",
   "version": "1.0.0",
   "verification": {
+    "embedding_checksum": 4303,
     "embedding_dim": 384,
-    "num_chunks": 500,
-    "embedding_checksum": 4303
+    "num_chunks": 500
   }
 }

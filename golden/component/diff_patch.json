@@ -1,0 +1,10 @@
+{
+  "benchmark": "component.diff_patch",
+  "version": "1.0.0",
+  "verification": {
+    "total_additions": 9529,
+    "total_deletions": 9539,
+    "total_edit_distance": 19068,
+    "total_lcs_length": 90461
+  }
+}

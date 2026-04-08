@@ -1,0 +1,12 @@
+{
+  "benchmark": "component.context_compaction",
+  "version": "1.0.0",
+  "verification": {
+    "compaction_checksum": 5008665650421955342,
+    "preserved_tool_calls": 3736,
+    "total_messages_after": 3840,
+    "total_messages_before": 50100,
+    "total_tokens_after": 409350,
+    "total_tokens_before": 5446346
+  }
+}

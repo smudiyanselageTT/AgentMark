@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <cmath>
 #include <cstdint>
@@ -34,8 +35,10 @@ static void fft_radix2(std::vector<std::complex<double>>& x, int inv) {
 }
 
 int main() {
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
   const int frame_size = 1024;
-  const int num_frames = 500;
+  const int num_frames = ref ? 500000 : 500;
   const double sample_rate = 16000.0;
   const double freq = 440.0;
   uint32_t seed = 42;

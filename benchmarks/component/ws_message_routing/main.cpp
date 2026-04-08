@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <cstdint>
 #include <string>
@@ -52,8 +53,10 @@ static AgentRoute dispatch(const InboundMessage& msg,
 }
 
 int main() {
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
   const int NUM_SESSIONS = 1000;
-  const int NUM_MESSAGES = 100000;
+  const int NUM_MESSAGES = ref ? 50000000 : 100000;
   const uint32_t seed = 42;
   uint32_t state = seed;
 

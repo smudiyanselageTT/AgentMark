@@ -1,5 +1,6 @@
 #include "agentmark/checksum.h"
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/simd_detect.h"
 #include "agentmark/timer.h"
 #include <algorithm>
@@ -30,8 +31,10 @@ static void gemm_naive(int M, int N, int K, const int8_t* A, const int8_t* B, in
 }
 
 int main() {
-  const int M = 512, N = 512, K = 512;
-  const int iterations = 20;
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const int M = ref ? 1024 : 512, N = ref ? 1024 : 512, K = ref ? 1024 : 512;
+  const int iterations = ref ? 400 : 20;
 
   std::vector<int8_t> A(static_cast<size_t>(M) * K);
   std::vector<int8_t> B(static_cast<size_t>(K) * N);

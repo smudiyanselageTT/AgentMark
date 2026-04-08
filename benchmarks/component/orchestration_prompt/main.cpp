@@ -1,12 +1,15 @@
 #include "agentmark/checksum.h"
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <cstdint>
 #include <string>
 #include <vector>
 
 int main() {
-  const int num_prompts = 100;
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const int num_prompts = ref ? 50000 : 100;
   const size_t target_chars = 32000;
   const int slot_count = 15;
   const uint32_t seed = 42;

@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <hnswlib/hnswalg.h>
 #include <hnswlib/space_l2.h>
@@ -18,9 +19,11 @@ static void fill_vectors(std::vector<float>& buf, uint32_t seed) {
 }
 
 int main() {
-  const size_t num_vectors = 50000;
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const size_t num_vectors = ref ? 500000 : 50000;
   const size_t dim = 256;
-  const size_t num_queries = 500;
+  const size_t num_queries = ref ? 5000 : 500;
   const size_t k = 10;
   const uint32_t seed = 42;
 

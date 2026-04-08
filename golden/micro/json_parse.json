@@ -5,6 +5,15 @@
     "record_count": 33980,
     "total_string_length": 936252,
     "key_ordering_valid": true,
-    "key_count_by_depth": [0, 135920, 101940, 67960, 0, 0, 0, 0]
+    "key_count_by_depth": [
+      0,
+      135920,
+      101940,
+      67960,
+      0,
+      0,
+      0,
+      0
+    ]
   }
 }

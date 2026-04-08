@@ -1,0 +1,11 @@
+{
+  "benchmark": "micro.sse_stream_parse",
+  "version": "2.0.0",
+  "verification": {
+    "content_checksum": 8384308108750035634,
+    "malformed_count": 182,
+    "tool_call_count": 7,
+    "total_content_bytes": 386315,
+    "total_events": 35670
+  }
+}

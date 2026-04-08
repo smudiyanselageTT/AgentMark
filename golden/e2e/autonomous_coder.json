@@ -5,6 +5,17 @@
     "iterations_done": 10,
     "success_count": 10,
     "success": true,
-    "outputs": [42, 42, 42, 42, 42, 42, 42, 42, 42, 42]
+    "outputs": [
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42,
+      42
+    ]
   }
 }

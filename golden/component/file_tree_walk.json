@@ -1,0 +1,11 @@
+{
+  "benchmark": "component.file_tree_walk",
+  "version": "2.0.0",
+  "verification": {
+    "content_hash_xor": -7861834511993112295,
+    "max_depth": 8,
+    "total_bytes": 3297968,
+    "total_dirs": 50,
+    "total_files": 309
+  }
+}

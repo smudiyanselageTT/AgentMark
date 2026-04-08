@@ -1,0 +1,9 @@
+{
+  "benchmark": "micro.image_decode",
+  "version": "2.0.0",
+  "verification": {
+    "pixel_checksum": -2638695200287087525,
+    "total_images": 20,
+    "total_pixels": 4545024
+  }
+}

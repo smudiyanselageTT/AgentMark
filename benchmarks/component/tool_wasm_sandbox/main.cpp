@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <cstdlib>
 #include <filesystem>
@@ -17,7 +18,9 @@
 namespace fs = std::filesystem;
 
 int main(int argc, char** argv) {
-  const int rounds = 1000;
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const int rounds = ref ? 500000 : 1000;
   fs::path worker_path;
   if (argc >= 2) {
     worker_path = argv[1];

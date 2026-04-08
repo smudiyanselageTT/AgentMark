@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
-"""Generate deterministic 2MB synthetic model output for regex benchmark."""
-import re
+"""Generate deterministic synthetic model output for regex benchmark."""
+import argparse
 import sys
 from pathlib import Path
 
 SEED = 42
-TARGET_BYTES = 2 * 1024 * 1024  # 2 MB
+SIZES = {
+    "test": 2 * 1024 * 1024,    # 2 MB
+    "ref":  20 * 1024 * 1024,   # 20 MB
+}
 
 def main():
-    out_dir = Path(__file__).resolve().parent.parent / "vocab"
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--size", default="test", choices=("test", "ref"))
+    args = ap.parse_args()
+
+    TARGET_BYTES = SIZES[args.size]
+    out_dir = Path(__file__).resolve().parent.parent / "vocab" / args.size
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / "model_output_2mb.txt"
+    out_path = out_dir / "model_output.txt"
     rng = __import__("random").Random(SEED)
     templates = [
         "Thought: I need to {{action}}.\nAction: {{tool}}\nAction Input: {{json}}\n",

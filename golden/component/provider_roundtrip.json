@@ -2,7 +2,7 @@
   "benchmark": "component.provider_roundtrip",
   "version": "1.0.0",
   "verification": {
-    "total_roundtrips": 10000,
-    "response_checksum": 0
+    "response_checksum": 0,
+    "total_roundtrips": 10000
   }
 }

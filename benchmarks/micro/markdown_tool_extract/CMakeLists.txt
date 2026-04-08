@@ -1,0 +1,5 @@
+add_executable(bench_markdown_tool_extract main.cpp)
+target_link_libraries(bench_markdown_tool_extract PRIVATE agentmark_common nlohmann_json::nlohmann_json)
+target_include_directories(bench_markdown_tool_extract PRIVATE
+  ${CMAKE_SOURCE_DIR}/benchmarks/common/include
+)

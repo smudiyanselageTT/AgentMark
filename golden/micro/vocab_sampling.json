@@ -1,0 +1,8 @@
+{
+  "benchmark": "micro.vocab_sampling",
+  "version": "1.0.0",
+  "verification": {
+    "sampling_checksum": -6188555687522973175,
+    "total_samples": 10000
+  }
+}

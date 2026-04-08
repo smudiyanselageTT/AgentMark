@@ -1,0 +1,9 @@
+{
+  "benchmark": "micro.json_schema_validate",
+  "version": "1.0.0",
+  "verification": {
+    "error_checksum": 13271,
+    "invalid_count": 2744,
+    "valid_count": 7256
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "benchmark": "micro.moe_routing",
+  "version": "1.0.0",
+  "verification": {
+    "routing_checksum": 2313269175788128157,
+    "total_expert_activations": 240000
+  }
+}

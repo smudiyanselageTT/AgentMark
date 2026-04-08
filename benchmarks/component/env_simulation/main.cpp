@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <cmath>
 #include <cstdint>
@@ -14,8 +15,6 @@ struct Body {
   double vx, vy, vz;
 };
 
-static const int N = 100;
-static const int STEPS = 10000;
 static const double dt = 0.01;
 static const double g = -9.81;
 static const double floor_y = 0.0;
@@ -33,6 +32,10 @@ static int64_t state_checksum(const std::vector<Body>& bodies) {
 }
 
 int main() {
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const int N = ref ? 2000 : 100;
+  const int STEPS = ref ? 100000 : 10000;
   std::vector<Body> bodies(N);
   uint32_t state = seed;
   for (int i = 0; i < N; ++i) {

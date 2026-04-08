@@ -1,17 +1,26 @@
 #!/usr/bin/env python3
-"""Generate deterministic 5MB JSON payload for micro/json_parse benchmark."""
+"""Generate deterministic JSON payload for micro/json_parse benchmark."""
+import argparse
 import json
 import sys
 from pathlib import Path
 
 SEED = 42
-TARGET_BYTES = 5 * 1024 * 1024  # 5 MB
+SIZES = {
+    "test": 5 * 1024 * 1024,    # 5 MB
+    "ref":  50 * 1024 * 1024,   # 50 MB
+}
 
 
 def main():
-    out_dir = Path(__file__).resolve().parent.parent / "json"
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--size", default="test", choices=("test", "ref"))
+    args = ap.parse_args()
+
+    TARGET_BYTES = SIZES[args.size]
+    out_dir = Path(__file__).resolve().parent.parent / "json" / args.size
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / "payload_5mb.json"
+    out_path = out_dir / "payload.json"
 
     rng = __import__("random").Random(SEED)
     data = []

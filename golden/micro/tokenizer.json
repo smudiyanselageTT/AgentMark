@@ -2,9 +2,9 @@
   "benchmark": "micro.tokenizer",
   "version": "1.0.0",
   "verification": {
-    "token_count": 107250,
-    "xor_checksum": 7694,
-    "decoded_length": 1048579,
-    "original_length": 1048576
+    "decoded_length": 1048578,
+    "original_length": 1048576,
+    "token_count": 107252,
+    "xor_checksum": 1127
   }
 }

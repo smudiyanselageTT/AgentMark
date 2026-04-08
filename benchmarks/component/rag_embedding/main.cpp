@@ -1,5 +1,6 @@
 #include "agentmark/checksum.h"
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <cstdint>
 #include <filesystem>
@@ -34,7 +35,10 @@ static int64_t quantize_checksum(const std::vector<float>& v) {
 }
 
 int main(int argc, char** argv) {
-  std::string chunks_path = "data/documents/chunks_500.txt";
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  std::string size = agentmark::get_data_size();
+  std::string chunks_path = "data/documents/" + size + "/chunks.txt";
   if (argc >= 2) chunks_path = argv[1];
   fs::path p = chunks_path;
   if (!p.is_absolute()) p = fs::current_path() / p;
@@ -48,8 +52,8 @@ int main(int argc, char** argv) {
   std::string line;
   while (std::getline(f, line))
     if (!line.empty()) chunks.push_back(line);
-  const size_t num_chunks = std::min(chunks.size(), size_t(500));
-  const int iterations = 5;
+  const size_t num_chunks = std::min(chunks.size(), ref ? size_t(10000) : size_t(500));
+  const int iterations = ref ? 50 : 5;
 
   const int dim = 384;
   auto start = agentmark::now();

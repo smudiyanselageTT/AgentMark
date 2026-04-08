@@ -1,0 +1,10 @@
+{
+  "benchmark": "micro.bpe_tokenize",
+  "version": "1.0.0",
+  "verification": {
+    "max_tokens_per_doc": 15642,
+    "token_checksum": 2454643424711034519,
+    "total_documents": 321,
+    "total_tokens": 1024960
+  }
+}

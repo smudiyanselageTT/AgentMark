@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <nlohmann/json.hpp>
 #include <cstdint>
@@ -59,7 +60,9 @@ static std::string execute_tool(const std::string& name, const std::string& args
 }
 
 int main() {
-  const int NUM_TURNS = 1000;
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const int NUM_TURNS = ref ? 50000 : 1000;
   const int HISTORY_TURNS = 10;
   const uint32_t seed = 42;
   uint32_t state = seed;

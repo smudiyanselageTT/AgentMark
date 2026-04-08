@@ -1,1 +1,19 @@
-{"benchmark":"component.rag_vector_search","version":"1.0.0","verification":{"index_size":50000,"first_query_neighbors":[47064,26643,10881,23668,17927,42219,4610,35430,22392,9910]}}
+{
+  "benchmark": "component.rag_vector_search",
+  "version": "1.0.0",
+  "verification": {
+    "index_size": 50000,
+    "first_query_neighbors": [
+      47064,
+      26643,
+      10881,
+      23668,
+      17927,
+      42219,
+      4610,
+      35430,
+      22392,
+      9910
+    ]
+  }
+}

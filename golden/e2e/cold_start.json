@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "verification": {
     "config_key_count": 50,
-    "tool_count": 20,
-    "schema_table_count": 2
+    "schema_table_count": 2,
+    "tool_count": 20
   }
 }

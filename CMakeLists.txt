@@ -27,9 +27,16 @@ endif()
 # Compiler flags
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
-  if(AGENTMARK_ARCH STREQUAL "x86_64")
+  if(AGENTMARK_ARCH STREQUAL "x86_64" AND NOT DEFINED AGENTMARK_EXTRA_CXX_FLAGS)
     add_compile_options(-march=native)
   endif()
+endif()
+
+# Profile-driven extra flags (set by harness via -DAGENTMARK_EXTRA_CXX_FLAGS="...")
+if(DEFINED AGENTMARK_EXTRA_CXX_FLAGS AND NOT AGENTMARK_EXTRA_CXX_FLAGS STREQUAL "")
+  separate_arguments(_AM_EXTRA UNIX_COMMAND "${AGENTMARK_EXTRA_CXX_FLAGS}")
+  add_compile_options(${_AM_EXTRA})
+  message(STATUS "AgentMark extra CXX flags: ${AGENTMARK_EXTRA_CXX_FLAGS}")
 endif()
 
 # Optional: build type
@@ -78,6 +85,79 @@ FetchContent_Declare(
 )
 set(RE2_BUILD_TESTING OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(re2)
+
+# cmark (CommonMark C reference implementation for markdown parsing)
+FetchContent_Declare(
+  cmark
+  GIT_REPOSITORY https://github.com/commonmark/cmark.git
+  GIT_TAG 0.31.1
+)
+set(CMARK_TESTS OFF CACHE BOOL "" FORCE)
+set(CMARK_SHARED OFF CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(cmark)
+
+# dtl (Diff Template Library, header-only)
+FetchContent_Declare(
+  dtl
+  GIT_REPOSITORY https://github.com/cubicdaiya/dtl.git
+  GIT_TAG v1.21
+)
+FetchContent_GetProperties(dtl)
+if(NOT dtl_POPULATED)
+  FetchContent_Populate(dtl)
+endif()
+
+# valijson (JSON Schema validation, header-only)
+FetchContent_Declare(
+  valijson
+  GIT_REPOSITORY https://github.com/tristanpenman/valijson.git
+  GIT_TAG v1.0.2
+)
+FetchContent_GetProperties(valijson)
+if(NOT valijson_POPULATED)
+  FetchContent_Populate(valijson)
+endif()
+
+# stb (single-header image decode)
+FetchContent_Declare(
+  stb
+  GIT_REPOSITORY https://github.com/nothings/stb.git
+  GIT_TAG master
+)
+FetchContent_GetProperties(stb)
+if(NOT stb_POPULATED)
+  FetchContent_Populate(stb)
+endif()
+
+# tree-sitter runtime (C library for incremental parsing)
+FetchContent_Declare(
+  tree_sitter
+  GIT_REPOSITORY https://github.com/tree-sitter/tree-sitter.git
+  GIT_TAG v0.22.6
+)
+FetchContent_GetProperties(tree_sitter)
+if(NOT tree_sitter_POPULATED)
+  FetchContent_Populate(tree_sitter)
+endif()
+add_library(tree_sitter_runtime STATIC ${tree_sitter_SOURCE_DIR}/lib/src/lib.c)
+target_include_directories(tree_sitter_runtime PUBLIC ${tree_sitter_SOURCE_DIR}/lib/include)
+target_include_directories(tree_sitter_runtime PRIVATE ${tree_sitter_SOURCE_DIR}/lib/src)
+set_target_properties(tree_sitter_runtime PROPERTIES C_STANDARD 11)
+
+# tree-sitter-json grammar
+FetchContent_Declare(
+  tree_sitter_json_grammar
+  GIT_REPOSITORY https://github.com/tree-sitter/tree-sitter-json.git
+  GIT_TAG v0.21.0
+)
+FetchContent_GetProperties(tree_sitter_json_grammar)
+if(NOT tree_sitter_json_grammar_POPULATED)
+  FetchContent_Populate(tree_sitter_json_grammar)
+endif()
+add_library(tree_sitter_json_lang STATIC ${tree_sitter_json_grammar_SOURCE_DIR}/src/parser.c)
+target_include_directories(tree_sitter_json_lang PRIVATE ${tree_sitter_SOURCE_DIR}/lib/include)
+target_include_directories(tree_sitter_json_lang PRIVATE ${tree_sitter_json_grammar_SOURCE_DIR}/src)
+set_target_properties(tree_sitter_json_lang PROPERTIES C_STANDARD 11)
 
 # hnswlib (header-only + one .cc; use our interface to avoid old CMake)
 FetchContent_Declare(

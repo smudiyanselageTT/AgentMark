@@ -1,0 +1,10 @@
+{
+  "benchmark": "component.kv_cache_ops",
+  "version": "1.0.0",
+  "verification": {
+    "cache_checksum": 279837027932513002,
+    "rotations": 0,
+    "total_bytes_read": 251658240,
+    "total_bytes_written": 536870912
+  }
+}

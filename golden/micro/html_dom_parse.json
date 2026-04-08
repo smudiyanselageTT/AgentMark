@@ -1,0 +1,13 @@
+{
+  "benchmark": "micro.html_dom_parse",
+  "version": "2.0.0",
+  "verification": {
+    "element_count": 38948,
+    "form_count": 274,
+    "img_count": 1020,
+    "link_count": 409,
+    "max_depth": 9,
+    "tag_checksum": -1990559672453199002,
+    "text_bytes": 5129695
+  }
+}

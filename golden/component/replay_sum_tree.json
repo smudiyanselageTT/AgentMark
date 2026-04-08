@@ -1,1 +1,8 @@
-{"benchmark":"component.replay_sum_tree","version":"1.0.0","verification":{"sample_index_checksum":812134503264,"tree_total_after":2621796911}}
+{
+  "benchmark": "component.replay_sum_tree",
+  "version": "1.0.0",
+  "verification": {
+    "sample_index_checksum": 812134503264,
+    "tree_total_after": 2621796911
+  }
+}

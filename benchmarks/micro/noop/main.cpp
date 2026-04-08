@@ -1,11 +1,13 @@
 #include "agentmark/checksum.h"
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <chrono>
 #include <cstdint>
 #include <thread>
 
 int main() {
+  agentmark::init_thread_config();
   auto start = agentmark::now();
   // Trivial work so we have non-zero timing
   volatile int x = 0;

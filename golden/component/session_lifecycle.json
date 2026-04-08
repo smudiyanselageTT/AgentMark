@@ -2,9 +2,9 @@
   "benchmark": "component.session_lifecycle",
   "version": "1.0.0",
   "verification": {
-    "final_session_count": 800,
     "compacted_count": 500,
-    "pruned_count": 200,
-    "history_checksum": 8052731500276816231
+    "final_session_count": 800,
+    "history_checksum": 8052731500276816231,
+    "pruned_count": 200
   }
 }

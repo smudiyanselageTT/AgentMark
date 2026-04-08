@@ -1,0 +1,9 @@
+{
+  "benchmark": "component.causal_attention",
+  "version": "1.0.0",
+  "verification": {
+    "max_seq_len": 2028,
+    "output_checksum": -7919685504464475550,
+    "total_heads_computed": 3200
+  }
+}

@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <cstdint>
 #include <string>
@@ -29,7 +30,9 @@ static std::vector<size_t> chunk_at_word_boundary(const std::string& text, size_
 }
 
 int main() {
-  const int N = 10000;
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const int N = ref ? 5000000 : 10000;
   const uint32_t seed = 42;
   const size_t limits[] = {4096, 2000, 4096};
   const int num_channels = 3;

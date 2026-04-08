@@ -1,0 +1,9 @@
+{
+  "benchmark": "micro.rmsnorm_rope",
+  "version": "1.0.0",
+  "verification": {
+    "output_checksum": -8620160680118675252,
+    "total_norms": 72000,
+    "total_rope_applications": 1152000
+  }
+}

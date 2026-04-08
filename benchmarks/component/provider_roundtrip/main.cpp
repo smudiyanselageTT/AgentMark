@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <nlohmann/json.hpp>
 #include <cstdint>
@@ -39,7 +40,9 @@ struct ToolDef {
 };
 
 int main() {
-  const int N = 10000;
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const int N = ref ? 500000 : 10000;
   const int MAX_HISTORY = 20;
   const uint32_t seed = 42;
   uint32_t state = seed;

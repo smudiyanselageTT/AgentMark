@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <cstdlib>
 #include <filesystem>
@@ -16,8 +17,10 @@ namespace fs = std::filesystem;
 static uint32_t lcg(uint32_t* s) { *s = *s * 1103515245u + 12345u; return *s; }
 
 int main(int argc, char** argv) {
-  const int mcts_rollouts = 1000;
-  const int tool_iterations = 10;
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const int mcts_rollouts = ref ? 20000 : 1000;
+  const int tool_iterations = ref ? 200 : 10;
   fs::path worker_path;
   if (argc >= 2) worker_path = argv[1];
   else {

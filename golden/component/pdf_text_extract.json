@@ -1,0 +1,10 @@
+{
+  "benchmark": "component.pdf_text_extract",
+  "version": "2.0.0",
+  "verification": {
+    "page_count": 50,
+    "text_checksum": 2989421213432640098,
+    "text_object_count": 50,
+    "total_text_bytes": 201059
+  }
+}

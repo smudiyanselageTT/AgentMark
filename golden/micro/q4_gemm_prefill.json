@@ -1,0 +1,9 @@
+{
+  "benchmark": "micro.q4_gemm_prefill",
+  "version": "1.0.0",
+  "verification": {
+    "output_checksum": -5994154080006191339,
+    "total_elements": 230854492160,
+    "total_ops": 10
+  }
+}

@@ -1,4 +1,5 @@
 #include "agentmark/output.h"
+#include "agentmark/thread_config.h"
 #include "agentmark/timer.h"
 #include <nlohmann/json.hpp>
 #include <sqlite3.h>
@@ -50,7 +51,9 @@ static std::vector<ConfigEntry> parse_toml_config(const std::string& config_text
 }
 
 int main() {
-  const int REPEATS = 100;
+  agentmark::init_thread_config();
+  bool ref = agentmark::is_ref_size();
+  const int REPEATS = ref ? 20000 : 100;
   const int NUM_TOOLS = 20;
   const int NUM_CONFIG_KEYS = 50;
   const uint32_t seed = 42;

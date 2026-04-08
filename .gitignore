@@ -23,5 +23,30 @@ agentmark_publish/
 e2e_results.json
 e2e_run_results.json
 
+# Generated benchmark data (recreated via `python3 agentmark.py gen-data`)
+data/bpe/
+data/documents/test/
+data/documents/ref/
+data/html/
+data/images/
+data/json/test/
+data/json/ref/
+data/jsonl/
+data/markdown/
+data/pdf/
+data/sessions/
+data/sse/
+data/vectors/
+data/vocab/test/
+data/vocab/ref/
+
+# Keep original static data (json/payload, vocab files, documents)
+# but ignore size-specific generated subdirectories
+!data/generators/
+
 # Optional: downloaded models (keep script, ignore large binaries)
 data/models/downloaded/
+
+# Benchmark results
+build/results*.json
+build/report*.html

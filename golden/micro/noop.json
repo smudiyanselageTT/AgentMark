@@ -4,6 +4,9 @@
   "verification": {
     "constant": 42,
     "success": true,
-    "shape": [1, 1]
+    "shape": [
+      1,
+      1
+    ]
   }
 }

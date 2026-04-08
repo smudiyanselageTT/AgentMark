@@ -1,1 +1,7 @@
-{"benchmark":"component.advantage_gae","version":"1.0.0","verification":{"advantage_checksum":35723422808498457}}
+{
+  "benchmark": "component.advantage_gae",
+  "version": "1.0.0",
+  "verification": {
+    "advantage_checksum": 35723422808498457
+  }
+}

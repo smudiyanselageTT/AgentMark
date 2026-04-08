@@ -1,1 +1,8 @@
-{"benchmark":"e2e.edge_voice_agent","version":"1.0.0","verification":{"keyword_detections":500,"total_bins":256000}}
+{
+  "benchmark": "e2e.edge_voice_agent",
+  "version": "1.0.0",
+  "verification": {
+    "keyword_detections": 500,
+    "total_bins": 256000
+  }
+}

@@ -2,9 +2,9 @@
   "benchmark": "micro.composite",
   "version": "1.0.0",
   "verification": {
+    "final_token_count": 67960,
     "json_record_count": 33980,
     "regex_extract_count": 67960,
-    "final_token_count": 67960,
     "token_checksum": 0
   }
 }
