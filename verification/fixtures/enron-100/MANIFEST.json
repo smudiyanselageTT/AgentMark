@@ -1,0 +1,509 @@
+{
+  "generator": "tools/gen_enron_corpus.py",
+  "seed": 42,
+  "n": 100,
+  "shapes": "multipart/mixed+alt (40%), QP text (30%), base64 text (20%), ascii (10%)",
+  "threads": 74,
+  "messages": [
+    {
+      "file": "msg-0000.eml",
+      "bytes": 630,
+      "sha256": "3cf7a28562bb061042a010f3c90382aa3bad929ae9314ea5174b88df29ca236c"
+    },
+    {
+      "file": "msg-0001.eml",
+      "bytes": 615,
+      "sha256": "97f1e78550dbdec5833b047942dd4f40b30bebed1a394485f0d24fe396d6ce8f"
+    },
+    {
+      "file": "msg-0002.eml",
+      "bytes": 3066,
+      "sha256": "e8186e39b9b25f8fb96673015b29493468b5f7b8c6195e661966313d6e563b55"
+    },
+    {
+      "file": "msg-0003.eml",
+      "bytes": 601,
+      "sha256": "3817ecd109b94b35e9cbc40c6bb5799840ddbef8826dbf310ad82cc2dfe241ea"
+    },
+    {
+      "file": "msg-0004.eml",
+      "bytes": 3208,
+      "sha256": "9f0b60c6e77e5790790e2b3f41e78d32a26edcfdef05c722de9b7feaf9d520ee"
+    },
+    {
+      "file": "msg-0005.eml",
+      "bytes": 636,
+      "sha256": "bb69a119c1f9c369e3093d939a95aa7a17e2be9c4efc05724ab010a7b05fc70a"
+    },
+    {
+      "file": "msg-0006.eml",
+      "bytes": 669,
+      "sha256": "1c9a2b43f1663da868b764b60850ace3f06a42457249246ba05359c545aa6b94"
+    },
+    {
+      "file": "msg-0007.eml",
+      "bytes": 577,
+      "sha256": "6d71baeadf7bfd455284dd12e0331f15a9e07c4648ed528db8a8af00326c4e4a"
+    },
+    {
+      "file": "msg-0008.eml",
+      "bytes": 3353,
+      "sha256": "49fb081d5764d159593b6675975da77b0f2f564b7ac8516935d84adc5884131c"
+    },
+    {
+      "file": "msg-0009.eml",
+      "bytes": 604,
+      "sha256": "d7664b63c2309d97ef1d0d04e5023119e073b328c72c614fc76a356d9291e981"
+    },
+    {
+      "file": "msg-0010.eml",
+      "bytes": 623,
+      "sha256": "af1fb115f8677e745248ecc45860ad056b6e350117257ae31f2d42cf495b47e9"
+    },
+    {
+      "file": "msg-0011.eml",
+      "bytes": 652,
+      "sha256": "e16052d27bdf20fb12c7f046368dab60aaae9535cf869fb88995d374874dd8f9"
+    },
+    {
+      "file": "msg-0012.eml",
+      "bytes": 3251,
+      "sha256": "e9a0b386c622b372c137e9d90709f88eb20312f26ad0cc2c06008059c54f00e8"
+    },
+    {
+      "file": "msg-0013.eml",
+      "bytes": 3367,
+      "sha256": "e1149ad112db1c72f001d5e62c98aed72445310b95d5b778217600bf91b4e116"
+    },
+    {
+      "file": "msg-0014.eml",
+      "bytes": 634,
+      "sha256": "9f44ae08d4bcddd5e0776411e2c9a88d8f2946f1a4a12e72a2d3b27c117283d5"
+    },
+    {
+      "file": "msg-0015.eml",
+      "bytes": 3291,
+      "sha256": "c6a49678cd6c91b7370cfafe554d2641156b787a0567b76fba5e928675203b60"
+    },
+    {
+      "file": "msg-0016.eml",
+      "bytes": 3347,
+      "sha256": "1223a16b34853a1c087d2d05b1cb91afa5d6f88d15516a2889b79bf1346b89f4"
+    },
+    {
+      "file": "msg-0017.eml",
+      "bytes": 3146,
+      "sha256": "ec4198dbeed16bfe5817ee8f5d57f13955b64412ad76856209c3de72f70b511f"
+    },
+    {
+      "file": "msg-0018.eml",
+      "bytes": 699,
+      "sha256": "a89604083bfba978060095d70519c0e0d04a681baf2cb063f9ede0f9bfefd65d"
+    },
+    {
+      "file": "msg-0019.eml",
+      "bytes": 535,
+      "sha256": "407996ee62a95e00deadce748b58763b717442c81a1bef2b06f6b2dbb0c2b675"
+    },
+    {
+      "file": "msg-0020.eml",
+      "bytes": 738,
+      "sha256": "0abcf2fc2f3ae597c8be739e0d093e1819d48bc602e8fa5222dbcc16c2196e93"
+    },
+    {
+      "file": "msg-0021.eml",
+      "bytes": 3103,
+      "sha256": "1408d395773a68fe347ae034d6ecda5af25d73a97ecb9feaa6d46ec641d32fdc"
+    },
+    {
+      "file": "msg-0022.eml",
+      "bytes": 672,
+      "sha256": "da0035cfc33d95e81cbc191461f9b3f656aa61db4d8c36ad24a317e4bdccfbce"
+    },
+    {
+      "file": "msg-0023.eml",
+      "bytes": 500,
+      "sha256": "39f5edd85a940b1e33cfd46dc9307fa67775aa0552c4cac42fdabe4e5a472849"
+    },
+    {
+      "file": "msg-0024.eml",
+      "bytes": 632,
+      "sha256": "b65fcf6576c83bd590b158180d773fc00a5b805afd50d6f20becf77d429eba85"
+    },
+    {
+      "file": "msg-0025.eml",
+      "bytes": 3211,
+      "sha256": "aee72a6c0d5f8649d3270475cc86f57f08a3db1c3646a4ab0840af0ea285785e"
+    },
+    {
+      "file": "msg-0026.eml",
+      "bytes": 450,
+      "sha256": "9d7d857f8cd204dcfe3f238c64bff100b96105c1170346fae4f12930bd285d1b"
+    },
+    {
+      "file": "msg-0027.eml",
+      "bytes": 537,
+      "sha256": "5c1a40c7899bfc9e6ba725dabea33135564ba135253c9d90937fffb5829cbe77"
+    },
+    {
+      "file": "msg-0028.eml",
+      "bytes": 635,
+      "sha256": "7efa7e9ca86e9d7e18134615aec43fb1577a15b4041910f933e6ed70817e3bdf"
+    },
+    {
+      "file": "msg-0029.eml",
+      "bytes": 505,
+      "sha256": "b18bcae9fdec98a55747fc2a47c4aebff1d11bfe01de44870239a243ee0b49d2"
+    },
+    {
+      "file": "msg-0030.eml",
+      "bytes": 3194,
+      "sha256": "ba0453b98185442c7e6ec08b3874727f20fc6197b22fb670189892eefd4a28f7"
+    },
+    {
+      "file": "msg-0031.eml",
+      "bytes": 3241,
+      "sha256": "4eabc385298ccb3c19f72cbbb752eaf5ba3302072e1e6c7106d2be34cdb15675"
+    },
+    {
+      "file": "msg-0032.eml",
+      "bytes": 3169,
+      "sha256": "7bb8d9da84486810b7da26b6210972e3d0d8d174c9eb6f7444cc197e72169071"
+    },
+    {
+      "file": "msg-0033.eml",
+      "bytes": 552,
+      "sha256": "2d310f0f0e5d7304e0031f95b3d90cc9ce88d6808a601d5078133b084b98280a"
+    },
+    {
+      "file": "msg-0034.eml",
+      "bytes": 3088,
+      "sha256": "b4e035dfc170cb775650e5a9f5f9550e4b518a9cb66dcfdb4b6bf27beb477bc2"
+    },
+    {
+      "file": "msg-0035.eml",
+      "bytes": 3329,
+      "sha256": "835f6caf2ad06708fcc6e5ddf40304fa9c1f7325ad10120674fb6c336deebf12"
+    },
+    {
+      "file": "msg-0036.eml",
+      "bytes": 3134,
+      "sha256": "9008d1991504bd29dde46a46b330a1265f2d262518dd7f1dcfd26bdf621addcf"
+    },
+    {
+      "file": "msg-0037.eml",
+      "bytes": 614,
+      "sha256": "73f6fa12a676d67b68170d06879a2e50cf914196e20109d8d27ce59dba696ac5"
+    },
+    {
+      "file": "msg-0038.eml",
+      "bytes": 551,
+      "sha256": "05888e1e9420d1b74d9c52252133572020984270b3c4015e7f873ab6a426cbd3"
+    },
+    {
+      "file": "msg-0039.eml",
+      "bytes": 3173,
+      "sha256": "82d6b7f91ede1dd64be930475ab8d82cf06afa2ff6435cfe9f99e806ecc6fa25"
+    },
+    {
+      "file": "msg-0040.eml",
+      "bytes": 559,
+      "sha256": "0dd0b33bd148d43bcf55ba4bd7134758153625efe6591a010d9112ea6bf9aaa7"
+    },
+    {
+      "file": "msg-0041.eml",
+      "bytes": 527,
+      "sha256": "6ad1fc3ac226deb380b9a42cf902de9ede6e1d52a7b81201909a48e49f23fdf5"
+    },
+    {
+      "file": "msg-0042.eml",
+      "bytes": 669,
+      "sha256": "8768a698ba19d98eb86644aae93449763059aef95206271de906a71f9900b9de"
+    },
+    {
+      "file": "msg-0043.eml",
+      "bytes": 442,
+      "sha256": "4ecd4158de7530f0b8f379934bc377e2c7b1a41acafc1251c61ba995f62a81d4"
+    },
+    {
+      "file": "msg-0044.eml",
+      "bytes": 3392,
+      "sha256": "c777a2a552eb93eb20bc96bc889606eeff9cd7291de8b55fe1acbb9b8531d666"
+    },
+    {
+      "file": "msg-0045.eml",
+      "bytes": 3184,
+      "sha256": "623fee452702aa975ef0e45b38eb0020f358b67b0792f84e00220fb4c284ad39"
+    },
+    {
+      "file": "msg-0046.eml",
+      "bytes": 542,
+      "sha256": "eda48ee7ea1c46c6a0f1ba9a3c8b91ea7906db512a000d4722dfd62367be74ea"
+    },
+    {
+      "file": "msg-0047.eml",
+      "bytes": 3259,
+      "sha256": "f21cbe6008f5e49603b93c9080f1d54a2cb2286482143afce24a8bcf8d553218"
+    },
+    {
+      "file": "msg-0048.eml",
+      "bytes": 691,
+      "sha256": "9a12ce978a197024c95e15687751bbae613e141dff5f2b08271b811d3cd2680e"
+    },
+    {
+      "file": "msg-0049.eml",
+      "bytes": 502,
+      "sha256": "e36da1c5728bc4e0c0dba9d39b0749091fb9a26a6e229784a4c2080aba34e3bd"
+    },
+    {
+      "file": "msg-0050.eml",
+      "bytes": 680,
+      "sha256": "5b255984d3609d2f0c0cf06bfd38f3871955115bd7d48330c5e9d2b07a77d4f7"
+    },
+    {
+      "file": "msg-0051.eml",
+      "bytes": 3119,
+      "sha256": "68d179e84f7255b1f25eb16de56b1712a7de2452847e6be7d34bf4a6e2ab181c"
+    },
+    {
+      "file": "msg-0052.eml",
+      "bytes": 745,
+      "sha256": "518c36d80cd4673270eb36cbbc16a32720a391399f168e39bd8f5d7bd9a86912"
+    },
+    {
+      "file": "msg-0053.eml",
+      "bytes": 3214,
+      "sha256": "9a05535df70627a91980ad1b36f490578c374fd92ba4ab52374c66a890e80156"
+    },
+    {
+      "file": "msg-0054.eml",
+      "bytes": 517,
+      "sha256": "dfef9ce6c28ca0c949d07e30390108e1ef001060dc042bb1305754f42c76ec0e"
+    },
+    {
+      "file": "msg-0055.eml",
+      "bytes": 630,
+      "sha256": "fde15b3c3d219fbe546b8c91e8d8488c0e85450a26f4aae67c6f736f4f6a1cb1"
+    },
+    {
+      "file": "msg-0056.eml",
+      "bytes": 642,
+      "sha256": "9090eceb2eb677cbe212e9697fa00e590c140e4afdb735a209891aba076e3ea9"
+    },
+    {
+      "file": "msg-0057.eml",
+      "bytes": 3118,
+      "sha256": "1c4b2ac4f82d91f201645544cfcf38498b12210a5cce191cc8966bf4449bfd48"
+    },
+    {
+      "file": "msg-0058.eml",
+      "bytes": 3263,
+      "sha256": "462c93b1f4de1976064cd813ff36aa728b9a0550676451ab58a69cdaf1d912d8"
+    },
+    {
+      "file": "msg-0059.eml",
+      "bytes": 3276,
+      "sha256": "bce1562c8e62b6fbfb5e9f733a895d3cf9258e92838034358b2890f89b900e29"
+    },
+    {
+      "file": "msg-0060.eml",
+      "bytes": 625,
+      "sha256": "8f5c388a872b30c7d5375d712fb513334cf2f4fcb8efa35a54778d42c6e2559b"
+    },
+    {
+      "file": "msg-0061.eml",
+      "bytes": 3097,
+      "sha256": "a5a0ffad210871ed2ee603061831e537bf804681d1e44bd70ac957e5b4f19685"
+    },
+    {
+      "file": "msg-0062.eml",
+      "bytes": 644,
+      "sha256": "68f26ee442e939af88b10f51f880391ec51ad8ab04c2f687cba597ab5c2fb46d"
+    },
+    {
+      "file": "msg-0063.eml",
+      "bytes": 522,
+      "sha256": "ace1c629094a88704ffd2271aca14a0b651738a5eee87f1b432304623f2099bd"
+    },
+    {
+      "file": "msg-0064.eml",
+      "bytes": 3075,
+      "sha256": "b353c81e3cd0a76dd95d080f1898f1874928f42468f9fcf3f80306e2092ffd34"
+    },
+    {
+      "file": "msg-0065.eml",
+      "bytes": 611,
+      "sha256": "4a3225c9350c67cbedf378bdf5559bfbddaea4dccbc766ea5502b1b58c070b9d"
+    },
+    {
+      "file": "msg-0066.eml",
+      "bytes": 3283,
+      "sha256": "0539e4ff4a7d849807eb6fe58a39e5751c34dd26852e9e5b72d052a093cd6df9"
+    },
+    {
+      "file": "msg-0067.eml",
+      "bytes": 3095,
+      "sha256": "d30a79c4308102e0eb2be64aa5c79db73ee683d14804fecab16b9df4566a0503"
+    },
+    {
+      "file": "msg-0068.eml",
+      "bytes": 699,
+      "sha256": "91cd4bc44b395037c96f1b2056bc6e0f3af1528b146580bff7e04bb216b651f7"
+    },
+    {
+      "file": "msg-0069.eml",
+      "bytes": 514,
+      "sha256": "0a289a9af69e3da8a23c7787a7668b188ff6da078aba79fa41c018e6a872410d"
+    },
+    {
+      "file": "msg-0070.eml",
+      "bytes": 3135,
+      "sha256": "7aae528de261d22c912d8224b4f303e071ff1dcb0555950b25aada68735887be"
+    },
+    {
+      "file": "msg-0071.eml",
+      "bytes": 3227,
+      "sha256": "46a737b2c280bcf5457499965deee934ea6712e4200f516690dcdc91fcd9763b"
+    },
+    {
+      "file": "msg-0072.eml",
+      "bytes": 555,
+      "sha256": "95313b90dedf4d6d7d8b1ee4cc2cf6c1ecf702710b3913ac09457c6ec738b3ef"
+    },
+    {
+      "file": "msg-0073.eml",
+      "bytes": 548,
+      "sha256": "92ccab4ece5d8e1542e26c7316ba1dfa2bcb6040c386ac3d91054561cd73f85e"
+    },
+    {
+      "file": "msg-0074.eml",
+      "bytes": 3108,
+      "sha256": "64567e7b9e4ca04fa52703abb67cd12b7e1e9a5916aad95915cb5deb65934786"
+    },
+    {
+      "file": "msg-0075.eml",
+      "bytes": 509,
+      "sha256": "ae3ffdc68373632eae4791e7b822289e5bff174f78b10b2910eb4bbb40905183"
+    },
+    {
+      "file": "msg-0076.eml",
+      "bytes": 521,
+      "sha256": "d9c276025adee939f0f03dae12f22d7e4828ee2e5944a58825df948606f310be"
+    },
+    {
+      "file": "msg-0077.eml",
+      "bytes": 3111,
+      "sha256": "f997de146a0ddd64e4598b055f3b7c53ae578c8c2b140d72a53a38280848be41"
+    },
+    {
+      "file": "msg-0078.eml",
+      "bytes": 3280,
+      "sha256": "3a306f184c331a0906e0b27aaca4f670105b90707cb049c348b8bec100a7fa6f"
+    },
+    {
+      "file": "msg-0079.eml",
+      "bytes": 559,
+      "sha256": "5d910ea75f6550ffb94553317a00d2c64bada1206aea626e9c122f2059ac74af"
+    },
+    {
+      "file": "msg-0080.eml",
+      "bytes": 3076,
+      "sha256": "7ce4daafe041e51733f593b2fd98ef60afa868fd08ce31975cc79fa6fe893f3a"
+    },
+    {
+      "file": "msg-0081.eml",
+      "bytes": 650,
+      "sha256": "b9ccd088492323dda06ce3ecdcf318b753871b256881423333b28d6a7133b5e5"
+    },
+    {
+      "file": "msg-0082.eml",
+      "bytes": 578,
+      "sha256": "9105b2748f6aeb760232b623923105cee0f3c651bc983284d41eff1f81ca3781"
+    },
+    {
+      "file": "msg-0083.eml",
+      "bytes": 758,
+      "sha256": "914d60b628a3ac573bd3e38d2675e28a9e9a68f1a4a2775e8046bc4806215c3e"
+    },
+    {
+      "file": "msg-0084.eml",
+      "bytes": 529,
+      "sha256": "00c18f70ecf9126dbb7df1ff42736c818d4958b2a8d7769a5bfcf834c30c17c1"
+    },
+    {
+      "file": "msg-0085.eml",
+      "bytes": 464,
+      "sha256": "b926fd8623ec317c148441204ddb800219120cee20eb4f94072d60893d82c0e0"
+    },
+    {
+      "file": "msg-0086.eml",
+      "bytes": 617,
+      "sha256": "5a131681ae357d04b08e44715c83bb9132904a62f2f9c8cc28bd454f60b7d83c"
+    },
+    {
+      "file": "msg-0087.eml",
+      "bytes": 531,
+      "sha256": "b0e6877de05d9cc402a0afe7d2528d20e94a823e5baedf9c8080ae15b7caca61"
+    },
+    {
+      "file": "msg-0088.eml",
+      "bytes": 3123,
+      "sha256": "14dd6804046c16f4593cc4299c4d75d8ec1e1d5126c199ee57bd85c39cd8a628"
+    },
+    {
+      "file": "msg-0089.eml",
+      "bytes": 596,
+      "sha256": "c9fccb37c1e51f33578641725fb3a1eacf500ef4a6fc7ece842f0213c168451b"
+    },
+    {
+      "file": "msg-0090.eml",
+      "bytes": 526,
+      "sha256": "b9e2dd26ece921df8cf5e738e8e6ac4855861136292311103a0f4bef0ef5b603"
+    },
+    {
+      "file": "msg-0091.eml",
+      "bytes": 3141,
+      "sha256": "22d6e9beb05dfb4a292726284fcb802f21eda84c7eacc69ccac3248a03268d43"
+    },
+    {
+      "file": "msg-0092.eml",
+      "bytes": 3209,
+      "sha256": "59027ae1261de25b4b7a978ad245501db8d5eb6ceda62c59ff99fe089f187734"
+    },
+    {
+      "file": "msg-0093.eml",
+      "bytes": 3262,
+      "sha256": "cf1e786cd48abff8421595e990e2a69d4a4ef60a35c01ff6c31f79de370cb2e3"
+    },
+    {
+      "file": "msg-0094.eml",
+      "bytes": 601,
+      "sha256": "6095179a433de3ba79c2a52f4e1ea277368b08edff414697323c81ac65602f37"
+    },
+    {
+      "file": "msg-0095.eml",
+      "bytes": 626,
+      "sha256": "a7ed039e0e28823cf20c9169014861565ce1fdc40ee5bab4016fa528e7c2bddc"
+    },
+    {
+      "file": "msg-0096.eml",
+      "bytes": 691,
+      "sha256": "5f01b1410ab01a1304e6c27bc37af96589cc8bceebb132f0b808eb5393afca8b"
+    },
+    {
+      "file": "msg-0097.eml",
+      "bytes": 434,
+      "sha256": "4307d18609ad7aa95ceb7ceed766fafc2335f0c93527ae110d0b7d1a92597b2e"
+    },
+    {
+      "file": "msg-0098.eml",
+      "bytes": 502,
+      "sha256": "30c53d6f8623e21f1d1105471249d0ba42b2e68a568bf5cde15cba0a6a2cfff4"
+    },
+    {
+      "file": "msg-0099.eml",
+      "bytes": 623,
+      "sha256": "bf4f20d2588a4764c8ee020f9106fa2de2919e875e2bba13c2703e38a6d737e7"
+    }
+  ]
+}

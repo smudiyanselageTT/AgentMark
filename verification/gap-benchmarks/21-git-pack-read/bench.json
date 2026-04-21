@@ -1,0 +1,42 @@
+{
+  "$schema": "https://tenstorrent.github.io/agentmark/schemas/bench.schema.json",
+  "id": "git_pack_read",
+  "gap_candidate_index": 21,
+  "tier": "component",
+  "weight_band": "b_med",
+  "status": "scaffold",
+  "driving_scenario": "W1-repo",
+  "rationale": "Git pack object read; blame/log in repo tasks",
+  "kernels": [
+    "libgit2 pack-object read + delta inflate"
+  ],
+  "fixtures": [
+    "fixtures/repo-lodash@<sha>/.git"
+  ],
+  "sizes": {
+    "mini": {
+      "time_budget_s": 1,
+      "description": "smoke / per-PR CI"
+    },
+    "ref": {
+      "time_budget_s": 30,
+      "description": "canonical reproducible"
+    },
+    "large": {
+      "time_budget_s": 300,
+      "description": "stress shape"
+    }
+  },
+  "metric": {
+    "primary": "wall_seconds",
+    "secondary": []
+  },
+  "determinism": {
+    "seedable": true,
+    "ulp_tolerance": null
+  },
+  "platform_dependencies": [],
+  "blocked_by": null,
+  "optional": false,
+  "measured_finding": null
+}

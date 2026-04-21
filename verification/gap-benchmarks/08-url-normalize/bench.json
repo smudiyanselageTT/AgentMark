@@ -1,0 +1,42 @@
+{
+  "$schema": "https://tenstorrent.github.io/agentmark/schemas/bench.schema.json",
+  "id": "url_normalize",
+  "gap_candidate_index": 8,
+  "tier": "micro",
+  "weight_band": "b_low",
+  "status": "scaffold",
+  "driving_scenario": "W2",
+  "rationale": "RFC 3986 canonicalization per link",
+  "kernels": [
+    "RFC 3986 normalize + IDNA"
+  ],
+  "fixtures": [
+    "fixtures/web/url-list.txt"
+  ],
+  "sizes": {
+    "mini": {
+      "time_budget_s": 1,
+      "description": "smoke / per-PR CI"
+    },
+    "ref": {
+      "time_budget_s": 30,
+      "description": "canonical reproducible"
+    },
+    "large": {
+      "time_budget_s": 300,
+      "description": "stress shape"
+    }
+  },
+  "metric": {
+    "primary": "wall_seconds",
+    "secondary": []
+  },
+  "determinism": {
+    "seedable": true,
+    "ulp_tolerance": null
+  },
+  "platform_dependencies": [],
+  "blocked_by": null,
+  "optional": false,
+  "measured_finding": null
+}

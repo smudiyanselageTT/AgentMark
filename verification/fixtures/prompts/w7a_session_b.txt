@@ -1,0 +1,11 @@
+[[BENCH-W7a-sessionB-91de4a]]
+Use the `read` tool to open `SLA_SUMMARY.md` in the workspace root. Look
+for the entry where `tier: P2`. Take its `response_minutes` and
+`resolution_minutes`. An incident was triaged at 2026-04-21T09:14:00Z.
+Add response_minutes to the triage time; that is RESPONSE_BY. Add
+resolution_minutes to the triage time; that is RESOLUTION_BY.
+
+Output exactly three lines and nothing else:
+RESPONSE_BY=<ISO-8601 UTC, e.g. 2026-04-21T09:26:00Z>
+RESOLUTION_BY=<ISO-8601 UTC>
+W7a-sessionB-DONE

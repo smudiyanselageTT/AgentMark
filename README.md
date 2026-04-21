@@ -2,7 +2,9 @@
 
 A CPU benchmark suite for AI agent and LLM inference workloads. AgentMark measures how well a processor handles the full spectrum of agentic AI operations -- from orchestration and structured data parsing to quantized matrix algebra and memory-bandwidth-limited inference kernels.
 
-**53 benchmarks** across 3 tiers, with data-scaled workloads that run for seconds (test) or minutes (ref) per benchmark.
+**59 benchmarks** across 3 tiers, with data-scaled workloads that run for seconds (test) or minutes (ref) per benchmark. The suite grew from 53 to 59 after an empirical verification campaign (see [verification/findings/](verification/findings/)) measured OpenClaw end-to-end on H-NAT (Apple Silicon, Node.js v25 + Ollama) and revealed that **60–65 % of agent-turn CPU lives in the Node.js runtime startup layer** -- a region the original 53 kernels did not cover. Six new Node-runtime benchmarks now close that gap.
+
+> **Just want to run it?** → [USAGE.md](USAGE.md) is the hands-on guide: prerequisites, build + run, interpret the report, regression-diff two runs, and the full profiling workflow (Linux `perf`, cross-platform flame graphs, time-axis flame charts).
 
 ## Why AgentMark?
 
@@ -130,14 +132,83 @@ After the final layer, the logit vector (151K entries for Qwen, 262K for Gemma) 
 
 This is the last step before each token is emitted, so its latency directly affects perceived generation speed. → `vocab_sampling`
 
+## The Node.js Runtime Story
+
+Both OpenClaw and a growing fraction of the modern agent stack (LangChain-JS, Mastra, Vercel AI SDK, Claude-Code, Cursor CLI) are *Node.js applications*. Before a single token of inference runs, the host CPU has to pay the cost of standing up a V8 isolate, walking a 2 000+ file module graph, parsing TypeScript on the fly, and keeping a garbage-collected heap alive across session and transcript data.
+
+Verification on H-NAT (F01–F06, 90 controlled runs across P1–P3, W1–W6, and the N-track micro-suite) showed this layer is **not amortizable in the common case** (the CLI spawns a fresh Node process per invocation) and consistently consumes **60–65 % of active CPU** across *every* persona workload measured -- from a single `openclaw --version` to a 27-turn lodash refactor. It behaves architecturally very differently from the inference kernels above: lots of small, pointer-chasing work over a deep heap, dominated by branchy dispatch, indirect calls through V8's inline caches, and short bursts of GC.
+
+These six benchmarks decompose that layer into the operations that an architect can reason about independently. They are intentionally framework-agnostic -- the hot paths are in Node/V8 core, not in OpenClaw-authored code -- so a microarchitecture that speeds them up will also speed up LangChain-JS, Cursor, and every other Node-based agent runtime.
+
+### Process bring-up and module graph (cold path, per invocation)
+
+Every `openclaw …` invocation in `--local` mode begins with the exact same work. Verification (F01, F02) measured ~17.8 s of cumulative active CPU on H-NAT per invocation, with the following decomposition:
+
+| What happens | CPU work | Benchmark |
+|---|---|---|
+| Node.js process start (V8 isolate init, intrinsics, built-in modules registration) | Dense sequence of short C++ frames invoked from V8 bootstrap; hot in branch predictor and I-cache; ~50 ms floor even for `node -e "process.exit(0)"` | `cold_module_graph` (floor term) |
+| Recursive `require()` / ESM resolver over 2 000+ `.js` / `.mjs` / `package.json` files | For each specifier: path normalize → directory walk → `package.json` read → extension probing. ~823 ms of `module_resolution` + ~326 ms of `fs_io` + ~183 ms of `path_ops` per cold spawn | `cold_module_graph`, `node_module_resolution`, `node_path_ops` |
+| Synchronous `readFileSync` / `realpathSync` / `statSync` issued by the CommonJS + ESM loaders | Many thousands of short syscalls; memory-latency- and branch-bound; gated by kernel round-trip, not by compute | `node_fs_module_load` |
+| `jiti` on-demand TypeScript compilation (OpenClaw ships its plugin manifest as `.ts` and compiles on import) | Parse TS → desugar → re-emit CJS → cache in-heap; dominated by string walking and AST allocation | `node_plugin_bootstrap` |
+| OpenClaw plugin discovery (sdk-alias normalization, `openclaw-root` probing, provider manifest load) | String interning, map lookups, JSON parse of plugin manifests; runs once per spawn and cannot be cached on disk across processes | `node_plugin_bootstrap` |
+
+The single largest bucket (`plugin_bootstrap` ≈ 18 s per invocation) is **measurement-driven**: F02 verified it does not amortize across consecutive CLI calls in `--local` mode, and F03 showed that only daemon/gateway mode moves it into one-time startup cost (break-even vs local mode at turn 2).
+
+### Heap pressure from session and transcript state
+
+As a conversation grows -- `sessions.json` indexes thousands of turns, `.jsonl` transcripts cross 10–100 MB, the active KV cache grows linearly with context -- V8's generational GC moves from a ~15 % share of CPU to more than 50 %:
+
+| What happens | CPU work | Benchmark |
+|---|---|---|
+| Frequent allocation of short-lived JSON objects during transcript parse and re-serialize | High nursery churn; Scavenger runs often but cheaply | `gc_pressure` (p50 class, 10 MB heap) |
+| Large old-gen arrays holding session index + KV cache metadata, with long survival and periodic mutation | Mark-Compact and incremental marking dominate; pause time grows superlinearly with old-gen size | `gc_pressure` (p99 class, 100 MB heap) |
+| Write barriers fired for every object reference update (`parentId` links, tool-result backpointers) | Every slot write traps into the runtime; branch-heavy and poorly predictable | `gc_pressure` |
+
+`gc_pressure` is parameterised by heap-size class (`p50=10 MB`, `p99=100 MB`). At p99 on H-NAT, GC consumed **53 % of active CPU** in the N4 micro-scenario -- the single largest bucket that emerges as production deployments accumulate context.
+
+### Backend regime: which inference stack did we measure?
+
+Ollama in production is almost always GPU-accelerated — Metal on macOS, CUDA on Linux with NVIDIA, ROCm on AMD. H-NAT is one of those regimes: Apple Silicon + Ollama/Metal + `gemma4:latest` (3B-Q4). **It is a GPU run, not a CPU run.** The ~50–100 ms/tok latency we observed is characteristic of *integrated / unified-memory GPU* inference; datacenter and discrete consumer GPUs are ~10× and ~3× faster respectively.
+
+Three Ollama regimes that differ architecturally:
+
+| Regime | Hardware | per-token (3B-Q4) | per-tool-call turn-around | Coverage |
+|---|---|---|---|---|
+| **A — integrated / unified memory** | M-series Metal (H-NAT), Adreno, Intel Arc iGPU | ~50–100 ms | ~500 ms – 2 s | **Measured (F01–F06)** |
+| **B — discrete consumer GPU** | NVIDIA 4070 / 4090, AMD 7900XT | ~10–30 ms | ~100–500 ms | **Not yet measured** |
+| **C — datacenter or spec-decoded** | H100 / A100, or 3B + speculative decoding | ~1–5 ms | ~5–20 ms | **Not yet measured** |
+
+**What changes across regimes:**
+
+- *Backend-insensitive* (findings hold as-is): `plugin_bootstrap`, `cold_module_graph`, `node_fs_module_load`, `node_module_resolution`, `node_path_ops`, `gc_pressure`. These measure Node.js startup and GC, which run in the client process regardless of where the model runs. Absolute costs (~18 s plugin-bootstrap, ~1.3 s cold module graph) are invariant.
+- *Backend-sensitive* (per-turn share shifts): the **share** of per-turn CPU owned by the Node-runtime layer grows as model latency drops. At regime A it is ~65 %; at regime C it rises toward ~95 % because the Node cost stays flat while the model shrinks.
+- *Regime-flipping* (finding actually reverses): **event-loop lag** and **`child_process.spawn` overhead**.
+  - On regime A (measured): N2 event-loop delay p99 < 10 ms at 16-client saturation is > 4 orders of magnitude below per-request model latency; N5 ~5 ms per spawn is < 1 % of tool-call turn-around. Both are invisible.
+  - On regime C (extrapolated): 2–10 ms event-loop jitter is *visible in p99* once the inter-message gap collapses into the same order of magnitude; the same 5 ms spawn becomes **10–50 % of per-tool-call latency**. Multi-tenant gateway saturation at 10k+ msg/s is reachable against an H100 but not against Metal.
+
+For regimes B and C, `event_loop_latency` (id 35) and `subprocess_spawn_cost` (id 36) are conditional Tier-1 kernels in `verification/benchmark-map.json`, gated on a `low-latency-inference` scoring profile. The regime-A weights in this README should be re-derived once we measure regimes B and C; until then they are extrapolation.
+
+### What re-measurement on regime B / C would take
+
+The verification harness is already backend-agnostic — `profile_oc.py` and `run_scenario.py` wrap whatever `openclaw` is configured to talk to. Reproducing F01–F06 on another regime is operationally a matter of:
+
+1. Pointing `openclaw.json` at a second Ollama host (or llama.cpp server) on Linux + NVIDIA (regime B) or on a datacenter-class node (regime C).
+2. Re-running the primitives (P1 / P2a / P2b) with 5 reps each — gives a per-regime plugin-bootstrap ratio and fixes the share axis.
+3. Re-running N2 and N5 against the same backend — settles whether the regime-flip predictions hold quantitatively.
+
+Cost: a few CPU-hours of wall time per regime; no code changes required. Until this is done, every "X % of per-turn CPU" number in this README and in F05/F06 should be read as "on regime A".
+
 ## Benchmark Suite
 
-### Micro Tier (22 benchmarks)
+### Micro Tier (25 benchmarks)
 
 Kernel-level workloads that isolate specific CPU operations. Each measures a single computational pattern.
 
 | Benchmark | What It Measures | test → ref scaling |
 |-----------|-----------------|-------------------|
+| `cold_module_graph` | **Cold `require()` storm over a realistic 2 000-file Node module tree**; measures per-call module resolution + extension probing + `package.json` read. Framework-agnostic; isolates the AgentMark-addressable portion of OpenClaw's ~18 s plugin bootstrap | 500 → 5 000 files per import graph |
+| `node_module_resolution` | CommonJS + ESM specifier resolution only (path normalize → directory walk → extension probing), decoupled from fs_io by caching stat results in a pre-warmed map | 10K → 1M resolutions |
+| `node_path_ops` | `node:path` `normalize` / `relative` / `resolve` + `node:internal/url` file-URL conversion. Hot because every require() step walks many paths | 100K → 10M path ops |
 | `json_parse` | Large JSON ingest + structural traversal (nlohmann) | 5MB → 50MB payload |
 | `tokenizer` | BPE-style vocabulary mapping + whitespace tokenization | 1MB → 10MB text, 8K → 64K vocab |
 | `regex_extract` | RE2 pattern matching over model-output-like text | 2MB → 20MB text |
@@ -161,12 +232,15 @@ Kernel-level workloads that isolate specific CPU operations. Each measures a sin
 | `vocab_sampling` | **Top-k/top-p sampling** on 151K-262K vocab | 10K → 500K samples |
 | `noop` | Baseline harness sanity check (measurement overhead) | -- |
 
-### Component Tier (26 benchmarks)
+### Component Tier (29 benchmarks)
 
 Multi-operation subsystem workloads combining CPU patterns.
 
 | Benchmark | What It Measures | test → ref scaling |
 |-----------|-----------------|-------------------|
+| `node_plugin_bootstrap` | **End-to-end cold spawn of a Node-based agent CLI**: V8 bootstrap + jiti TS-on-demand compile + plugin manifest discovery + sdk-alias normalization. Reproduces the dominant (~18 s) bucket measured in F01 | 10 → 1K spawns |
+| `node_fs_module_load` | Synchronous `readFileSync` + `realpathSync` + `statSync` storm as the CJS/ESM loaders drive them. Memory-latency and syscall-round-trip bound; not CPU-bound | 2K → 200K syscalls |
+| `gc_pressure` | **V8 GC under P3-shaped session-store load**: allocate arrays of session-like JSON, serialize → drop → deserialize, collect Mark-Compact + Scavenger pause histogram. Parameterised by heap class (p50=10 MB, p99=100 MB) | 10MB heap, 10K ops → 100MB heap, 100K ops |
 | `rag_vector_search` | HNSW index build + queries at k=10 (hnswlib) | 50K vecs/500 queries → 500K/5K |
 | `rag_embedding` | Mock 384-d embedding generation for document chunks | 500 chunks×5 iter → 10K×50 |
 | `tool_wasm_sandbox` | Tool execution roundtrips (WAMR or process worker) | 1K → 500K calls |
@@ -208,6 +282,8 @@ Full pipeline workloads combining multiple operations.
 
 ## Quick Start
 
+**Core benchmarks (no Ollama, no network):** the default mode. Builds and runs all 59 kernels against bundled data and mock providers.
+
 ```bash
 # Build
 python3 agentmark.py build
@@ -226,12 +302,119 @@ python3 agentmark.py gen-data --size ref
 python3 agentmark.py run --size ref --skip-integrity --timeout 600 --report build/results_ref.json
 ```
 
+**Verification scenarios (Ollama + OpenClaw, end-to-end):** reproduces the measurements behind F01 through F08. Requires the Ollama setup from [Requirements → Ollama + local LLM models](#optional-ollama--local-llm-models).
+
+```bash
+# Pull the default verification models (~2.3 GB) — once
+ollama pull gemma4:latest && ollama pull nomic-embed-text
+
+# W7 — write-then-recall across storage tiers (single rep, H-NAT)
+python3 verification/tools/run_w7.py --rep 0 --out-root verification/runs/F08-recall
+
+# W8a — multi-agent coder→debugger→reviewer, pilot mode (gemma4 all three roles)
+python3 verification/tools/run_w8.py --rep 0 --out-root verification/runs/F08-codereview --max-iters 6
+```
+
+See [USAGE.md](USAGE.md) for the full end-to-end profiling workflow.
+
 ## Requirements
+
+### Core (always required)
 
 - CMake 3.20+
 - C++23-capable compiler (GCC 13+, Clang 16+, Apple Clang 15+)
 - Python 3.9+
 - Linux (x86_64 / ARM64) or macOS (ARM64)
+
+The 59 core kernels (`agentmark.py run`, Tiers 0–2) are self-contained: they use bundled data (test/train/ref sets), ship mock providers where a real LLM call would be, and **do not** require Ollama or any network service. This is the SPEC-style mode — reproducible, deterministic, portable across hardware.
+
+### Optional: Ollama + local LLM models
+
+Ollama is only needed for the **verification-campaign scenarios** under [`verification/`](verification/) — the end-to-end OpenClaw runs that produced F01 through F08 and that `USAGE.md §Profiling workflow` shows how to reproduce. If you are running AgentMark against the bundled harness only, you can skip this entire subsection.
+
+#### Install Ollama
+
+| Platform | Command |
+|---|---|
+| macOS | `brew install ollama` *or* download from [ollama.com/download/mac](https://ollama.com/download/mac) |
+| Linux (x86_64 / ARM64) | `curl -fsSL https://ollama.com/install.sh \| sh` |
+| Windows | [ollama.com/download/windows](https://ollama.com/download/windows) (native installer) |
+| Docker (any OS) | `docker run -d --gpus=all -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama` (drop `--gpus=all` for CPU-only) |
+
+Start the service and confirm it is listening:
+
+```bash
+ollama serve &               # or `brew services start ollama` on macOS, `systemctl --user start ollama` on Linux
+curl -s http://localhost:11434/api/tags | jq .   # should return a JSON object with an (initially empty) `models` array
+```
+
+OpenClaw (and therefore AgentMark verification) talks to Ollama at `http://localhost:11434` by default; override via `OPENCLAW_OLLAMA_URL` or `openclaw.json` if Ollama runs elsewhere.
+
+#### Required models
+
+The verification harness reads model names from environment variables (`OC_BENCH_MODEL`, `OC_W8_{CODER,DEBUGGER,REVIEWER}_MODEL`) with sensible defaults. The table below lists every model referenced in `verification/scenarios.md`, which scenarios use it, and whether it is mandatory to reproduce a given finding.
+
+| Model | Size (Q4) | Used by | Requirement level |
+|---|---:|---|---|
+| `gemma4:latest` | ~2.0 GB | P1, P2a, P2b, W1 (repo + algo), W2 (web-researcher), W3 (email-assistant), W4-captions, W6 (gateway), W7a-recall (pilot), W8a-codereview-triad (pilot, all three roles) | **Required** — default model for F01, F02, F04, F06, F07, F08-pilot |
+| `nomic-embed-text` | ~275 MB | W5 (memory index + query), any scenario that touches `openclaw memory search` | **Required** for W5 and any `memorySearch` path; optional otherwise |
+| `qwen2.5-coder:1.5b` | ~1.0 GB | W8a / W8b tiered-production — **coder** role | Optional (tiered W8 only) |
+| `qwen2.5-coder:3b` | ~2.0 GB | W8a / W8b tiered-production — **debugger** role | Optional (tiered W8 only) |
+| `qwen2.5-coder:7b` | ~4.7 GB | W8a / W8b tiered-production — **reviewer** role; also the documented minimum for passing the anchored-verdict contract in W8 (see F08 §7 note 7) | Optional (tiered W8 only) |
+| `qwen2.5:14b` | ~9.0 GB | W7a stretch goal — needed to pass the `sessionB_resolution_by` arithmetic gate that gemma4 misses | Optional (stretch; see F08 §2 / §7 note 1) |
+
+Pull the defaults (~2.3 GB total) — this is the minimum to reproduce F01/F02/F04/F06/F07 and the W7/W8 pilots:
+
+```bash
+ollama pull gemma4:latest
+ollama pull nomic-embed-text
+```
+
+Pull the tiered-W8 triad (adds ~7.7 GB) — needed only for `verification/scenarios.md §W8` tiered-production mode:
+
+```bash
+ollama pull qwen2.5-coder:1.5b
+ollama pull qwen2.5-coder:3b
+ollama pull qwen2.5-coder:7b
+```
+
+Pull the stretch model (adds ~9 GB) — needed only for a full-gate W7a pass:
+
+```bash
+ollama pull qwen2.5:14b
+```
+
+Total disk cost depends on which modes you plan to run:
+
+| Reproduction target | Models to pull | Total disk |
+|---|---|---:|
+| Core benchmarks only (no Ollama needed) | *(none)* | 0 GB |
+| F01 / F04 / F06 / F07 / F08 pilots | `gemma4:latest` + `nomic-embed-text` | ~2.3 GB |
+| + W8 tiered-production | + `qwen2.5-coder:{1.5b,3b,7b}` | ~10 GB |
+| + full W7a gate pass | + `qwen2.5:14b` | ~19 GB |
+
+#### Backend regime
+
+Ollama automatically uses Metal on Apple Silicon, CUDA on NVIDIA, and ROCm on AMD, falling back to CPU if none is available. **This matters for interpreting the verification findings**: the H-NAT numbers are Regime A (integrated / unified-memory GPU). If you reproduce on a discrete-consumer GPU (Regime B) or a datacenter-class node (Regime C), you should expect `event_loop_latency` and `subprocess_spawn_cost` to promote from negligible to first-order — see [Backend regime: which inference stack did we measure?](#backend-regime-which-inference-stack-did-we-measure) earlier in this document and `verification/benchmark-map.json §inference_regimes`.
+
+### Optional: profiling tools
+
+Needed only if you use the Linux-`perf` wrapper or regenerate flame graphs / chronograms yourself; see [USAGE.md §Profiling workflow](USAGE.md) for the full guide.
+
+- Linux `perf` (kernel ≥ 5.4) — for `verification/tools/perf_oc.sh`
+- Brendan Gregg's [FlameGraph](https://github.com/brendangregg/FlameGraph) — auto-fetched on first use by `verification/tools/flamegraph.sh`
+- Python 3.9+ (already required) is sufficient for `chronogram.py` and `cpuprofile_to_folded.py`
+
+### Portability across machines
+
+The core harness (`agentmark.py`, CMake, C++ kernels) uses no hardcoded paths at all. The verification harness (`verification/tools/*`) resolves every machine-specific value at runtime via `verification/tools/_bootstrap.sh`:
+
+- **Python / pytest**: picked up from `$AGENTMARK_PY` / `$AGENTMARK_PYTEST`, a repo-local `.venv`, or `python3` on `$PATH` — whichever exists first.
+- **Platform tag** (the `<host>` segment in `runs/<scenario>/<host>/live/rep-NN/`): defaults to `H-<os>-<arch>` (e.g. `H-linux-x86_64`, `H-macos-arm64`). Override with `AGENTMARK_PLATFORM=...` to pin an existing layout such as `H-NAT`.
+- **OpenClaw install location**: auto-probed from `npm root -g`, Homebrew (ARM and Intel), Linux distro defaults, and the resolution of `$(which openclaw)` — in that order.
+- **Scratch tmpdir**: `$TMPDIR` (honored on macOS) falling back to `/tmp` (Linux).
+
+See [USAGE.md → Portability](USAGE.md#portability-environment-variables-the-verification-harness-only) for the complete table of environment variables and [USAGE.md → Troubleshooting](USAGE.md#troubleshooting) for the common friction points when moving to a new host.
 
 ## SPEC-Inspired Configuration
 
@@ -317,14 +500,76 @@ Benchmarks that read external data files (markdown, JSON, HTML, images, PDF, JSO
 
 ## Scoring
 
-The **AgentMark Score** is a weighted geometric mean of per-benchmark normalized scores (0-100). Weights reflect each operation's share of real-world CPU time:
+The **AgentMark Score** is a weighted geometric mean of per-benchmark normalized scores (0-100). Weights reflect each operation's share of real-world CPU time, **calibrated against F01–F06 measurements on H-NAT** (see [Verification & Field Measurements](#verification--field-measurements) below):
 
 | Weight | Benchmarks | Why this weight |
 |--------|------------|----------------|
-| 0.10 | `q4_gemv`, `json_parse`, `tokenizer`, `regex_extract`, `quantized_gemm`, `composite` | Highest-frequency operations: GEMV runs for every generated token, JSON/tokenizer/regex run on every turn |
-| 0.06-0.08 | `q4_gemm_prefill`, `causal_attention`, `markdown_parse`, `sse_stream_parse`, `bpe_tokenize`, `rag_vector_search`, `rag_embedding`, `tool_wasm_sandbox` | Major subsystems: prefill GEMM, attention, and primary I/O parsing |
-| 0.03-0.05 | Most component benchmarks | Supporting operations: diff, file walk, context management, session persistence |
+| 0.12 | `node_plugin_bootstrap` | Measured to own **60–65 % of active CPU** on every persona workload (F01, F06); architecturally the dominant single bucket in production agent deployments |
+| 0.10 | `q4_gemv`, `cold_module_graph`, `gc_pressure`, `json_parse`, `tokenizer`, `regex_extract`, `quantized_gemm`, `composite` | Highest-frequency operations: GEMV runs for every generated token; JSON/tokenizer/regex run on every turn; cold module graph and GC pressure together account for the AgentMark-addressable portion of the Node.js runtime layer |
+| 0.06-0.08 | `q4_gemm_prefill`, `causal_attention`, `markdown_parse`, `sse_stream_parse`, `bpe_tokenize`, `rag_vector_search`, `rag_embedding`, `tool_wasm_sandbox`, `node_module_resolution`, `node_fs_module_load` | Major subsystems: prefill GEMM, attention, primary I/O parsing, and the separable Node runtime components |
+| 0.03-0.05 | Most component benchmarks, `node_path_ops` | Supporting operations: diff, file walk, context management, session persistence, path normalization |
 | 0.02 | `noop`, `cold_start`, `edge_voice_agent`, lightweight benchmarks | Infrequent or low-CPU-impact operations |
+
+## Verification & Field Measurements
+
+AgentMark's kernel selection and weights are not a priori guesses. The six Node-runtime benchmarks (and the weight rebalancing above) are driven by a controlled measurement campaign documented under [`verification/`](verification/). Each finding pins a specific architectural claim to reproducible numbers on a named host ("H-NAT" = Apple M-series, Node.js v25, **Ollama running on Metal GPU** with `gemma4:latest` + `nomic-embed-text`):
+
+> **Scope.** H-NAT is a *GPU-backed* Ollama run, not a CPU run — Metal on Apple Silicon is always on for model inference. What it is *not* is a discrete-GPU or datacenter-GPU run. The three inference regimes (A: integrated GPU, measured; B: discrete consumer GPU, not measured; C: datacenter / speculative-decoded, not measured) are tabulated above in [Backend regime](#backend-regime-which-inference-stack-did-we-measure), and each gap_candidate in [`benchmark-map.json`](verification/benchmark-map.json) that is sensitive to this axis is tagged with `measured_on_regime_a_only` + `conditional_on`.
+
+
+| Finding | What it established | Runs |
+|---|---|---|
+| [F01](verification/findings/F01-primitives-cpu-constant.md) | `plugin_bootstrap` ≈ 17.8 s / turn, invariant across P1 cold-start, P2a standard, P2b long-response | 3 × 5 reps |
+| [F02](verification/findings/F02-bootstrap-does-not-amortize.md) | Bootstrap does **not** amortize across CLI invocations on a shared warm profile (per-process-spawn, not per-profile) | 5 sequential invocations |
+| [F03](verification/findings/F03-gateway-daemon-amortization.md) | Daemon/gateway mode amortizes most of the cost; break-even vs local at turn 2. Thin-client residual ≈ 2.5 s/turn | client + server profiles, 10-turn sweep |
+| [F04](verification/findings/F04-phase2-consolidated.md) | Amortization plateau, response-length scaling, variance bars, W1-algo pilot | 15-rep amortization + 5-rep variance |
+| [F05](verification/findings/F05-node-stress.md) | N-track (N1–N6) attributes `plugin_bootstrap` to its Node-runtime components; proposes `cold_module_graph` + `gc_pressure` as unconditional AgentMark kernels; classifies event-loop-lag (`event_loop_latency`) and spawn-overhead (`subprocess_spawn_cost`) as **regime-conditional** Tier-1 kernels (non-issue on regime A, first-order on regime C) | 35 runs |
+| [F06](verification/findings/F06-persona-coverage.md) | `plugin_bootstrap` is persona-invariant at 62.5 % ± 2.2 pp across W1-repo, W1-algo (×9 problems), W2, W3, W4-captions, W5 index + query, W6 gateway, P3 p50 / p99 | 55 runs |
+| [F07](verification/findings/F07-flame-evidence.md) | Flame-graph + chronogram evidence: the 6 Node-runtime kernels jointly cover **85 %–90 % of active CPU** on every scenario; `jiti.normalizeAliases` alone burns **29 %–47 %**; top-3 hot functions are identical in rank order across 10 profiles spanning 15 s – 312 s of active CPU | 3 fresh + 7 reprocessed |
+| [F08](verification/findings/F08-recall-and-triad.md) | New scenarios: **W7-recall** (durable write-then-recall across storage tiers) and **W8-codereview-triad** (multi-agent iterative coder→debugger→reviewer). W7a validates the recall pipeline end-to-end (4/5 behavioral gates). W8a piloted across all three roles: **plugin_bootstrap = 65.1–65.9 % of active CPU across roles** (spread 0.8 pp), active CPU per turn = **28.7 s ± 0.3 %** — directly proves plugin_bootstrap is **per-turn, not per-workflow**, and quantifies the W8b gateway-amortization baseline (56 s of plugin_bootstrap per 3-turn iteration). Extends measured-scenario count from 10 to 12 + 3 roles. Two new gap candidates predicted: `session_replay` (W7c), `model_swap_cost` (W8b tiered). | 2 pilot scenarios |
+
+**Aggregate result:** across 92+ controlled runs, AgentMark's original 53 kernels covered **< 10 %** of active CPU in any persona. Adding `cold_module_graph` + `gc_pressure` (the two measurement-driven proposals promoted into the suite) raises coverage to **~75 %**; the full six-kernel Node-runtime block raises it further and lets the score track the layer that actually dominates. F08 shows this envelope also **holds across roles** within a multi-agent workflow, not just across scenarios.
+
+The measurement harness (`profile_oc.py` + `analyze_oc.py` + `classify.py` + `patterns.json`) is itself reproducible and documented in [`verification/tools/README.md`](verification/tools/README.md). Adding a new benchmark to AgentMark *requires* a verification entry of this shape -- no benchmarks are added on vibes alone.
+
+### Profiling a workload
+
+Three complementary views, one per question a microarchitecture reviewer usually asks. All three live under [`verification/tools/`](verification/tools/) and read the same `.cpuprofile` captures that the harness emits.
+
+| Question | Tool | Where it runs |
+|---|---|---|
+| "What did my IPC, cache-miss %, branch-miss %, TLB cost look like on this workload?" | `perf_oc.sh` — wraps `perf stat` + `perf record -g`, emits `perf_stat.json` (parsed counters) and `perf.data` | Linux only (uses `perf`) |
+| "Where does total CPU go, aggregated across the whole run?" (classic flame *graph*) | `flamegraph.sh` — autodetects V8 `.cpuprofile`, Linux `perf.data`, `perf script`, or pre-folded stacks; auto-fetches Brendan Gregg's FlameGraph; emits an interactive SVG | macOS, Linux, any device with a browser |
+| "When, in wall-clock order, did each call happen?" (flame *chart* with time on the X-axis) | `chronogram.py` — our own implementation. Merges consecutive samples with the same stack into spans via longest-common-prefix, renders a self-contained SVG with hover tooltips | macOS + Linux (any V8 cpuprofile or Linux `perf script` text) |
+
+The chronogram is the one we had to build ourselves: flame *graphs* aggregate and lose time, flame *charts* preserve it. Chrome DevTools and speedscope have a similar view but only for JS; this tool accepts Linux `perf script` text too, so native C/C++ code from e.g. the llama.cpp RVV backend gets the same treatment. See [`verification/tools/README.md`](verification/tools/README.md#profiling-suite) for the design notes (span construction, time math, color choice).
+
+Typical end-to-end flow:
+
+```bash
+SCENARIO=W1-algo-easy-01
+REP_DIR=verification/runs/$SCENARIO/H-NAT/live/rep-00
+
+# 1. Capture under the canonical V8 profiler (same harness the findings above used)
+verification/tools/run_scenario.py $SCENARIO --rep 0
+
+# 2. Flamegraph (aggregated, "where") — works on any OS
+verification/tools/flamegraph.sh $REP_DIR/profiles/*.cpuprofile \
+    -o $REP_DIR/flamegraph.svg --title "$SCENARIO rep-0"
+
+# 3. Chronogram (wall-time, "when") — works on any OS
+verification/tools/chronogram.py $REP_DIR/profiles/*.cpuprofile \
+    -o $REP_DIR/chronogram.svg
+
+# 4. On Linux only: hardware counters + flame{graph,chart} from perf
+verification/tools/perf_oc.sh -o $REP_DIR/perf -- \
+    openclaw --profile bench-$SCENARIO infer model run --prompt "..." --max-tokens 16
+verification/tools/flamegraph.sh  $REP_DIR/perf/perf.data   -o $REP_DIR/perf/flamegraph.svg
+verification/tools/chronogram.py  --perf-script $REP_DIR/perf/perf.script \
+    -o $REP_DIR/perf/chronogram.svg
+```
+
+All SVGs are self-contained (no external JS, no CDN) so they open on any device.
 
 ## Results and Reporting
 
@@ -360,8 +605,8 @@ Results JSON includes full configuration for reproducibility:
   },
   "benchmarks": [...],
   "summary": {
-    "total": 53,
-    "passed": 53,
+    "total": 59,
+    "passed": 59,
     "agentmark_score": 42.17
   }
 }
@@ -402,9 +647,10 @@ AgentMark/
   CMakeLists.txt         # Root build configuration
   benchmarks/
     common/              # Shared C++ library (timer, output, checksum, thread_config)
-    micro/               # 22 micro-benchmarks
-    component/           # 26 component-benchmarks
+    micro/               # 25 micro-benchmarks (incl. cold_module_graph, node_module_resolution, node_path_ops)
+    component/           # 29 component-benchmarks (incl. node_plugin_bootstrap, node_fs_module_load, gc_pressure)
     e2e/                 # 5 end-to-end benchmarks
+  verification/          # F01-F06 measurement campaign (profile_oc.py harness, findings/, runs/)
   harness/
     config.py            # Benchmark registry and paths
     compiler.py          # CMake build orchestration

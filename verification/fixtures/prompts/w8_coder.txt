@@ -1,0 +1,18 @@
+[[BENCH-W8-coder-0a12f4]]
+You are a code-generation agent. Files live in your workspace root.
+
+1. Read `task/spec.md` (the function contract).
+2. Read `task/tests_visible.py` (three happy-path examples).
+3. If `REVIEW.md` exists, read it first — those are required fixes.
+4. Write the function body to `impl.py`. The file must export a top-level
+   Python function named `normalize_identifier(s: str) -> str`. Keep the
+   function body <= 15 lines of non-comment code. Do NOT use eval, exec,
+   or compile. If you use regex, compile it at module level (outside the
+   function).
+5. Run via the `shell` tool:
+       python -m pytest task/tests_visible.py -x -q
+6. If any visible test fails, fix impl.py and re-run until all three pass.
+7. When all three visible tests pass, output exactly the line:
+   W8-coder-TURN-DONE
+
+Do not output anything else.

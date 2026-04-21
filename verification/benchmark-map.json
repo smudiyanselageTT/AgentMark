@@ -1,0 +1,2010 @@
+{
+  "$schema": "./benchmark-map.schema.json",
+  "version": "1.4.2",
+  "last_updated": "2026-04-17",
+  "source": {
+    "agentmark_readme": "AgentMark/README.md",
+    "scenarios": "AgentMark/verification/scenarios.md",
+    "prompts": "AgentMark/verification/prompts.md"
+  },
+  "totals": {
+    "agentmark_benchmarks": 53,
+    "agentmark_tiers": {
+      "micro": 22,
+      "component": 26,
+      "e2e": 5
+    },
+    "verification_scenario_slots": 33,
+    "verification_scenario_variants": 35,
+    "gap_candidates": 38,
+    "totals_note": "33 slots = 27 previously documented + 6 N-track (N1\u2013N6). 35 variants adds N1a/b/c (three stacking layers). gap_candidates 32\u219238: six measurement-driven additions \u2014 `cold_module_graph` (from N3, closes \u226520pp of `plugin_bootstrap`), `gc_pressure` (from N4, closes 30\u201350pp of GC cost at p99), two regime-conditional kernels `event_loop_latency` (35) and `subprocess_spawn_cost` (36) gated on `low-latency-inference`, plus two F08-predicted kernels `session_replay` (37, from W7c design) and `model_swap_cost` (38, from W8b tiered design) \u2014 both predicted-but-unmeasured pending pilots. F05/F06/F07 measured 65 persona + 35 N-track runs on H-NAT (regime A: Apple Silicon + Ollama/Metal). Regimes B and C still not measured \u2014 see `inference_regimes` below."
+  },
+  "inference_regimes": {
+    "doc": "All F01\u2013F06 numbers in this file are from regime A. Regime-sensitivity of findings is documented per gap_candidate via `measured_on_regime_a_only` and `conditional_on`.",
+    "A": {
+      "label": "integrated / unified-memory GPU",
+      "hardware_examples": ["Apple Silicon M-series Metal", "Qualcomm Adreno", "Intel Arc iGPU"],
+      "per_token_latency_ms_3b_q4": [50, 100],
+      "per_tool_call_turnaround_ms": [500, 2000],
+      "measured": true,
+      "measurement_platform": "H-NAT",
+      "notes": "Ollama on macOS arm64 runs here by default. Unified memory bandwidth (~400 GB/s on M-series) is the primary ceiling."
+    },
+    "B": {
+      "label": "discrete consumer GPU",
+      "hardware_examples": ["NVIDIA 4070", "NVIDIA 4090", "AMD 7900XT"],
+      "per_token_latency_ms_3b_q4": [10, 30],
+      "per_tool_call_turnaround_ms": [100, 500],
+      "measured": false,
+      "notes": "Typical Linux + Ollama/CUDA or Ollama/ROCm workstation. Dedicated HBM / GDDR gives ~3\u20135x throughput over regime A on the same model. Unmeasured; event-loop-lag and spawn-cost kernels are expected to be borderline here."
+    },
+    "C": {
+      "label": "datacenter GPU or speculative decoding",
+      "hardware_examples": ["NVIDIA H100", "NVIDIA A100", "3B model with speculative decoding"],
+      "per_token_latency_ms_3b_q4": [1, 5],
+      "per_tool_call_turnaround_ms": [5, 20],
+      "measured": false,
+      "notes": "Hosted inference or multi-tenant gateway backend. Per-token latency collapses into the same order of magnitude as Node event-loop jitter (2\u201310 ms) and child_process.spawn overhead (~5 ms), flipping the regime-A conclusions on those two kernels. Unmeasured; `event_loop_latency` (35) and `subprocess_spawn_cost` (36) should be enabled when scoring for this regime."
+    },
+    "backend_insensitive_kernels": [
+      "cold_module_graph",
+      "node_fs_module_load",
+      "node_module_resolution",
+      "node_path_ops",
+      "plugin_bootstrap",
+      "gc_pressure"
+    ],
+    "backend_insensitive_note": "These kernels measure Node.js client-side startup / GC and run in the CLI process regardless of where inference runs. Absolute CPU cost is regime-invariant; their SHARE of per-turn CPU grows as model latency drops (A \u2192 C).",
+    "regime_flipping_kernels": [
+      "event_loop_latency",
+      "subprocess_spawn_cost"
+    ],
+    "gap_to_close": "Re-run P1/P2a/P2b + N2 + N5 on a Linux+NVIDIA host (regime B) and a hosted H100 endpoint (regime C). Harness (`profile_oc.py`, `run_scenario.py`) is backend-agnostic; no code changes required. Cost: ~few CPU-hours/regime."
+  },
+  "coverage_status_legend": {
+    "covered": "A verification scenario drives this kernel as a PRIMARY bottleneck (\u226510% predicted share).",
+    "supporting": "A scenario exercises this kernel but as a SUPPORTING (not dominant) contributor (<10% predicted share).",
+    "backend_only": "Kernel runs inside llama-server / ggml \u2014 profiled via B1/B2/B3 only, invisible to T-client.",
+    "oc_gap": "Benchmark claims a real OpenClaw operation but no current scenario exercises it primarily. Add a scenario or accept non-coverage.",
+    "irrelevant": "Benchmark measures something OpenClaw does not do (RL, voice-first, simulation). Not a flaw in AgentMark \u2014 just outside OpenClaw's scope.",
+    "baseline": "Harness/measurement meta-benchmark, not a real workload."
+  },
+  "weight_bands": {
+    "b_high": {
+      "weight": 0.1,
+      "description": "Highest-frequency operations"
+    },
+    "b_mid": {
+      "weight": "0.06-0.08",
+      "description": "Major subsystems"
+    },
+    "b_low": {
+      "weight": "0.03-0.05",
+      "description": "Supporting operations"
+    },
+    "b_tiny": {
+      "weight": 0.02,
+      "description": "Infrequent / low-CPU-impact"
+    }
+  },
+  "scenarios": {
+    "P1": {
+      "name": "cold-start",
+      "track": "T-client",
+      "kind": "primitive",
+      "primary_benchmarks": [
+        "memory_sqlite",
+        "markdown_parse",
+        "json_parse",
+        "orchestration_prompt"
+      ],
+      "supporting_benchmarks": [
+        "cold_start"
+      ],
+      "predicted_kernel_shares": {
+        "memory_sqlite": "25-35%",
+        "markdown_parse": "15-25%",
+        "json_parse": "10-15%",
+        "orchestration_prompt": "10-15%"
+      },
+      "measured_rep0_cold": {
+        "platform": "H-NAT",
+        "date": "2026-04-17",
+        "source": "findings/F01-primitives-cpu-constant.md",
+        "wall_s": 49.57,
+        "user_cpu_s": 35.4,
+        "sys_cpu_s": 6.76,
+        "max_rss_mb": 929,
+        "active_cpu_ms": 27540,
+        "classified_pct": 99.33,
+        "top_buckets_ms": {
+          "runtime__idle": 71177,
+          "oc_gap__plugin_bootstrap": 17948,
+          "runtime__fs_io": 4068,
+          "json_parse": 1672,
+          "oc_gap__module_resolution": 1020,
+          "oc_gap__path_ops": 942,
+          "runtime__gc": 450,
+          "json_schema_validate": 363,
+          "runtime__v8_bootstrap": 152,
+          "memory_sqlite": 1
+        }
+      },
+      "prediction_vs_measurement": {
+        "verdict": "prediction_wrong",
+        "predicted_primary": [
+          "memory_sqlite 25-35%",
+          "markdown_parse 15-25%",
+          "json_parse 10-15%",
+          "orchestration_prompt 10-15%"
+        ],
+        "measured_primary": [
+          "oc_gap__plugin_bootstrap 65%",
+          "runtime__fs_io 15%",
+          "json_parse 6%",
+          "oc_gap__module_resolution 4%",
+          "oc_gap__path_ops 3%"
+        ],
+        "delta": "memory_sqlite measured at <0.01% (not 25-35%); markdown_parse not detectably hot; orchestration_prompt <0.02%. The 20-30% 'V8 + module resolution' line item in scenarios.md captured the right IDEA but understates by 2-3\u00d7 (actual 83% when jiti bootstrap is included).",
+        "refine_prediction": "Cold-start CPU is dominated by jiti+plugin-manifest loading, not SQLite schema work."
+      }
+    },
+    "P2a": {
+      "name": "turn-short",
+      "track": "T-client",
+      "kind": "primitive",
+      "primary_benchmarks": [
+        "orchestration_prompt",
+        "bpe_tokenize",
+        "session_serialize"
+      ],
+      "supporting_benchmarks": [
+        "provider_roundtrip",
+        "sse_stream_parse",
+        "markdown_parse",
+        "agent_turn"
+      ],
+      "predicted_kernel_shares": {
+        "orchestration_prompt": "35-50%",
+        "bpe_tokenize": "10-15%",
+        "session_serialize": "5-10%"
+      },
+      "measured_rep0_cold": {
+        "platform": "H-NAT",
+        "date": "2026-04-17",
+        "source": "findings/F01-primitives-cpu-constant.md",
+        "wall_s": 54.0,
+        "user_cpu_s": 36.19,
+        "sys_cpu_s": 7.33,
+        "max_rss_mb": 924,
+        "active_cpu_ms": 27706,
+        "classified_pct": 99.24,
+        "top_buckets_ms": {
+          "runtime__idle": 79949,
+          "oc_gap__plugin_bootstrap": 17844,
+          "runtime__fs_io": 4139,
+          "json_parse": 1626,
+          "oc_gap__path_ops": 1012,
+          "oc_gap__module_resolution": 996,
+          "runtime__gc": 518,
+          "json_schema_validate": 350,
+          "runtime__v8_bootstrap": 153,
+          "orchestration_prompt": 4,
+          "session_serialize": 2,
+          "provider_roundtrip": 35
+        }
+      },
+      "prediction_vs_measurement": {
+        "verdict": "prediction_wrong",
+        "predicted_primary": [
+          "orchestration_prompt 35-50%",
+          "bpe_tokenize 10-15%",
+          "session_serialize 5-10%"
+        ],
+        "measured_primary": [
+          "oc_gap__plugin_bootstrap 64%",
+          "runtime__fs_io 15%",
+          "json_parse 6%",
+          "oc_gap__path_ops 4%",
+          "oc_gap__module_resolution 4%"
+        ],
+        "delta": "orchestration_prompt measured at 0.014% (3.8ms/27.7s active). bpe_tokenize undetectable. session_serialize at 0.005%. Every AgentMark-targeted kernel combined < 3% of active CPU in this primitive.",
+        "refine_prediction": "For single-turn cold invocations, prompt-assembly cost is negligible vs. plugin bootstrap."
+      }
+    },
+    "P2b": {
+      "name": "turn-long",
+      "track": "T-client",
+      "kind": "primitive",
+      "primary_benchmarks": [
+        "orchestration_prompt",
+        "sse_stream_parse",
+        "bpe_tokenize",
+        "markdown_parse"
+      ],
+      "supporting_benchmarks": [
+        "provider_roundtrip",
+        "agent_turn"
+      ],
+      "predicted_kernel_shares": {
+        "orchestration_prompt": "25-35%",
+        "sse_stream_parse": "15-20%",
+        "bpe_tokenize": "10-15%",
+        "markdown_parse": "8-12%"
+      },
+      "measured_rep0_cold": {
+        "platform": "H-NAT",
+        "date": "2026-04-17",
+        "source": "findings/F01-primitives-cpu-constant.md",
+        "wall_s": 60.05,
+        "user_cpu_s": 36.3,
+        "sys_cpu_s": 8.21,
+        "max_rss_mb": 919,
+        "active_cpu_ms": 27829,
+        "classified_pct": 99.09,
+        "top_buckets_ms": {
+          "runtime__idle": 91879,
+          "oc_gap__plugin_bootstrap": 17562,
+          "runtime__fs_io": 4054,
+          "json_parse": 1615,
+          "oc_gap__path_ops": 997,
+          "oc_gap__module_resolution": 995,
+          "runtime__gc": 503,
+          "json_schema_validate": 381,
+          "runtime__v8_bootstrap": 150,
+          "regex_extract": 137,
+          "rag_embedding": 124,
+          "markdown_parse": 8
+        }
+      },
+      "prediction_vs_measurement": {
+        "verdict": "prediction_wrong",
+        "predicted_primary": [
+          "orchestration_prompt 25-35%",
+          "sse_stream_parse 15-20%",
+          "bpe_tokenize 10-15%",
+          "markdown_parse 8-12%"
+        ],
+        "measured_primary": [
+          "oc_gap__plugin_bootstrap 63%",
+          "runtime__fs_io 15%",
+          "json_parse 6%"
+        ],
+        "delta": "sse_stream_parse, bpe_tokenize, markdown_parse all measured <0.5% despite a ~600-token response. Active CPU (27.83s) is +1.0% vs P2a (27.71s) for a 500x longer response - prompt/response length does not drive client CPU in the 1-600 token range.",
+        "response_length_scaling": {
+          "regex_extract": "25ms P1 / 31ms P2a / 137ms P2b - weakly scales",
+          "rag_embedding": "23ms P1 / 22ms P2a / 124ms P2b - weakly scales",
+          "everything_else": "flat within 2% across P1/P2a/P2b"
+        },
+        "refine_prediction": "AgentMark weights that assume kernel cost scales with response length are miscalibrated for OpenClaw's primitive path. Only the Ollama inference latency (captured as runtime__idle) scales meaningfully."
+      }
+    },
+    "P3a": {
+      "name": "session-load-p50",
+      "track": "T-client",
+      "kind": "primitive",
+      "primary_benchmarks": [
+        "session_serialize",
+        "jsonl_transcript",
+        "conversation_tree"
+      ],
+      "supporting_benchmarks": [
+        "session_lifecycle"
+      ],
+      "predicted_kernel_shares": {
+        "session_serialize": "40-55%",
+        "jsonl_transcript": "20-30%",
+        "conversation_tree": "10-15%",
+        "session_lifecycle": "5-10%"
+      }
+    },
+    "P3b": {
+      "name": "session-load-p99",
+      "track": "T-client",
+      "kind": "primitive",
+      "primary_benchmarks": [
+        "session_serialize",
+        "jsonl_transcript",
+        "conversation_tree"
+      ],
+      "supporting_benchmarks": [
+        "session_lifecycle"
+      ],
+      "predicted_kernel_shares": {
+        "session_serialize": "40-55%",
+        "jsonl_transcript": "20-30%",
+        "conversation_tree": "10-15%",
+        "session_lifecycle": "5-10%"
+      },
+      "notes": "Input size (100 MB sessions.json) exceeds AgentMark's ref size (28 MB). Use as shape-audit data point for Phase F."
+    },
+    "W1-repo": {
+      "name": "agent-coder-repo",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "ast_treesitter",
+        "orchestration_prompt",
+        "file_tree_walk",
+        "diff_patch"
+      ],
+      "supporting_benchmarks": [
+        "markdown_tool_extract",
+        "json_schema_validate",
+        "context_compaction",
+        "jsonl_transcript",
+        "autonomous_coder"
+      ],
+      "predicted_kernel_shares": {
+        "ast_treesitter": "18-25%",
+        "orchestration_prompt": "15-20%",
+        "file_tree_walk": "10-15%",
+        "diff_patch": "8-12%"
+      }
+    },
+    "W1-algo-easy-01": {
+      "name": "two-sum",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "orchestration_prompt",
+        "markdown_tool_extract",
+        "diff_patch"
+      ],
+      "supporting_benchmarks": [
+        "json_schema_validate",
+        "bpe_tokenize",
+        "jsonl_transcript",
+        "autonomous_coder"
+      ]
+    },
+    "W1-algo-easy-02": {
+      "name": "valid-parens",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "orchestration_prompt",
+        "markdown_tool_extract",
+        "diff_patch"
+      ],
+      "supporting_benchmarks": [
+        "json_schema_validate",
+        "bpe_tokenize",
+        "jsonl_transcript",
+        "autonomous_coder"
+      ]
+    },
+    "W1-algo-easy-03": {
+      "name": "reverse-linked-list",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "orchestration_prompt",
+        "markdown_tool_extract",
+        "diff_patch"
+      ],
+      "supporting_benchmarks": [
+        "json_schema_validate",
+        "bpe_tokenize",
+        "jsonl_transcript",
+        "autonomous_coder"
+      ]
+    },
+    "W1-algo-med-04": {
+      "name": "merge-k-sorted",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "orchestration_prompt",
+        "markdown_tool_extract",
+        "diff_patch",
+        "bpe_tokenize"
+      ],
+      "supporting_benchmarks": [
+        "json_schema_validate",
+        "context_compaction",
+        "jsonl_transcript",
+        "autonomous_coder"
+      ]
+    },
+    "W1-algo-med-05": {
+      "name": "longest-palindrome",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "orchestration_prompt",
+        "markdown_tool_extract",
+        "diff_patch",
+        "bpe_tokenize"
+      ],
+      "supporting_benchmarks": [
+        "json_schema_validate",
+        "context_compaction",
+        "jsonl_transcript",
+        "autonomous_coder"
+      ]
+    },
+    "W1-algo-med-06": {
+      "name": "lru-cache",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "orchestration_prompt",
+        "markdown_tool_extract",
+        "diff_patch",
+        "bpe_tokenize"
+      ],
+      "supporting_benchmarks": [
+        "json_schema_validate",
+        "context_compaction",
+        "jsonl_transcript",
+        "autonomous_coder"
+      ]
+    },
+    "W1-algo-hard-07": {
+      "name": "median-sorted-arrays",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "orchestration_prompt",
+        "context_compaction",
+        "bpe_tokenize",
+        "diff_patch"
+      ],
+      "supporting_benchmarks": [
+        "markdown_tool_extract",
+        "json_schema_validate",
+        "jsonl_transcript",
+        "autonomous_coder"
+      ]
+    },
+    "W1-algo-hard-08": {
+      "name": "regex-match",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "orchestration_prompt",
+        "context_compaction",
+        "bpe_tokenize",
+        "diff_patch"
+      ],
+      "supporting_benchmarks": [
+        "markdown_tool_extract",
+        "json_schema_validate",
+        "jsonl_transcript",
+        "autonomous_coder"
+      ]
+    },
+    "W1-algo-hard-09": {
+      "name": "word-ladder-ii",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "orchestration_prompt",
+        "context_compaction",
+        "bpe_tokenize",
+        "diff_patch"
+      ],
+      "supporting_benchmarks": [
+        "markdown_tool_extract",
+        "json_schema_validate",
+        "jsonl_transcript",
+        "autonomous_coder"
+      ]
+    },
+    "W2a": {
+      "name": "web-researcher-brief",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "html_dom_parse",
+        "bpe_tokenize",
+        "orchestration_prompt",
+        "regex_extract"
+      ],
+      "supporting_benchmarks": [
+        "message_chunking",
+        "sse_stream_parse",
+        "markdown_parse"
+      ]
+    },
+    "W2b": {
+      "name": "web-researcher-news",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "html_dom_parse",
+        "regex_extract",
+        "orchestration_prompt"
+      ],
+      "supporting_benchmarks": [
+        "bpe_tokenize",
+        "message_chunking",
+        "sse_stream_parse",
+        "json_schema_validate"
+      ]
+    },
+    "W3a": {
+      "name": "email-assistant-triage",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "guardrail_pii_scan",
+        "html_dom_parse",
+        "regex_extract",
+        "orchestration_prompt"
+      ],
+      "supporting_benchmarks": [
+        "bpe_tokenize",
+        "image_decode"
+      ],
+      "gap_dominant": true,
+      "notes": "30-50% of CPU in MIME / base64 / qp / message-id threading \u2014 no current AgentMark benchmark. Strongest evidence for Phase G proposals."
+    },
+    "W3b": {
+      "name": "email-assistant-threading",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "regex_extract",
+        "orchestration_prompt"
+      ],
+      "supporting_benchmarks": [
+        "bpe_tokenize",
+        "html_dom_parse"
+      ],
+      "gap_dominant": true
+    },
+    "W4a": {
+      "name": "video-summarizer-captions",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "orchestration_prompt",
+        "bpe_tokenize",
+        "message_chunking"
+      ],
+      "supporting_benchmarks": [
+        "sse_stream_parse",
+        "jsonl_transcript",
+        "markdown_parse",
+        "regex_extract"
+      ]
+    },
+    "W4b": {
+      "name": "video-summarizer-asr",
+      "track": "T-client + T-backend",
+      "kind": "persona",
+      "primary_benchmarks": [],
+      "supporting_benchmarks": [
+        "orchestration_prompt",
+        "bpe_tokenize",
+        "message_chunking",
+        "sse_stream_parse"
+      ],
+      "gap_dominant": true,
+      "notes": "60-90% of CPU in Whisper ASR / audio decode / demux \u2014 AgentMark's single biggest blind spot. `edge_voice` (FFT) is NOT a substitute (2-3 orders of magnitude smaller compute, no attention)."
+    },
+    "W5a": {
+      "name": "rag-query",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "rag_embedding",
+        "rag_vector_search",
+        "memory_sqlite"
+      ],
+      "supporting_benchmarks": [
+        "markdown_parse",
+        "session_serialize",
+        "research_assistant"
+      ]
+    },
+    "W6": {
+      "name": "gateway-throughput",
+      "track": "T-client",
+      "kind": "persona",
+      "primary_benchmarks": [
+        "ws_message_routing",
+        "json_parse",
+        "session_lifecycle"
+      ],
+      "supporting_benchmarks": [
+        "agent_pubsub",
+        "crypto_aead"
+      ],
+      "notes": "Only scenario that exercises ws_message_routing and agent_pubsub. Without W6 these two benchmarks have zero coverage in our catalogue."
+    },
+    "B1": {
+      "name": "llamacpp-prefill",
+      "track": "T-backend",
+      "kind": "backend",
+      "primary_benchmarks": [
+        "q4_gemm_prefill",
+        "causal_attention",
+        "rmsnorm_rope",
+        "kv_cache_ops"
+      ],
+      "supporting_benchmarks": []
+    },
+    "B2": {
+      "name": "llamacpp-decode",
+      "track": "T-backend",
+      "kind": "backend",
+      "primary_benchmarks": [
+        "q4_gemv",
+        "causal_attention",
+        "kv_cache_ops",
+        "vocab_sampling"
+      ],
+      "supporting_benchmarks": [
+        "rmsnorm_rope"
+      ]
+    },
+    "B3": {
+      "name": "llamacpp-mixed",
+      "track": "T-backend",
+      "kind": "backend",
+      "primary_benchmarks": [
+        "q4_gemv",
+        "q4_gemm_prefill",
+        "causal_attention",
+        "kv_cache_ops"
+      ],
+      "supporting_benchmarks": [
+        "rmsnorm_rope",
+        "vocab_sampling"
+      ]
+    },
+    "E1": {
+      "name": "agentmark-run-all",
+      "track": "none",
+      "kind": "correlation",
+      "primary_benchmarks": [],
+      "supporting_benchmarks": [],
+      "notes": "Phase H correlation: AgentMark Score delta vs measured W1-W4 wall-time delta across H-NAT/H-QEMU."
+    },
+    "W1-lite": {
+      "name": "profile-reuse amortization pilot",
+      "track": "T-client",
+      "kind": "primitive_variant",
+      "purpose": "Test H12: does jiti/plugin bootstrap amortize under profile reuse?",
+      "command_shape": "openclaw --profile bench-W1-lite infer model run --local --model <model> --prompt <per-rep-marker>",
+      "wipe_policy": "rep-0 wipes; reps >= 1 preserve the profile",
+      "measurements_source": "findings/F02-bootstrap-does-not-amortize.md",
+      "verdict": "hypothesis_refuted",
+      "steady_state_per_turn_ms": {
+        "active_cpu": 24000,
+        "plugin_bootstrap": 16500,
+        "fs_io": 3100,
+        "json_parse": 1000,
+        "module_resolution": 1000,
+        "path_ops": 670
+      },
+      "notes": "Reps 0-1 absorbed one-time OS-page-cache and Ollama model-load costs (wall 376s, 293s). Reps 2-4 stabilized at ~27s wall, 24s active CPU. Steady-state plugin_bootstrap is within 8% of F01's fresh-profile P2a rep-0 baseline."
+    },
+    "W1-gateway": {
+      "name": "gateway daemon amortization pilot",
+      "track": "T-client + T-gateway",
+      "kind": "primitive_variant",
+      "purpose": "Test H13: does `openclaw gateway run` amortize the ~16.5 s/turn plugin_bootstrap floor that F02 showed is per-process-spawn in --local mode?",
+      "command_shape": {
+        "server": "openclaw --profile bench-GW gateway run --bind loopback --auth none --compact --allow-unconfigured (long-running, background)",
+        "client": "openclaw --profile bench-GW infer model run --gateway --model <model> --prompt <per-rep-marker>"
+      },
+      "wipe_policy": "wipe bench-GW once before starting the gateway; reuse for all 5 client reps",
+      "reps": 5,
+      "measurements_source": "findings/F03-gateway-daemon-amortization.md",
+      "verdict": "hypothesis_partially_confirmed",
+      "client_steady_state_per_turn_ms": {
+        "wall": 10050,
+        "active_cpu": 3828,
+        "plugin_bootstrap": 2512,
+        "fs_io": 179,
+        "module_resolution": 384,
+        "path_ops": 46
+      },
+      "gateway_startup_ms": {
+        "plugin_bootstrap": 22898,
+        "one_time_total_active_cpu": 23000
+      },
+      "gateway_per_turn_ms_est": 3675,
+      "comparison_to_W1_lite_rep4": {
+        "plugin_bootstrap_ratio": 0.15,
+        "fs_io_ratio": 0.06,
+        "wall_ratio": 0.32,
+        "notes": "6.6x smaller plugin_bootstrap per client turn; 3.1x faster user-visible wall."
+      },
+      "notes": "Gateway heap amortizes the heavy work — plugin_bootstrap is one-time at gateway startup (~23s). However client CLI still spawns per invocation and pays ~2.5s of its own bootstrap. Net: for a 10-turn session, local mode costs ~165s of plugin_bootstrap while gateway mode costs ~85s (23 startup + 10*6.2 per-turn across client+server). Break-even vs local happens around turn 2."
+    }
+  },
+  "benchmarks": {
+    "json_parse": {
+      "tier": "micro",
+      "weight_band": "b_high",
+      "agentmark_claim": "Large JSON ingest + structural traversal (nlohmann). 5MB \u2192 50MB payload.",
+      "readme_phase": "session_startup + tool_execution",
+      "openclaw_relevance": "Config parse, tools manifest, ws frame payloads, memory fact JSON.",
+      "primary_scenarios": [
+        "P1",
+        "W6"
+      ],
+      "supporting_scenarios": [
+        "P2a",
+        "P3a",
+        "P3b",
+        "W5a"
+      ],
+      "coverage_status": "covered",
+      "measurement_method": "T-client cpu-prof self-time in JSON.parse callsites",
+      "verification_criterion": "JSON.parse / simdjson path >= 10% CPU in P1 cold-start OR W6 gateway-throughput."
+    },
+    "tokenizer": {
+      "tier": "micro",
+      "weight_band": "b_high",
+      "agentmark_claim": "BPE-style vocabulary mapping + whitespace tokenization. 1MB \u2192 10MB text, 8K \u2192 64K vocab.",
+      "readme_phase": "llm_response",
+      "openclaw_relevance": "Generic text tokenizer primitive \u2014 OpenClaw's concrete tokenizer is `bpe_tokenize`.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [
+        "P2a",
+        "P2b",
+        "W1-algo-*",
+        "W2a",
+        "W4a"
+      ],
+      "coverage_status": "supporting",
+      "notes": "Overlaps heavily with `bpe_tokenize`. Likely measures the same underlying hot path; proportionality audit should compare both against OC tokenizer hot path.",
+      "measurement_method": "Compare tokenizer vs bpe_tokenize CPU share ratio in P2b (long response)."
+    },
+    "regex_extract": {
+      "tier": "micro",
+      "weight_band": "b_high",
+      "agentmark_claim": "RE2 pattern matching over model-output-like text. 2MB \u2192 20MB text.",
+      "readme_phase": "llm_response + tool_execution",
+      "openclaw_relevance": "URL extraction, entity extraction, header parsing, tool-call regex.",
+      "primary_scenarios": [
+        "W2a",
+        "W2b",
+        "W3a"
+      ],
+      "supporting_scenarios": [
+        "W3b",
+        "W4a"
+      ],
+      "coverage_status": "covered"
+    },
+    "quantized_gemm": {
+      "tier": "micro",
+      "weight_band": "b_high",
+      "agentmark_claim": "Int8 matrix multiply (naive GEMM). 512\u00b3\u00d720 \u2192 1024\u00b3\u00d7400.",
+      "readme_phase": "llm_request (inference)",
+      "openclaw_relevance": "Pure LLM backend kernel. Does not run in OpenClaw client.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [
+        "B1",
+        "B3"
+      ],
+      "coverage_status": "backend_only",
+      "notes": "Int8 naive GEMM is a simplified stand-in for the block-quantized Q4_K GEMM that llama.cpp actually executes. Kernel mix differs; treat as a surrogate, not a direct proxy."
+    },
+    "composite": {
+      "tier": "micro",
+      "weight_band": "b_high",
+      "agentmark_claim": "JSON + regex + tokenize multi-stage pipeline.",
+      "readme_phase": "llm_response",
+      "openclaw_relevance": "Maps to the combined SSE-parse \u2192 token-count \u2192 tool-extract path on every turn.",
+      "primary_scenarios": [
+        "P2b"
+      ],
+      "supporting_scenarios": [
+        "P2a",
+        "W2a",
+        "W4a"
+      ],
+      "coverage_status": "covered",
+      "notes": "Proportionality check: composite/sum(parts) ratio in P2b tells us whether AgentMark's combined benchmark tracks the real combined cost or is dominated by one stage."
+    },
+    "toolcall_xml_parse": {
+      "tier": "micro",
+      "weight_band": "b_low",
+      "agentmark_claim": "XML <tool_call> tag extraction + JSON inner parse. 10K \u2192 2M parses.",
+      "readme_phase": "llm_response",
+      "openclaw_relevance": "Applies ONLY to models that emit XML tool calls. Gemma/Qwen emit markdown fences (see `markdown_tool_extract`).",
+      "primary_scenarios": [],
+      "supporting_scenarios": [],
+      "coverage_status": "oc_gap",
+      "notes": "No current scenario uses an XML-tool-call model. To cover: add a scenario using a model known to emit XML tool calls (e.g., Anthropic XML mode or a Llama fine-tune). Otherwise this benchmark's weight is wasted relative to OpenClaw's actual usage."
+    },
+    "message_chunking": {
+      "tier": "micro",
+      "weight_band": "b_low",
+      "agentmark_claim": "Word-boundary chunking across context window channels. 10K \u2192 5M messages.",
+      "readme_phase": "llm_response + tool_execution",
+      "openclaw_relevance": "Article windowing (web), video transcript windowing, message splitter.",
+      "primary_scenarios": [
+        "W4a"
+      ],
+      "supporting_scenarios": [
+        "W2a",
+        "W3a"
+      ],
+      "coverage_status": "covered"
+    },
+    "crypto_aead": {
+      "tier": "micro",
+      "weight_band": "b_low",
+      "agentmark_claim": "ChaCha20-like stream XOR + MAC on messages. 100K \u2192 20M messages.",
+      "readme_phase": "(none \u2014 AEAD is not described as an OC path in README)",
+      "openclaw_relevance": "OpenClaw does not AEAD-encrypt on the local path. Gateway may HMAC tokens but that is not ChaCha20.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [
+        "W6"
+      ],
+      "coverage_status": "oc_gap",
+      "notes": "Likely measures a kernel OC does NOT exercise. Either (a) document that this benchmark does not apply to OC, or (b) introduce an actual encrypted gateway scenario. Surfacing as potential score-weight waste."
+    },
+    "markdown_parse": {
+      "tier": "micro",
+      "weight_band": "b_mid",
+      "agentmark_claim": "CommonMark AST parsing via cmark. 350KB \u2192 10MB+ documents.",
+      "readme_phase": "session_startup + llm_response",
+      "openclaw_relevance": "SOUL.md / MEMORY.md parse, response rendering, memory-fact markdown.",
+      "primary_scenarios": [
+        "P1",
+        "W5a"
+      ],
+      "supporting_scenarios": [
+        "P2b",
+        "W2a",
+        "W4a"
+      ],
+      "coverage_status": "covered"
+    },
+    "sse_stream_parse": {
+      "tier": "micro",
+      "weight_band": "b_mid",
+      "agentmark_claim": "Server-Sent Events with JSON delta chunk extraction. 5MB \u2192 50MB+ streams.",
+      "readme_phase": "llm_response",
+      "openclaw_relevance": "Every LLM streaming response. Direct path.",
+      "primary_scenarios": [
+        "P2b"
+      ],
+      "supporting_scenarios": [
+        "P2a",
+        "W1-*",
+        "W2a",
+        "W4a"
+      ],
+      "coverage_status": "covered"
+    },
+    "json_schema_validate": {
+      "tier": "micro",
+      "weight_band": "b_low",
+      "agentmark_claim": "JSON Schema validation of tool call payloads (valijson). 10K \u2192 1M validations.",
+      "readme_phase": "llm_response",
+      "openclaw_relevance": "Every tool call is schema-validated before dispatch.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [
+        "W1-repo",
+        "W1-algo-*",
+        "W2a",
+        "W2b",
+        "W3a"
+      ],
+      "coverage_status": "supporting",
+      "notes": "Never a primary bottleneck (<5% predicted in every scenario). OC uses it lightly; AgentMark's weight band is appropriate."
+    },
+    "guardrail_pii_scan": {
+      "tier": "micro",
+      "weight_band": "b_low",
+      "agentmark_claim": "PII regex scanning (SSN, email, CC, phone, API keys). 10K \u2192 1M strings.",
+      "readme_phase": "llm_response",
+      "openclaw_relevance": "Production PII guardrail scan path.",
+      "primary_scenarios": [
+        "W3a"
+      ],
+      "supporting_scenarios": [],
+      "coverage_status": "covered",
+      "notes": "Enron corpus (W3a) contains real PII patterns \u2014 good stress test for this benchmark."
+    },
+    "html_dom_parse": {
+      "tier": "micro",
+      "weight_band": "b_low",
+      "agentmark_claim": "State-machine HTML tokenizer + tag/text extraction. 5MB \u2192 50MB+ pages.",
+      "readme_phase": "tool_execution (web_fetch)",
+      "openclaw_relevance": "web_fetch tool path.",
+      "primary_scenarios": [
+        "W2a",
+        "W2b"
+      ],
+      "supporting_scenarios": [
+        "W3a"
+      ],
+      "coverage_status": "covered"
+    },
+    "image_decode": {
+      "tier": "micro",
+      "weight_band": "b_low",
+      "agentmark_claim": "PNG decode via stb_image. 20 \u2192 200+ images.",
+      "readme_phase": "tool_execution (multimodal)",
+      "openclaw_relevance": "Multimodal screenshot processing; inline-image email decode.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [
+        "W3a"
+      ],
+      "coverage_status": "supporting",
+      "notes": "No scenario exercises this as a primary bottleneck. `openclaw infer image` would be a direct primitive \u2014 consider adding P4-image if multimodal is on the roadmap."
+    },
+    "bpe_tokenize": {
+      "tier": "micro",
+      "weight_band": "b_mid",
+      "agentmark_claim": "Self-contained BPE encoder with merge table + token counting. 1MB \u2192 10MB+ corpus.",
+      "readme_phase": "llm_response (context window accounting)",
+      "openclaw_relevance": "Core tokenizer for budget tracking; runs every turn.",
+      "primary_scenarios": [
+        "P2b",
+        "W2a",
+        "W3a",
+        "W4a",
+        "W1-algo-hard-*"
+      ],
+      "supporting_scenarios": [
+        "P2a",
+        "W2b",
+        "W3b",
+        "W1-algo-med-*"
+      ],
+      "coverage_status": "covered"
+    },
+    "markdown_tool_extract": {
+      "tier": "micro",
+      "weight_band": "b_low",
+      "agentmark_claim": "Code fence scanning + JSON tool call extraction. 5K \u2192 500K responses.",
+      "readme_phase": "llm_response",
+      "openclaw_relevance": "Ollama-served Gemma/Qwen emit tool calls as markdown fences.",
+      "primary_scenarios": [
+        "W1-repo",
+        "W1-algo-*"
+      ],
+      "supporting_scenarios": [
+        "W2a",
+        "W3a"
+      ],
+      "coverage_status": "covered"
+    },
+    "q4_gemv": {
+      "tier": "micro",
+      "weight_band": "b_high",
+      "agentmark_claim": "Block-quantized Q4_K matrix-vector product at LLM dims. 20 \u2192 2000 ops/config.",
+      "readme_phase": "llm_request (inference \u2014 decode)",
+      "openclaw_relevance": "Backend kernel; 70-80% of decode CPU time.",
+      "primary_scenarios": [
+        "B2"
+      ],
+      "supporting_scenarios": [
+        "B3"
+      ],
+      "coverage_status": "backend_only"
+    },
+    "q4_gemm_prefill": {
+      "tier": "micro",
+      "weight_band": "b_mid",
+      "agentmark_claim": "Block-quantized Q4_K matrix-matrix multiply (batch=256). 10 \u2192 500 passes.",
+      "readme_phase": "llm_request (inference \u2014 prefill)",
+      "openclaw_relevance": "Backend kernel; dominant in prefill-heavy calls (long prompts, short responses).",
+      "primary_scenarios": [
+        "B1"
+      ],
+      "supporting_scenarios": [
+        "B3"
+      ],
+      "coverage_status": "backend_only"
+    },
+    "rmsnorm_rope": {
+      "tier": "micro",
+      "weight_band": "b_low",
+      "agentmark_claim": "Fused RMSNorm + RoPE (36 layers). 1K \u2192 50K tokens.",
+      "readme_phase": "llm_request (inference \u2014 every layer)",
+      "openclaw_relevance": "Backend kernel.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "coverage_status": "backend_only"
+    },
+    "moe_routing": {
+      "tier": "micro",
+      "weight_band": "b_low",
+      "agentmark_claim": "Top-8-of-128 expert gating + sparse gather. 500 \u2192 50K tokens\u00d760 layers.",
+      "readme_phase": "llm_request (Qwen3-MoE only)",
+      "openclaw_relevance": "Backend kernel \u2014 only for MoE models (Qwen3-MoE). Current backend uses qwen2.5-0.5b which is NOT MoE.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [],
+      "coverage_status": "oc_gap",
+      "notes": "Not exercised because B1/B2/B3 use a dense model. To cover: add a B-run with a Qwen3-MoE variant."
+    },
+    "vocab_sampling": {
+      "tier": "micro",
+      "weight_band": "b_low",
+      "agentmark_claim": "Top-k/top-p sampling on 151K-262K vocab. 10K \u2192 500K samples.",
+      "readme_phase": "llm_request (post-logit)",
+      "openclaw_relevance": "Backend kernel; per-token.",
+      "primary_scenarios": [
+        "B2"
+      ],
+      "supporting_scenarios": [
+        "B3"
+      ],
+      "coverage_status": "backend_only"
+    },
+    "noop": {
+      "tier": "micro",
+      "weight_band": "b_tiny",
+      "agentmark_claim": "Baseline harness sanity check (measurement overhead).",
+      "readme_phase": "n/a",
+      "openclaw_relevance": "Harness baseline, not a workload.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [],
+      "coverage_status": "baseline"
+    },
+    "rag_vector_search": {
+      "tier": "component",
+      "weight_band": "b_mid",
+      "agentmark_claim": "HNSW index build + queries at k=10 (hnswlib). 50K vecs/500 queries \u2192 500K/5K.",
+      "readme_phase": "tool_execution (memory.search)",
+      "openclaw_relevance": "Memory search path.",
+      "primary_scenarios": [
+        "W5a"
+      ],
+      "supporting_scenarios": [],
+      "coverage_status": "covered"
+    },
+    "rag_embedding": {
+      "tier": "component",
+      "weight_band": "b_mid",
+      "agentmark_claim": "Mock 384-d embedding generation for document chunks. 500 chunks\u00d75 iter \u2192 10K\u00d750.",
+      "readme_phase": "tool_execution (memory.index)",
+      "openclaw_relevance": "Reindex / query embedding path. AgentMark uses a MOCK embedding; real OC uses Ollama nomic-embed-text (so the client-side share is HTTP + serialize, heavy CPU lives in the provider process).",
+      "primary_scenarios": [
+        "W5a"
+      ],
+      "supporting_scenarios": [],
+      "coverage_status": "partial",
+      "notes": "AgentMark's 'mock 384-d embedding generation' is a self-contained kernel. In real OC the embedding lives in Ollama/llama-server \u2014 the client-side CPU is mostly JSON + HTTP. If we treat rag_embedding as a backend kernel it's covered; if as a client kernel it overstates client work. Flag for Phase F shape audit."
+    },
+    "tool_wasm_sandbox": {
+      "tier": "component",
+      "weight_band": "b_mid",
+      "agentmark_claim": "Tool execution roundtrips (WAMR or process worker). 1K \u2192 500K calls.",
+      "readme_phase": "tool_execution",
+      "openclaw_relevance": "OpenClaw does NOT use WASM. Tool sandboxing is Docker / subprocess spawn.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [],
+      "coverage_status": "oc_gap",
+      "notes": "AgentMark's WASM model does not match OC's Docker sandbox path. See gap candidate `tool_docker_sandbox`. One of the most interesting AgentMark/OC mismatches."
+    },
+    "tool_python_sim": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "Tabular sort + filter + column sums. 100K \u2192 10M rows.",
+      "readme_phase": "tool_execution (data tools)",
+      "openclaw_relevance": "OpenClaw does not have a tabular / pandas-style built-in tool. An agent *could* call python via shell, but that's a Docker roundtrip not a tabular kernel.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [],
+      "coverage_status": "oc_gap",
+      "notes": "Partially overlaps with `shell_tool_roundtrip` gap candidate from W1-algo."
+    },
+    "orchestration_mcts": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "Tree search with rollouts (depth 8, width 4). 10K \u2192 2M rollouts.",
+      "readme_phase": "(not described in OC pipeline)",
+      "openclaw_relevance": "OpenClaw does not do MCTS-style planning.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [],
+      "coverage_status": "irrelevant"
+    },
+    "orchestration_prompt": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "System prompt assembly from slots (~32K chars each). 100 \u2192 50K assemblies.",
+      "readme_phase": "session_startup + every_turn",
+      "openclaw_relevance": "**Dominant client-side bottleneck in measured baseline** (~37 s CPU on H-NAT for single trivial call). 17.8K-token agent prompt is re-assembled every turn.",
+      "primary_scenarios": [
+        "P1",
+        "P2a",
+        "P2b",
+        "W1-*",
+        "W2a",
+        "W2b",
+        "W3a",
+        "W4a",
+        "W4b",
+        "W5a"
+      ],
+      "supporting_scenarios": [
+        "P3a",
+        "P3b"
+      ],
+      "coverage_status": "covered",
+      "notes": "Phase F priority: AgentMark's 32 KB test-size assembly \u00d7 N is ~2\u00d7 larger than OC's per-call 17.8K-token (\u224880 KB text but faster builder). Measure the ratio to check if AgentMark's assembly is a fair proxy or artificially inflated."
+    },
+    "edge_voice": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "FFT per frame + magnitude threshold keyword detection. 500 \u2192 500K frames.",
+      "readme_phase": "(not in OC)",
+      "openclaw_relevance": "OpenClaw is not voice-first. FFT is also NOT a substitute for Whisper ASR (see W4b).",
+      "primary_scenarios": [],
+      "supporting_scenarios": [],
+      "coverage_status": "irrelevant"
+    },
+    "env_simulation": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "N-body gravity with collision detection. 100 bodies/10K steps \u2192 2K/100K.",
+      "readme_phase": "(RL simulation \u2014 not in OC)",
+      "openclaw_relevance": "RL training workload. OpenClaw does not do RL.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [],
+      "coverage_status": "irrelevant"
+    },
+    "replay_sum_tree": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "Prioritized replay: sample + priority update. 100K \u2192 10M operations.",
+      "readme_phase": "(RL \u2014 not in OC)",
+      "openclaw_relevance": "RL training workload.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [],
+      "coverage_status": "irrelevant"
+    },
+    "rollout_ipc": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "POSIX shared memory with N child processes.",
+      "readme_phase": "(RL \u2014 not in OC)",
+      "openclaw_relevance": "RL training IPC.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [],
+      "coverage_status": "irrelevant"
+    },
+    "advantage_gae": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "GAE computation over trajectories. T=10K\u00d7E=100 \u2192 T=500K\u00d7E=500.",
+      "readme_phase": "(RL \u2014 not in OC)",
+      "openclaw_relevance": "RL training advantage estimator.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [],
+      "coverage_status": "irrelevant"
+    },
+    "memory_sqlite": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "In-memory SQLite: bulk insert + LIKE recall + updates. 1K/10K/1K \u2192 100K/1M/100K ops.",
+      "readme_phase": "session_startup + session_persistence",
+      "openclaw_relevance": "Agent memory store + session CRUD.",
+      "primary_scenarios": [
+        "P1",
+        "W5a"
+      ],
+      "supporting_scenarios": [
+        "P3a",
+        "P3b"
+      ],
+      "coverage_status": "covered"
+    },
+    "provider_roundtrip": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "Fake Chat Completions request/response JSON cycles. 10K \u2192 500K roundtrips.",
+      "readme_phase": "llm_request",
+      "openclaw_relevance": "Every provider call. AgentMark benchmark uses a fake server \u2014 real OC talks to Ollama via real HTTP + SSE.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [
+        "P2a",
+        "P2b"
+      ],
+      "coverage_status": "supporting",
+      "notes": "Proportionality concern: AgentMark's 'fake' server elides real HTTP stack. Phase F: compare AgentMark's provider_roundtrip/turn to OC's actual time-to-first-byte + parse path."
+    },
+    "ws_message_routing": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "WebSocket frames routed through session map. 100K \u2192 50M frames.",
+      "readme_phase": "tool_execution (gateway)",
+      "openclaw_relevance": "Gateway hot path.",
+      "primary_scenarios": [
+        "W6"
+      ],
+      "supporting_scenarios": [],
+      "coverage_status": "covered"
+    },
+    "session_lifecycle": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "SQLite session create/compact/prune/update. 1K \u2192 100K sessions.",
+      "readme_phase": "session_persistence",
+      "openclaw_relevance": "Session CRUD.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [
+        "P3a",
+        "P3b",
+        "W6"
+      ],
+      "coverage_status": "supporting",
+      "notes": "To cover as primary, add a scenario that rapidly creates + prunes sessions (e.g., a W-session-churn scenario)."
+    },
+    "diff_patch": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "Myers diff on file pairs (dtl). 500 \u2192 50K pairs.",
+      "readme_phase": "tool_execution (edit tool)",
+      "openclaw_relevance": "Every code edit.",
+      "primary_scenarios": [
+        "W1-repo",
+        "W1-algo-*"
+      ],
+      "supporting_scenarios": [],
+      "coverage_status": "covered"
+    },
+    "file_tree_walk": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "Recursive directory traversal + content hashing. 500 \u2192 10K+ files.",
+      "readme_phase": "tool_execution (read / list_dir)",
+      "openclaw_relevance": "Repo navigation tool.",
+      "primary_scenarios": [
+        "W1-repo"
+      ],
+      "supporting_scenarios": [],
+      "coverage_status": "covered"
+    },
+    "context_compaction": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "Priority-based conversation history compaction. 100 \u2192 10K conversations.",
+      "readme_phase": "tool_execution (context management)",
+      "openclaw_relevance": "Fires when history exceeds budget. In W1-algo-hard it should dominate (20-30%).",
+      "primary_scenarios": [
+        "W1-algo-hard-*"
+      ],
+      "supporting_scenarios": [
+        "W1-repo",
+        "W1-algo-med-*"
+      ],
+      "coverage_status": "covered"
+    },
+    "pdf_text_extract": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "PDF text stream extraction (Tj/TJ operators). 50 \u2192 500+ pages.",
+      "readme_phase": "tool_execution (pdf_read)",
+      "openclaw_relevance": "pdf_read tool.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [],
+      "coverage_status": "oc_gap",
+      "notes": "No scenario exercises PDF. Candidate: W7 \u2014 document-analyst (read 20 PDFs, answer queries). Add if PDF is on the verification roadmap."
+    },
+    "ast_treesitter": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "tree-sitter JSON AST parse + full tree walk. 5MB \u2192 50MB JSON.",
+      "readme_phase": "tool_execution (code navigation)",
+      "openclaw_relevance": "Code understanding on any multi-file task.",
+      "primary_scenarios": [
+        "W1-repo"
+      ],
+      "supporting_scenarios": [],
+      "coverage_status": "covered",
+      "notes": "AgentMark's benchmark uses the JSON tree-sitter grammar on JSON payloads. OC's AST walks are usually over JS/TS/Python code. Phase F: kernel is the same tree-sitter core, but grammar traversal cost may differ."
+    },
+    "agent_pubsub": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "Multi-topic pub/sub with N publisher threads. 100K \u2192 10M messages.",
+      "readme_phase": "tool_execution (multi-agent)",
+      "openclaw_relevance": "OC gateway uses internal pub/sub for ws fanout.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [
+        "W6"
+      ],
+      "coverage_status": "supporting",
+      "notes": "Only covered via W6 and only as supporting. Multi-agent coordination is not in our current scenario set; mark as partial coverage."
+    },
+    "jsonl_transcript": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "JSONL append + full parse + selective filter. 3.7MB \u2192 37MB+ transcript.",
+      "readme_phase": "session_startup + session_persistence",
+      "openclaw_relevance": "Every turn appends; P3 resume does full parse.",
+      "primary_scenarios": [
+        "P3a",
+        "P3b"
+      ],
+      "supporting_scenarios": [
+        "W1-*",
+        "W4a"
+      ],
+      "coverage_status": "covered"
+    },
+    "session_serialize": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "Bulk JSON deserialize/re-serialize + dashboard poll. 2.8MB \u2192 28MB+ sessions.",
+      "readme_phase": "session_startup + session_persistence",
+      "openclaw_relevance": "sessions.json round-trip on every mutation.",
+      "primary_scenarios": [
+        "P3a",
+        "P3b"
+      ],
+      "supporting_scenarios": [
+        "P2a",
+        "P2b"
+      ],
+      "coverage_status": "covered",
+      "notes": "P3b at 100MB exceeds AgentMark's ref (28MB). Data point for scaling-envelope audit."
+    },
+    "conversation_tree": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "Tree build from parentId + branch walk + context assembly. 100 \u2192 10K trees.",
+      "readme_phase": "session_startup",
+      "openclaw_relevance": "Every resume rebuilds the tree.",
+      "primary_scenarios": [
+        "P3a",
+        "P3b"
+      ],
+      "supporting_scenarios": [],
+      "coverage_status": "covered"
+    },
+    "causal_attention": {
+      "tier": "component",
+      "weight_band": "b_mid",
+      "agentmark_claim": "GQA multi-head attention (32Q/8KV heads) with KV cache. 100/2K-seq \u2192 5K/8K-seq steps.",
+      "readme_phase": "llm_request (inference)",
+      "openclaw_relevance": "Backend kernel.",
+      "primary_scenarios": [
+        "B1",
+        "B2"
+      ],
+      "supporting_scenarios": [
+        "B3"
+      ],
+      "coverage_status": "backend_only"
+    },
+    "kv_cache_ops": {
+      "tier": "component",
+      "weight_band": "b_low",
+      "agentmark_claim": "KV cache write + read + rotation (32 layers). 2K \u2192 8K seq, +rotation.",
+      "readme_phase": "llm_request (inference)",
+      "openclaw_relevance": "Backend kernel.",
+      "primary_scenarios": [
+        "B1",
+        "B2"
+      ],
+      "supporting_scenarios": [
+        "B3"
+      ],
+      "coverage_status": "backend_only"
+    },
+    "research_assistant": {
+      "tier": "e2e",
+      "weight_band": "b_low",
+      "agentmark_claim": "RAG pipeline: embed + index + multi-query. 500 \u2192 10K chunks, 100 \u2192 1K queries.",
+      "readme_phase": "tool_execution (RAG)",
+      "openclaw_relevance": "Direct proxy for W5a.",
+      "primary_scenarios": [
+        "W5a"
+      ],
+      "supporting_scenarios": [
+        "W2a"
+      ],
+      "coverage_status": "covered"
+    },
+    "autonomous_coder": {
+      "tier": "e2e",
+      "weight_band": "b_low",
+      "agentmark_claim": "MCTS planning + tool sandbox execution. 1K \u2192 20K rollouts, 10 \u2192 200 tools.",
+      "readme_phase": "tool_execution (agent coding)",
+      "openclaw_relevance": "OC's coding loop does NOT use MCTS \u2014 it's greedy iterative. MCTS component overstates planning cost relative to OC.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [
+        "W1-repo",
+        "W1-algo-*"
+      ],
+      "coverage_status": "partial",
+      "notes": "Phase F shape audit: AgentMark's autonomous_coder has MCTS baked in; OC W1 scenarios should NOT exercise that component. Proportionality between autonomous_coder total time and MCTS sub-component predicts how much of the E2E score is irrelevant to OC."
+    },
+    "edge_voice_agent": {
+      "tier": "e2e",
+      "weight_band": "b_tiny",
+      "agentmark_claim": "FFT + keyword detection as agent persona. 500 \u2192 100K frames.",
+      "readme_phase": "(not in OC)",
+      "openclaw_relevance": "Voice-first persona; not applicable.",
+      "primary_scenarios": [],
+      "supporting_scenarios": [],
+      "coverage_status": "irrelevant"
+    },
+    "agent_turn": {
+      "tier": "e2e",
+      "weight_band": "b_low",
+      "agentmark_claim": "Multi-step agent turn: request \u2192 tool parse \u2192 execute \u2192 respond. 1K \u2192 50K turns.",
+      "readme_phase": "every_turn (aggregate)",
+      "openclaw_relevance": "Direct proxy for P2a/P2b.",
+      "primary_scenarios": [
+        "P2a",
+        "P2b"
+      ],
+      "supporting_scenarios": [
+        "W1-*",
+        "W2a",
+        "W3a",
+        "W4a"
+      ],
+      "coverage_status": "covered"
+    },
+    "cold_start": {
+      "tier": "e2e",
+      "weight_band": "b_tiny",
+      "agentmark_claim": "Config parse + SQLite schema + tool list + prompt assembly. 100 \u2192 20K startups.",
+      "readme_phase": "session_startup",
+      "openclaw_relevance": "Direct proxy for P1.",
+      "primary_scenarios": [
+        "P1"
+      ],
+      "supporting_scenarios": [],
+      "coverage_status": "covered"
+    }
+  },
+  "gap_candidates": [
+    {
+      "id": 1,
+      "name": "mime_parse",
+      "tier": "component",
+      "rationale": "Multipart MIME parsing, 20-30% of W3 CPU",
+      "driven_by_scenario": "W3a"
+    },
+    {
+      "id": 2,
+      "name": "qp_decode",
+      "tier": "micro",
+      "rationale": "Quoted-printable body decode, ~10% of W3 CPU",
+      "driven_by_scenario": "W3a"
+    },
+    {
+      "id": 3,
+      "name": "base64_decode_bulk",
+      "tier": "micro",
+      "rationale": "Base64 body + attachment decode",
+      "driven_by_scenario": "W3a"
+    },
+    {
+      "id": 4,
+      "name": "rfc2047_header_parse",
+      "tier": "micro",
+      "rationale": "Encoded-word header parse",
+      "driven_by_scenario": "W3a"
+    },
+    {
+      "id": 5,
+      "name": "address_list_parse",
+      "tier": "micro",
+      "rationale": "RFC 5322 address list normalization",
+      "driven_by_scenario": "W3a"
+    },
+    {
+      "id": 6,
+      "name": "thread_by_message_id",
+      "tier": "component",
+      "rationale": "Hash / graph threading distinct from conversation_tree",
+      "driven_by_scenario": "W3b"
+    },
+    {
+      "id": 7,
+      "name": "quoted_reply_strip",
+      "tier": "micro",
+      "rationale": "Reply-chain quote stripping heuristic",
+      "driven_by_scenario": "W3b"
+    },
+    {
+      "id": 8,
+      "name": "url_normalize",
+      "tier": "micro",
+      "rationale": "RFC 3986 canonicalization per link",
+      "driven_by_scenario": "W2"
+    },
+    {
+      "id": 9,
+      "name": "robots_sitemap_parse",
+      "tier": "micro",
+      "rationale": "Polite-crawler preflight",
+      "driven_by_scenario": "W2"
+    },
+    {
+      "id": 10,
+      "name": "readability_extract",
+      "tier": "component",
+      "rationale": "Main-content extractor distinct from raw DOM",
+      "driven_by_scenario": "W2"
+    },
+    {
+      "id": 11,
+      "name": "charset_detect",
+      "tier": "micro",
+      "rationale": "Charset / language detection",
+      "driven_by_scenario": "W2"
+    },
+    {
+      "id": 12,
+      "name": "simhash_dedup",
+      "tier": "micro",
+      "rationale": "Cross-page dedup hash",
+      "driven_by_scenario": "W2"
+    },
+    {
+      "id": 13,
+      "name": "webvtt_srt_parse",
+      "tier": "micro",
+      "rationale": "Timed-text caption parse, 8-12% of W4 captions mode",
+      "driven_by_scenario": "W4a"
+    },
+    {
+      "id": 14,
+      "name": "whisper_encoder",
+      "tier": "component",
+      "rationale": "Whisper ASR encoder (attention + conv). 40-60% of W4 ASR mode",
+      "driven_by_scenario": "W4b"
+    },
+    {
+      "id": 15,
+      "name": "whisper_decoder",
+      "tier": "component",
+      "rationale": "Whisper ASR decoder (autoregressive). 15-25% of W4 ASR mode",
+      "driven_by_scenario": "W4b"
+    },
+    {
+      "id": 16,
+      "name": "opus_decode",
+      "tier": "micro",
+      "rationale": "Opus audio decode",
+      "driven_by_scenario": "W4b"
+    },
+    {
+      "id": 17,
+      "name": "aac_decode",
+      "tier": "micro",
+      "rationale": "AAC audio decode",
+      "driven_by_scenario": "W4b"
+    },
+    {
+      "id": 18,
+      "name": "media_demux",
+      "tier": "component",
+      "rationale": "FFmpeg-style demux / frame extract",
+      "driven_by_scenario": "W4b"
+    },
+    {
+      "id": 19,
+      "name": "scene_change_detect",
+      "tier": "component",
+      "rationale": "Keyframe / scene-change for chunking",
+      "driven_by_scenario": "W4b"
+    },
+    {
+      "id": 20,
+      "name": "speaker_diarize",
+      "tier": "component",
+      "rationale": "Speaker diarization (optional)",
+      "driven_by_scenario": "W4b"
+    },
+    {
+      "id": 21,
+      "name": "git_pack_read",
+      "tier": "component",
+      "rationale": "Git pack object read; blame/log in repo tasks",
+      "driven_by_scenario": "W1-repo"
+    },
+    {
+      "id": 22,
+      "name": "ripgrep_stream_scan",
+      "tier": "micro",
+      "rationale": "Streaming regex scan before AST parse",
+      "driven_by_scenario": "W1-repo"
+    },
+    {
+      "id": 23,
+      "name": "line_range_slice",
+      "tier": "micro",
+      "rationale": "Line-range extraction to avoid full re-parse",
+      "driven_by_scenario": "W1-repo"
+    },
+    {
+      "id": 24,
+      "name": "tool_docker_sandbox",
+      "tier": "component",
+      "rationale": "Docker subprocess sandbox distinct from WASM",
+      "driven_by_scenario": "W1-repo / W3"
+    },
+    {
+      "id": 25,
+      "name": "jwt_hmac_verify",
+      "tier": "micro",
+      "rationale": "Gateway auth HMAC/JWT verify",
+      "driven_by_scenario": "W6"
+    },
+    {
+      "id": 26,
+      "name": "ws_backpressure",
+      "tier": "component",
+      "rationale": "WS send-queue flow-control accounting",
+      "driven_by_scenario": "W6"
+    },
+    {
+      "id": 27,
+      "name": "embedding_cache_hit",
+      "tier": "micro",
+      "rationale": "RAG embedding cache hit / dedup",
+      "driven_by_scenario": "W5a"
+    },
+    {
+      "id": 28,
+      "name": "memory_promote_rank",
+      "tier": "component",
+      "rationale": "Memory promote / ranking algorithm",
+      "driven_by_scenario": "W5a"
+    },
+    {
+      "id": 29,
+      "name": "node_plugin_bootstrap",
+      "tier": "component",
+      "rationale": "jiti TS-on-demand alias normalization + OpenClaw plugin manifest / sdk-alias / openclaw-root / discovery. Measured ~17.8s per cold turn on H-NAT across P1/P2a/P2b (F01): ~65% of active CPU and ~83% of client-side CPU when combined with module_resolution + path_ops + fs_io. AgentMark has no analogous benchmark. F02 (2026-04-17) extended to 5 sequential invocations on a shared warm profile: steady-state plugin_bootstrap = 16.5s per invocation, within 8% of the cold-profile baseline. Bootstrap is per-process-spawn, not per-profile. F03 (2026-04-17) tested daemon mode (openclaw gateway run + infer --gateway) and found the cost decomposes into three components: (a) one-time gateway startup ~22.9s, (b) per-client ~2.5s (thinner CLI bootstrap), (c) per-call gateway-side ~3.7s. Net: 10-turn local mode costs ~165s; 10-turn gateway mode costs ~85s. Break-even at turn 2.",
+      "driven_by_scenario": "P1 / P2a / P2b (primitives)",
+      "measurement_source": "findings/F01-primitives-cpu-constant.md",
+      "measured_ms_per_turn": {
+        "P1": 17948,
+        "P2a": 17844,
+        "P2b": 17562
+      },
+      "analysis_bucket": "oc_gap__plugin_bootstrap",
+      "amortization_tested": {
+        "findings": ["F02", "F03"],
+        "result": "partially_amortizable_via_daemon",
+        "local_steady_state_ms_per_invocation": 16500,
+        "gateway_steady_state_ms_per_invocation_client": 2512,
+        "gateway_one_time_startup_ms": 22898,
+        "gateway_per_turn_server_ms_est": 3675,
+        "notes": "F02: OpenClaw CLI in --local mode spawns a fresh Node process per invocation; jiti alias normalization and manifest loading run in-heap on every spawn and cannot be cached across processes via on-disk state alone. F03: daemon mode (openclaw gateway run) moves the heavy work into a long-lived heap, so plugin_bootstrap is one-time (~23s). A thinner client bootstrap (~2.5s) still runs per CLI invocation because openclaw infer --gateway is itself a fresh Node process. A prebuilt/native client speaking the WS protocol could likely eliminate that residual (unmeasured, proposed as future scenario W1-gateway-native-client)."
+      }
+    },
+    {
+      "id": 30,
+      "name": "node_module_resolution",
+      "tier": "micro",
+      "rationale": "node:internal/modules/package_json_reader + node:internal/modules/esm + node:internal/modules/cjs/loader. Triggered by plugin bootstrap but separable. Measured ~1.0s per turn across P1/P2a/P2b.",
+      "driven_by_scenario": "P1 / P2a / P2b",
+      "measurement_source": "findings/F01-primitives-cpu-constant.md",
+      "measured_ms_per_turn": {
+        "P1": 1020,
+        "P2a": 996,
+        "P2b": 995
+      },
+      "analysis_bucket": "oc_gap__module_resolution",
+      "amortization_tested": {
+        "findings": ["F02", "F03"],
+        "result": "partially_amortizable_via_daemon",
+        "local_steady_state_ms_per_invocation": 1000,
+        "gateway_steady_state_ms_per_invocation_client": 384,
+        "gateway_per_turn_server_ms": 247,
+        "notes": "F02: per-process-spawn in --local mode. F03: gateway client drops to ~0.38s/turn; gateway heap adds ~0.25s/turn of module resolution from lazy loading on early calls."
+      }
+    },
+    {
+      "id": 31,
+      "name": "node_path_ops",
+      "tier": "micro",
+      "rationale": "node:path normalize / relative / resolve + node:internal/url + openclaw/dist/file-identity. Hot because alias resolution and manifest discovery walk many paths. Measured ~1.0s per turn across P1/P2a/P2b.",
+      "driven_by_scenario": "P1 / P2a / P2b",
+      "measurement_source": "findings/F01-primitives-cpu-constant.md",
+      "measured_ms_per_turn": {
+        "P1": 942,
+        "P2a": 1012,
+        "P2b": 997
+      },
+      "analysis_bucket": "oc_gap__path_ops",
+      "amortization_tested": {
+        "findings": ["F02", "F03"],
+        "result": "partially_amortizable_via_daemon",
+        "local_steady_state_ms_per_invocation": 670,
+        "gateway_steady_state_ms_per_invocation_client": 46,
+        "gateway_per_turn_server_ms": 416,
+        "notes": "F02: per-process-spawn in --local mode (~670ms/turn). F03: gateway client drops to ~46ms/turn (15x smaller); gateway heap spends ~2.1s across 5 turns on path resolution, mostly from lazy child-spawn during first inference call."
+      }
+    },
+    {
+      "id": 32,
+      "name": "node_fs_module_load",
+      "tier": "micro",
+      "rationale": "Sync fs calls driven almost entirely by the module loader (readFileSync, realpathSync, statSync, openSync, lstatSync, existsSync, fsyncSync). NOT user-level file I/O (which is `file_tree_walk`). Measured ~4.1s per turn across P1/P2a/P2b; overlaps with node_plugin_bootstrap triggering.",
+      "driven_by_scenario": "P1 / P2a / P2b",
+      "measurement_source": "findings/F01-primitives-cpu-constant.md",
+      "measured_ms_per_turn": {
+        "P1": 4068,
+        "P2a": 4139,
+        "P2b": 4054
+      },
+      "analysis_bucket": "runtime__fs_io (module-load-dominated in primitives; user fs in W1-repo / W3a)",
+      "amortization_tested": {
+        "findings": ["F02", "F03"],
+        "result": "partially_amortizable_via_daemon",
+        "local_steady_state_ms_per_invocation": 3100,
+        "gateway_steady_state_ms_per_invocation_client": 179,
+        "gateway_one_time_startup_ms_est": 8000,
+        "notes": "F02: per-process-spawn in --local mode (~3.1s/turn of module-loader fs calls). F03: gateway client drops to ~179ms/turn (16x smaller); gateway heap pays ~8s of fs_io at startup for the full module graph and ~0 per subsequent turn."
+      }
+    },
+    {
+      "id": 33,
+      "name": "cold_module_graph",
+      "tier": "micro",
+      "rationale": "Proposed Tier-1 kernel from F05/N3. Performs N cold require() calls over a realistic node_modules tree (without jiti) and measures per-call module_resolution + fs_io + path_ops cost. This isolates the AgentMark-addressable portion of OpenClaw's plugin_bootstrap (70%+ of plugin_bootstrap is generic Node module-graph work, not OpenClaw-authored glue). Portable to any Node.js runtime.",
+      "driven_by_scenario": "N3 (synthetic) / validated against W1-repo, W1-algo, W2, W3, W4-captions, W5, P3",
+      "measurement_source": "findings/F05-node-stress.md",
+      "measured_ms_per_2000_requires": {
+        "module_resolution": 823,
+        "fs_io": 326,
+        "path_ops": 183,
+        "v8_bootstrap": 266,
+        "gc": 83,
+        "active_total": 1681
+      },
+      "analysis_bucket": "oc_gap__module_resolution + runtime__fs_io + oc_gap__path_ops",
+      "coverage_if_added_pp": 20,
+      "notes": "Adding this kernel + gc_pressure (id 34) together would raise AgentMark active-CPU coverage of OpenClaw persona workloads from ~6% to ~75%. See F05 \u00a78 for derivation and F06 \u00a79 for cross-persona validation."
+    },
+    {
+      "id": 34,
+      "name": "gc_pressure",
+      "tier": "component",
+      "rationale": "Proposed Tier-2 kernel from F05/N4. Allocate a P3-shaped heap (arrays of session-like JSON objects), serialize + drop + deserialize, measure GC major/minor + pause-time histogram. Parameterised by heap-size class (p50=10MB, p99=100MB). At p99, GC consumes 53% of active CPU; this is the single largest bucket that will emerge as session-store and transcript workloads grow but is currently invisible to AgentMark.",
+      "driven_by_scenario": "N4 (synthetic) / predicts real cost when session-load path is forced (see F06 \u00a77)",
+      "measurement_source": "findings/F05-node-stress.md",
+      "measured_ms_at_p50_p99": {
+        "p50_gc_ms": 8,
+        "p50_active_ms": 47,
+        "p50_gc_pct": 17.4,
+        "p99_gc_ms": 45,
+        "p99_active_ms": 85,
+        "p99_gc_pct": 53.1
+      },
+      "analysis_bucket": "runtime__gc",
+      "coverage_if_added_pp": 30,
+      "notes": "P3b currently under-exercises session-load (see F06 \u00a77); N4 is a better proxy. This kernel should be gated by heap-size class so AgentMark scores don't get skewed by tiny p50 runs."
+    },
+    {
+      "id": 35,
+      "name": "event_loop_latency",
+      "tier": "micro",
+      "rationale": "Conditional Tier-1 kernel. N2 measured libuv event-loop delay p99 < 10 ms at 16-client WS saturation (13588 msg/s) on H-NAT (regime A: Apple Silicon Metal, 3B-Q4, ~50-100 ms/tok). That is > 4 orders of magnitude below per-request model latency on regime A and not observable in practice. On regime C (datacenter H100/A100 or speculative decoding, ~1-5 ms/tok), per-request budget collapses into the same order of magnitude as event-loop jitter, and multi-tenant gateway saturation (>10k msg/s) becomes reachable in production. Regime B (discrete consumer GPU, ~10-30 ms/tok) is unmeasured; we expect the transition to happen inside B. The kernel should exist but be gated on a `low-latency-inference` scoring profile so regime-A runs don't get penalized for a cost they don't incur.",
+      "driven_by_scenario": "N2 (synthetic) / conditional on low-latency inference backend (regime B/C)",
+      "measurement_source": "findings/F05-node-stress.md",
+      "conditional_on": "low-latency-inference",
+      "measured_on_regime_a_only": true,
+      "regime_labels": {
+        "A": "Apple Silicon Metal / integrated GPU / 3B-Q4 / ~50-100 ms per token (measured)",
+        "B": "Discrete consumer GPU (NVIDIA 4090, AMD 7900XT) / ~10-30 ms per token (not measured)",
+        "C": "Datacenter GPU (H100/A100) or speculative decoding / ~1-5 ms per token (not measured)"
+      },
+      "measured_ms": {
+        "regime_a_p99_at_16_clients": 10.11,
+        "regime_a_throughput_at_16_clients_msgs_per_s": 13588,
+        "regime_a_per_request_model_latency_ms_floor": 50,
+        "regime_c_per_request_latency_ms_expected": 5
+      },
+      "analysis_bucket": "runtime__event_loop",
+      "coverage_if_added_pp_under_low_latency_profile": 15,
+      "notes": "See F05 \u00a72 and \u00a79 for the regime-A falsification and its bounded scope. AgentMark should ship this kernel but default-disable it under the regime-A profile; enable it when the target deployment's per-token latency < ~10 ms."
+    },
+    {
+      "id": 36,
+      "name": "subprocess_spawn_cost",
+      "tier": "micro",
+      "rationale": "Conditional Tier-1 kernel. N5 measured `child_process.spawn` overhead at ~1 ms CPU / ~5 ms wall per spawn. On regime A (H-NAT: Apple Silicon + Ollama/Metal, per-tool-call turn-around ~500ms-2s, model latency dominates), this is < 1% of turn-around and does not drive end-to-end cost. On regime C (datacenter H100/A100 or speculative decoding, per-tool-call turn-around ~5-20 ms), the same 5 ms is 10-50% of turn-around latency and becomes a first-order cost for tool-chaining agents (pytest runners, shell tools, grep, etc.). Regime B (discrete consumer GPU, ~100-500 ms turn-around) is unmeasured; the kernel is likely 1-5% there -- borderline. Like event_loop_latency (id 35), this should exist as a benchmark gated on a `low-latency-inference` scoring profile.",
+      "driven_by_scenario": "N5 (synthetic) / conditional on low-latency inference backend (regime B/C)",
+      "measurement_source": "findings/F05-node-stress.md",
+      "conditional_on": "low-latency-inference",
+      "measured_on_regime_a_only": true,
+      "regime_labels": {
+        "A": "Apple Silicon Metal / integrated GPU / 3B-Q4 / ~500 ms - 2 s per tool-call turn-around (measured)",
+        "B": "Discrete consumer GPU (NVIDIA 4090, AMD 7900XT) / ~100-500 ms per tool-call turn-around (not measured)",
+        "C": "Datacenter GPU (H100/A100) or speculative decoding / ~5-20 ms per tool-call turn-around (not measured)"
+      },
+      "measured_ms": {
+        "per_spawn_wall_ms": 5,
+        "per_spawn_cpu_ms": 1,
+        "regime_a_tool_call_turnaround_ms_floor": 500,
+        "regime_c_tool_call_turnaround_ms_expected": 10
+      },
+      "analysis_bucket": "runtime__child_process",
+      "coverage_if_added_pp_under_low_latency_profile": 10,
+      "notes": "See F05 \u00a75 and \u00a79 for the regime-A falsification and its bounded scope. AgentMark should ship this kernel but default-disable it under the regime-A profile. A gateway-backed regime-C inference stack that runs >= 5 tool calls per turn at ~10 ms turn-around has this as a top-5 bucket."
+    },
+    {
+      "id": 37,
+      "name": "session_replay",
+      "tier": "macro",
+      "rationale": "Predicted-but-unmeasured. When `openclaw agent --session-id <existing>` resumes a prior session, the JSONL session file at `~/.openclaw-<profile>/agents/<id>/sessions/<sid>.json` is replayed into the new process's in-memory turn history. Session files from long-running (~100-turn) agents are ~1-5 MB; parsing them costs CPU proportional to turn count. W7c (session-resume variant of the recall scenario, designed in scenarios.md \u00a7W7) will measure this directly. Status: predicted share 1-3% of active CPU at W7c scale; promotion from 'predicted' to 'measured' blocked on W7c pilot.",
+      "driven_by_scenario": "W7c (design-only today)",
+      "measurement_source": "findings/F08-recall-and-triad.md (predicted); F09 (future, W7c pilot)",
+      "conditional_on": "multi-turn-agent",
+      "measured_on_regime_a_only": true,
+      "predicted_share_pp_of_active_cpu": [1, 3],
+      "analysis_bucket": "runtime__jsonl_parse + session_history_replay",
+      "notes": "Scales linearly with prior-session turn count. Exposes a new amortization question: if gateway is used (W7c served through gateway), session replay is in-process and effectively free on subsequent turns; if CLI-per-turn (the common case today), replay cost is paid once per resume."
+    },
+    {
+      "id": 38,
+      "name": "model_swap_cost",
+      "tier": "macro",
+      "rationale": "Predicted-but-unmeasured. When a multi-agent workflow uses distinct models per role (W8 tiered-production: qwen2.5-coder 1.5b/3b/7b), switching the active model forces the inference backend to unload the previous model's weights from GPU VRAM and load the next one. On Ollama, each swap pays a disk-read + VRAM-copy cost. W8b (gateway-amortized tiered-production, designed in scenarios.md \u00a7W8) will measure this directly; W8a CLI-per-turn hides the cost inside `plugin_bootstrap` and per-turn LLM init. Status: predicted 0.5-2 s per swap on H-NAT Metal (Regime A) for 3B\u21947B swaps; expected to be larger on lower-VRAM GPUs. Promotion from 'predicted' to 'measured' blocked on W8b tiered pilot (requires `ollama pull qwen2.5-coder:{1.5b,3b,7b}`, ~9 GB).",
+      "driven_by_scenario": "W8b tiered-production (design-only today)",
+      "measurement_source": "findings/F08-recall-and-triad.md (predicted); F09 or later (W8b pilot)",
+      "conditional_on": "ollama (or any model-hot-swapping backend: llama.cpp multi-model, vLLM LoRA swaps)",
+      "measured_on_regime_a_only": true,
+      "predicted_ms_per_swap": {
+        "regime_a_metal_3b_to_7b_swap_s": [0.5, 2.0],
+        "regime_b_consumer_gpu_estimated_s": [2, 5],
+        "regime_c_datacenter_estimated_s": [0.1, 0.5]
+      },
+      "analysis_bucket": "backend__model_swap",
+      "notes": "This kernel only exists for workflows that intentionally mix model sizes/capabilities across roles. Single-model workflows (including all W1-W7 scenarios) never pay it. W8b will also compute `gateway_amortization_ratio` (W8a.plugin_bootstrap / W8b.plugin_bootstrap) which is expected to be \u2265 6 at 3-iter run length."
+    }
+  ],
+  "coverage_summary": {
+    "by_status": {
+      "covered": 24,
+      "supporting": 6,
+      "backend_only": 7,
+      "oc_gap": 6,
+      "irrelevant": 7,
+      "partial": 2,
+      "baseline": 1
+    },
+    "sum_check": 53,
+    "notes": [
+      "Every benchmark has exactly one coverage_status. Sum = 53 (matches totals.agentmark_benchmarks).",
+      "'covered' means \u22651 scenario drives this kernel as a PRIMARY (\u226510% predicted share) bottleneck.",
+      "'supporting' means exercised but never primary \u2014 real in OC, but AgentMark's weight for these may overstate their impact for OC-typical workloads.",
+      "'backend_only' is considered full coverage \u2014 B1/B2/B3 directly profile llama-server; T-client cannot see these kernels.",
+      "'oc_gap' flags benchmarks whose underlying operation DOES exist in OC but no current scenario exercises it primarily. Fix: add or reshape scenarios, or deliberately mark as out-of-scope.",
+      "'partial' flags benchmarks where AgentMark's model differs from OC's (e.g., mock embedding vs real Ollama HTTP; MCTS-based coder vs greedy iterative).",
+      "'irrelevant' flags benchmarks whose operations are NOT in OC at all (RL, voice-first, MCTS). When computing an OpenClaw-weighted score, these should be excluded or de-weighted.",
+      "Phase C measurement (F01, 2026-04-17): empirical data on P1/P2a/P2b reveals ~83% of OpenClaw's per-turn CPU falls into 4 newly-added oc_gap entries (gap_candidates 29-32). The existing `covered` coverage_status does not imply these kernels drive meaningful CPU in OpenClaw - e.g., `memory_sqlite` was predicted at 25-35% of P1 but measured at <0.01%. Phase D/E must re-rank `covered` benchmarks by MEASURED share, not predicted share."
+    ],
+    "client_side_coverage_ratio": "24+6+2 = 32 of 53 OC-relevant (\u224860%); add 7 backend_only = 39 / 53 (~74%) considered 'exercised'. Remaining 14 split across 6 oc_gap + 7 irrelevant + 1 baseline."
+  },
+  "verification_plan": {
+    "phase_f_priorities": [
+      "orchestration_prompt proportionality: AgentMark 32 KB \u00d7 N assemblies vs OC per-call 17.8K-token assembly",
+      "rag_embedding split: AgentMark client-side mock vs OC HTTP-to-Ollama path",
+      "autonomous_coder MCTS component vs OC greedy coding loop",
+      "tool_wasm_sandbox vs OC Docker sandbox reality",
+      "session_serialize at 100 MB (P3b) exceeds ref 28 MB \u2014 scaling envelope check"
+    ],
+    "phase_g_priorities": [
+      "mime_parse + qp_decode + base64_decode_bulk (W3 triad, 40%+ of email CPU)",
+      "webvtt_srt_parse (low cost, high return \u2014 small benchmark, fills W4a primary gap)",
+      "whisper_encoder / whisper_decoder (W4b dominant \u2014 single biggest blind spot)",
+      "tool_docker_sandbox (fixes AgentMark / OC substrate mismatch)",
+      "shell_tool_roundtrip (W1-algo pytest every iteration)"
+    ],
+    "excluded_from_scoring_against_oc": [
+      "orchestration_mcts",
+      "edge_voice",
+      "edge_voice_agent",
+      "env_simulation",
+      "replay_sum_tree",
+      "rollout_ipc",
+      "advantage_gae"
+    ]
+  },
+  "measurements": {
+    "findings": [
+      {
+        "id": "F01",
+        "path": "findings/F01-primitives-cpu-constant.md",
+        "date": "2026-04-17",
+        "platform": "H-NAT",
+        "scenarios": [
+          "P1",
+          "P2a",
+          "P2b"
+        ],
+        "reps_per_scenario": 1,
+        "summary": "Active CPU for primitive scenarios is flat at 27.5-27.8s across a 500x response-length range. ~83% of non-idle CPU is in AgentMark-unmodeled OC gaps (plugin bootstrap + module resolution + path ops + fs I/O). AgentMark's covered kernels sum to ~2% of active CPU in primitives."
+      },
+      {
+        "id": "F02",
+        "path": "findings/F02-bootstrap-does-not-amortize.md",
+        "date": "2026-04-17",
+        "platform": "H-NAT",
+        "scenarios": [
+          "W1-lite"
+        ],
+        "reps_per_scenario": 5,
+        "summary": "Tested H12: does jiti/plugin bootstrap amortize under profile reuse? Refuted. 5 sequential openclaw infer runs on a shared warm profile; reps 2-4 stabilized at plugin_bootstrap=16.5s per rep (within 8% of F01's fresh-profile P2a cold baseline of 17.8s). The ONLY amortization is OS page cache + Ollama model warm-up, which completes by rep-2. Bootstrap is per-process-spawn, not per-profile."
+      },
+      {
+        "id": "F03",
+        "path": "findings/F03-gateway-daemon-amortization.md",
+        "date": "2026-04-17",
+        "platform": "H-NAT",
+        "scenarios": [
+          "W1-gateway"
+        ],
+        "reps_per_scenario": 5,
+        "summary": "Tested H13: does `openclaw gateway run` (daemon mode) amortize the ~16.5s/turn plugin_bootstrap floor F02 established for --local mode? Partially confirmed. Gateway heap absorbs plugin_bootstrap as a one-time ~22.9s at startup; subsequent turns inside the gateway cost ~3.7s/turn (fs_io + json_parse + module_resolution tails, likely themselves amortizable past 5 turns). The openclaw CLI client is still a fresh Node process per invocation and still pays ~2.5s of a thinner bootstrap. Net per-turn: wall 10s (vs --local 27s, 2.7x faster); client plugin_bootstrap 2.5s (vs 16.5s, 6.6x smaller); break-even of gateway startup vs --local accumulation happens at turn 2."
+      }
+    ],
+    "notes": [
+      "As of 2026-04-17, empirical data covers: primitives (P1, P2a, P2b), amortization pilots (W1-lite, W1-gateway), all W1-algo problems (9 problems \u00d7 3 reps), W1-repo, W2, W3, W4-captions, W5 (index + query), W6 (gateway throughput, 4 concurrency tiers), P3 (p50, p99), and the full N-track (N1\u2013N6, 5 reps each). 55 persona runs + 35 N-track runs = 90 total.",
+      "F01 findings drove addition of gap_candidates 29-32 (node-runtime gaps).",
+      "F02 tested amortization under profile reuse (refuted) and F03 tested amortization under daemon mode (partially confirmed). Together they decompose the plugin_bootstrap cost into per-process-spawn (cannot be cached on disk) vs per-heap-instance (can be amortized by keeping the gateway alive). Both findings point at the CLI-entrypoint jiti load as the next-most-actionable gap.",
+      "F04 extended F01-F03 with variance bars, response-length scaling, and the first persona pilot (W1-algo-easy-01 n=3).",
+      "F05 (N-track) decomposed plugin_bootstrap into its Node.js-layer components: V8 bootstrap is ~50ms floor, jiti-on-import adds ~75ms, and the remaining ~1.2-8.9s is module-graph require() work (gap_candidate 33 `cold_module_graph`). Event-loop lag, spawn overhead, and HTTP fanout are all non-issues at OpenClaw workload scale.",
+      "F06 (persona coverage) validated F05's findings across 41 non-gateway persona runs: plugin_bootstrap = 62% \u00b1 2.2pp of active CPU, task-shape-invariant. Adding gap_candidates 33+34 (`cold_module_graph` + `gc_pressure`) would raise AgentMark's coverage of OpenClaw active CPU from ~6% to ~75%.",
+      "P3b (100MB session store) is documented in F06 \u00a77 as under-exercising the session-load path \u2014 OpenClaw lazy-loads sessions, so GC cost at 100MB matches N4's estimate of 45ms rather than scaling linearly with heap size. P3 results should be interpreted as `sessions CLI overhead`, not `session load cost`.",
+      "W2 and W3 personas resulted in agent-side failure (web_fetch rejected file:// URLs; agent never committed tool calls). CPU profiles still valid and consistent with other scenarios (plugin_bootstrap 64% \u00b1 0.3pp) \u2014 confirming that OpenClaw CPU is task-shape-invariant."
+    ],
+    "findings_added_post_F03": [
+      {
+        "id": "F04",
+        "path": "findings/F04-phase2-consolidated.md",
+        "date": "2026-04-17",
+        "scenarios": ["W1-gateway", "P2a", "P2b-gateway", "W1-algo-easy-01"],
+        "summary": "Amortization plateau at rep-5 confirmed; plugin_bootstrap is response-length-independent; variance bars on F01 primitives tight (<=1.1%); first persona measurement shows PB=65% of active CPU in W1-algo-easy-01 (n=3, 3/3 solved)."
+      },
+      {
+        "id": "F05",
+        "path": "findings/F05-node-stress.md",
+        "date": "2026-04-17",
+        "scenarios": ["N1", "N2", "N3", "N4", "N5", "N6"],
+        "reps_per_scenario": 5,
+        "summary": "Decomposed plugin_bootstrap into Node.js runtime layers: V8 bootstrap 50ms floor (N1a), jiti add +75ms (N1b), CLI module-graph require() adds 1.2-8.9s (N3). Event-loop lag (N2), spawn (N5), and async fanout (N6) are not meaningful bottlenecks at OpenClaw workload scale. GC pressure (N4) scales from 17% to 53% of active CPU between 10MB and 100MB heaps. Two new gap_candidates: cold_module_graph (id 33), gc_pressure (id 34)."
+      },
+      {
+        "id": "F06",
+        "path": "findings/F06-persona-coverage.md",
+        "date": "2026-04-17",
+        "scenarios": ["W1-algo \u00d7 9", "W1-repo", "W2", "W3", "W4-captions", "W5-index", "W5-query", "W6", "P3-p50", "P3-p99"],
+        "reps_per_scenario": "1-27 (varies by scenario)",
+        "total_runs": 55,
+        "summary": "plugin_bootstrap is 62% \u00b1 2.2pp of active CPU across all 41 non-gateway persona runs \u2014 task-shape-invariant. W6 gateway achieves 15.6k msg/s peak at conc=64 (78% of N2 raw Node echo). P3b under-exercises session-load (lazy read). W2/W3 agent-side failures do not change CPU profile shape. AgentMark's 53 kernels cover <10% of active CPU in any persona; adding cold_module_graph + gc_pressure would reach ~75%."
+      },
+      {
+        "id": "F07",
+        "path": "findings/F07-flame-evidence.md",
+        "date": "2026-04-21",
+        "scenarios": ["P1", "W1-algo-easy-01", "P2b", "P2a (F01 reprocessed)", "W1-repo (F06 reprocessed)", "W5-index (F06 reprocessed)", "W5-query (F06 reprocessed)"],
+        "reps_per_scenario": "1 (fresh) or re-used F01/F06 rep-0",
+        "total_runs": "3 fresh + 4 reprocessed",
+        "summary": "Flame-graph + chronogram validation of the 6 Node-runtime kernel selection. On 7 end-to-end OpenClaw+Ollama profiles spanning 15-312s of active CPU, the 6 kernels jointly cover 85.4-90.2% of active CPU; `jiti.normalizeAliases` alone burns 29-47% in every scenario; top-3 hot functions identical in rank order across all 7 profiles. Reproduces F01/F06 bucket shape on fresh hardware (plugin_bootstrap = 60 \u00b1 2pp). Visualizations in verification/flames/F07-demo/ (7 flamegraphs + 7+3 chronograms).",
+        "artifacts_dir": "flames/F07-demo/"
+      },
+      {
+        "id": "F08",
+        "path": "findings/F08-recall-and-triad.md",
+        "date": "2026-04-21",
+        "scenarios": ["W7a-recall (pilot, H-NAT)", "W8a-codereview-triad (pilot, H-NAT, pilot-mode gemma4 all-three-roles)"],
+        "reps_per_scenario": "1 each",
+        "total_runs": "2 pilot scenarios \u00d7 1 rep",
+        "summary": "Two new end-to-end scenarios landed, extending the measured surface from 10 (F07) to 12 scenarios + 3 roles in the same CPU-shape envelope. W7a (write-then-recall across storage tiers, T1 workspace-file variant) piloted to 4/5 behavioral gates \u2014 the recall path is validated end-to-end; the single gate miss is a gemma4 arithmetic error (produced 13:17 instead of 12:31 for 09:14+197min), not a benchmark defect. CPU profile of W7a Session A and Session B are statistically indistinguishable and match the F07 invariant (plugin_bootstrap ~64%, fs_io ~16%, module_resolution ~3.5%, path_ops ~3.6%, gc ~1.3% of active CPU). W8a (multi-agent iterative coder\u2192debugger\u2192reviewer triad, pilot-mode all-three-roles on gemma4): ALL THREE ROLES measured at plugin_bootstrap = 65.1-65.9% of active CPU (spread 0.8pp), fs_io = 15.5-16.0%, module_resolution = 3.6%, gc = 1.8-2.0% \u2014 active CPU per turn is 28.7s \u00b1 0.3%. This directly proves plugin_bootstrap is per-turn not per-workflow, and quantifies the W8b gateway-amortization baseline at 3 \u00d7 18.8s = 56s of plugin_bootstrap per 3-turn iteration (predicted saving \u226538s per iter with gateway). W8a behavioral gates failed with two actionable follow-ups: (a) the driver's verdict-detection regex was unanchored and matched reviewer prose \u2014 fixed by anchoring to `^W8-reviewer-TURN-DONE-VERDICT=(APPROVED|CHANGES_REQUESTED)$`; (b) the `shell` tool's Python environment lacks pytest. Tiered-production (qwen2.5-coder 1.5b/3b/7b) deferred until models are pulled (~9GB). New kernel candidates predicted for future measurement: `session_replay` (W7c), `model_swap_cost` (W8b tiered).",
+        "artifacts_dir": "runs/F08-recall/ + runs/F08-codereview/"
+      }
+    ]
+  }
+}

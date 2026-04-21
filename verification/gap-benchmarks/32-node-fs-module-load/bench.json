@@ -1,0 +1,42 @@
+{
+  "$schema": "https://tenstorrent.github.io/agentmark/schemas/bench.schema.json",
+  "id": "node_fs_module_load",
+  "gap_candidate_index": 32,
+  "tier": "micro",
+  "weight_band": "b_med",
+  "status": "scaffold",
+  "driving_scenario": "P1 / P2a / P2b",
+  "rationale": "Sync fs calls driven almost entirely by the module loader (readFileSync, realpathSync, statSync, openSync, lstatSync, existsSync, fsyncSync). NOT user-level file I/O (which is `file_tree_walk`). Measured ~4.1s per turn across P1/P2a/P2b; overlaps with node_plugin_bootstrap triggering.",
+  "kernels": [
+    "sync fs calls during cjs/esm load"
+  ],
+  "fixtures": [
+    "openclaw install"
+  ],
+  "sizes": {
+    "mini": {
+      "time_budget_s": 1,
+      "description": "smoke / per-PR CI"
+    },
+    "ref": {
+      "time_budget_s": 30,
+      "description": "canonical reproducible"
+    },
+    "large": {
+      "time_budget_s": 300,
+      "description": "stress shape"
+    }
+  },
+  "metric": {
+    "primary": "wall_seconds",
+    "secondary": []
+  },
+  "determinism": {
+    "seedable": true,
+    "ulp_tolerance": null
+  },
+  "platform_dependencies": [],
+  "blocked_by": null,
+  "optional": false,
+  "measured_finding": "F03 \u2014 ~600ms/proc gateway-client steady"
+}

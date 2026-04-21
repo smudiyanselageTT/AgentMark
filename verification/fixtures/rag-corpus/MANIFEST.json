@@ -1,0 +1,3002 @@
+[
+  {
+    "id": 0,
+    "file": "fact-0000.md",
+    "bytes": 1802,
+    "title": "Fact #0000: Compiler loop transformations \u2014 note 552"
+  },
+  {
+    "id": 1,
+    "file": "fact-0001.md",
+    "bytes": 4132,
+    "title": "Fact #0001: TCP congestion control \u2014 note 152"
+  },
+  {
+    "id": 2,
+    "file": "fact-0002.md",
+    "bytes": 2419,
+    "title": "Fact #0002: Apache Kafka \u2014 note 915"
+  },
+  {
+    "id": 3,
+    "file": "fact-0003.md",
+    "bytes": 2517,
+    "title": "Fact #0003: Virtual memory \u2014 note 725"
+  },
+  {
+    "id": 4,
+    "file": "fact-0004.md",
+    "bytes": 3044,
+    "title": "Fact #0004: V8 garbage collector \u2014 note 443"
+  },
+  {
+    "id": 5,
+    "file": "fact-0005.md",
+    "bytes": 4610,
+    "title": "Fact #0005: Cache coherence \u2014 note 26"
+  },
+  {
+    "id": 6,
+    "file": "fact-0006.md",
+    "bytes": 4741,
+    "title": "Fact #0006: GPU warps \u2014 note 173"
+  },
+  {
+    "id": 7,
+    "file": "fact-0007.md",
+    "bytes": 5237,
+    "title": "Fact #0007: x86 AVX-512 \u2014 note 762"
+  },
+  {
+    "id": 8,
+    "file": "fact-0008.md",
+    "bytes": 3853,
+    "title": "Fact #0008: CRDT \u2014 note 293"
+  },
+  {
+    "id": 9,
+    "file": "fact-0009.md",
+    "bytes": 2829,
+    "title": "Fact #0009: TLS 1.3 handshake \u2014 note 775"
+  },
+  {
+    "id": 10,
+    "file": "fact-0010.md",
+    "bytes": 3645,
+    "title": "Fact #0010: Rust ownership \u2014 note 534"
+  },
+  {
+    "id": 11,
+    "file": "fact-0011.md",
+    "bytes": 2906,
+    "title": "Fact #0011: PostgreSQL MVCC \u2014 note 917"
+  },
+  {
+    "id": 12,
+    "file": "fact-0012.md",
+    "bytes": 2598,
+    "title": "Fact #0012: Cryptography AEAD \u2014 note 817"
+  },
+  {
+    "id": 13,
+    "file": "fact-0013.md",
+    "bytes": 3993,
+    "title": "Fact #0013: Rust ownership \u2014 note 256"
+  },
+  {
+    "id": 14,
+    "file": "fact-0014.md",
+    "bytes": 4165,
+    "title": "Fact #0014: V8 garbage collector \u2014 note 880"
+  },
+  {
+    "id": 15,
+    "file": "fact-0015.md",
+    "bytes": 2281,
+    "title": "Fact #0015: RISC-V Vector Extension \u2014 note 13"
+  },
+  {
+    "id": 16,
+    "file": "fact-0016.md",
+    "bytes": 2778,
+    "title": "Fact #0016: Arm SVE \u2014 note 655"
+  },
+  {
+    "id": 17,
+    "file": "fact-0017.md",
+    "bytes": 2877,
+    "title": "Fact #0017: Transformer attention \u2014 note 109"
+  },
+  {
+    "id": 18,
+    "file": "fact-0018.md",
+    "bytes": 2142,
+    "title": "Fact #0018: Transformer attention \u2014 note 663"
+  },
+  {
+    "id": 19,
+    "file": "fact-0019.md",
+    "bytes": 3456,
+    "title": "Fact #0019: GPU warps \u2014 note 933"
+  },
+  {
+    "id": 20,
+    "file": "fact-0020.md",
+    "bytes": 5082,
+    "title": "Fact #0020: HTTP/2 \u2014 note 774"
+  },
+  {
+    "id": 21,
+    "file": "fact-0021.md",
+    "bytes": 5237,
+    "title": "Fact #0021: Transformer attention \u2014 note 416"
+  },
+  {
+    "id": 22,
+    "file": "fact-0022.md",
+    "bytes": 3325,
+    "title": "Fact #0022: LLVM IR \u2014 note 35"
+  },
+  {
+    "id": 23,
+    "file": "fact-0023.md",
+    "bytes": 4745,
+    "title": "Fact #0023: GPU warps \u2014 note 554"
+  },
+  {
+    "id": 24,
+    "file": "fact-0024.md",
+    "bytes": 4623,
+    "title": "Fact #0024: TCP congestion control \u2014 note 323"
+  },
+  {
+    "id": 25,
+    "file": "fact-0025.md",
+    "bytes": 3274,
+    "title": "Fact #0025: TLS 1.3 handshake \u2014 note 191"
+  },
+  {
+    "id": 26,
+    "file": "fact-0026.md",
+    "bytes": 3928,
+    "title": "Fact #0026: HTTP/2 \u2014 note 149"
+  },
+  {
+    "id": 27,
+    "file": "fact-0027.md",
+    "bytes": 3923,
+    "title": "Fact #0027: Arm SVE \u2014 note 547"
+  },
+  {
+    "id": 28,
+    "file": "fact-0028.md",
+    "bytes": 4161,
+    "title": "Fact #0028: x86 AVX-512 \u2014 note 115"
+  },
+  {
+    "id": 29,
+    "file": "fact-0029.md",
+    "bytes": 2792,
+    "title": "Fact #0029: GPU warps \u2014 note 4"
+  },
+  {
+    "id": 30,
+    "file": "fact-0030.md",
+    "bytes": 4728,
+    "title": "Fact #0030: Kubernetes scheduling \u2014 note 464"
+  },
+  {
+    "id": 31,
+    "file": "fact-0031.md",
+    "bytes": 2475,
+    "title": "Fact #0031: WebAssembly \u2014 note 726"
+  },
+  {
+    "id": 32,
+    "file": "fact-0032.md",
+    "bytes": 3919,
+    "title": "Fact #0032: Rendering pipeline \u2014 note 146"
+  },
+  {
+    "id": 33,
+    "file": "fact-0033.md",
+    "bytes": 1760,
+    "title": "Fact #0033: Rendering pipeline \u2014 note 605"
+  },
+  {
+    "id": 34,
+    "file": "fact-0034.md",
+    "bytes": 4358,
+    "title": "Fact #0034: Linux kernel scheduling \u2014 note 767"
+  },
+  {
+    "id": 35,
+    "file": "fact-0035.md",
+    "bytes": 2913,
+    "title": "Fact #0035: Cache coherence \u2014 note 98"
+  },
+  {
+    "id": 36,
+    "file": "fact-0036.md",
+    "bytes": 2512,
+    "title": "Fact #0036: TLS 1.3 handshake \u2014 note 488"
+  },
+  {
+    "id": 37,
+    "file": "fact-0037.md",
+    "bytes": 3465,
+    "title": "Fact #0037: TCP congestion control \u2014 note 619"
+  },
+  {
+    "id": 38,
+    "file": "fact-0038.md",
+    "bytes": 2089,
+    "title": "Fact #0038: Database B+ tree \u2014 note 433"
+  },
+  {
+    "id": 39,
+    "file": "fact-0039.md",
+    "bytes": 2464,
+    "title": "Fact #0039: Cryptography AEAD \u2014 note 725"
+  },
+  {
+    "id": 40,
+    "file": "fact-0040.md",
+    "bytes": 3970,
+    "title": "Fact #0040: Rust ownership \u2014 note 508"
+  },
+  {
+    "id": 41,
+    "file": "fact-0041.md",
+    "bytes": 4058,
+    "title": "Fact #0041: LLVM IR \u2014 note 770"
+  },
+  {
+    "id": 42,
+    "file": "fact-0042.md",
+    "bytes": 4596,
+    "title": "Fact #0042: Compiler loop transformations \u2014 note 11"
+  },
+  {
+    "id": 43,
+    "file": "fact-0043.md",
+    "bytes": 2017,
+    "title": "Fact #0043: TCP congestion control \u2014 note 250"
+  },
+  {
+    "id": 44,
+    "file": "fact-0044.md",
+    "bytes": 2397,
+    "title": "Fact #0044: GPU warps \u2014 note 268"
+  },
+  {
+    "id": 45,
+    "file": "fact-0045.md",
+    "bytes": 3820,
+    "title": "Fact #0045: GPU warps \u2014 note 2"
+  },
+  {
+    "id": 46,
+    "file": "fact-0046.md",
+    "bytes": 2892,
+    "title": "Fact #0046: Rust ownership \u2014 note 128"
+  },
+  {
+    "id": 47,
+    "file": "fact-0047.md",
+    "bytes": 2104,
+    "title": "Fact #0047: Virtual memory \u2014 note 695"
+  },
+  {
+    "id": 48,
+    "file": "fact-0048.md",
+    "bytes": 3671,
+    "title": "Fact #0048: GPU warps \u2014 note 373"
+  },
+  {
+    "id": 49,
+    "file": "fact-0049.md",
+    "bytes": 3653,
+    "title": "Fact #0049: TCP congestion control \u2014 note 304"
+  },
+  {
+    "id": 50,
+    "file": "fact-0050.md",
+    "bytes": 3961,
+    "title": "Fact #0050: Linux kernel scheduling \u2014 note 827"
+  },
+  {
+    "id": 51,
+    "file": "fact-0051.md",
+    "bytes": 3740,
+    "title": "Fact #0051: Database B+ tree \u2014 note 639"
+  },
+  {
+    "id": 52,
+    "file": "fact-0052.md",
+    "bytes": 2500,
+    "title": "Fact #0052: TLS 1.3 handshake \u2014 note 222"
+  },
+  {
+    "id": 53,
+    "file": "fact-0053.md",
+    "bytes": 2474,
+    "title": "Fact #0053: LLVM IR \u2014 note 705"
+  },
+  {
+    "id": 54,
+    "file": "fact-0054.md",
+    "bytes": 3339,
+    "title": "Fact #0054: Cache coherence \u2014 note 680"
+  },
+  {
+    "id": 55,
+    "file": "fact-0055.md",
+    "bytes": 3410,
+    "title": "Fact #0055: GPU warps \u2014 note 869"
+  },
+  {
+    "id": 56,
+    "file": "fact-0056.md",
+    "bytes": 3712,
+    "title": "Fact #0056: TLS 1.3 handshake \u2014 note 278"
+  },
+  {
+    "id": 57,
+    "file": "fact-0057.md",
+    "bytes": 1723,
+    "title": "Fact #0057: Cache coherence \u2014 note 603"
+  },
+  {
+    "id": 58,
+    "file": "fact-0058.md",
+    "bytes": 2904,
+    "title": "Fact #0058: Kubernetes scheduling \u2014 note 752"
+  },
+  {
+    "id": 59,
+    "file": "fact-0059.md",
+    "bytes": 3465,
+    "title": "Fact #0059: Apache Kafka \u2014 note 9"
+  },
+  {
+    "id": 60,
+    "file": "fact-0060.md",
+    "bytes": 3072,
+    "title": "Fact #0060: PostgreSQL MVCC \u2014 note 577"
+  },
+  {
+    "id": 61,
+    "file": "fact-0061.md",
+    "bytes": 4303,
+    "title": "Fact #0061: Linux kernel scheduling \u2014 note 740"
+  },
+  {
+    "id": 62,
+    "file": "fact-0062.md",
+    "bytes": 3632,
+    "title": "Fact #0062: LLVM IR \u2014 note 514"
+  },
+  {
+    "id": 63,
+    "file": "fact-0063.md",
+    "bytes": 3945,
+    "title": "Fact #0063: RISC-V Vector Extension \u2014 note 515"
+  },
+  {
+    "id": 64,
+    "file": "fact-0064.md",
+    "bytes": 4635,
+    "title": "Fact #0064: TLS 1.3 handshake \u2014 note 774"
+  },
+  {
+    "id": 65,
+    "file": "fact-0065.md",
+    "bytes": 2468,
+    "title": "Fact #0065: CRDT \u2014 note 805"
+  },
+  {
+    "id": 66,
+    "file": "fact-0066.md",
+    "bytes": 3928,
+    "title": "Fact #0066: Rendering pipeline \u2014 note 488"
+  },
+  {
+    "id": 67,
+    "file": "fact-0067.md",
+    "bytes": 3062,
+    "title": "Fact #0067: WebAssembly \u2014 note 773"
+  },
+  {
+    "id": 68,
+    "file": "fact-0068.md",
+    "bytes": 3142,
+    "title": "Fact #0068: Cache coherence \u2014 note 565"
+  },
+  {
+    "id": 69,
+    "file": "fact-0069.md",
+    "bytes": 2712,
+    "title": "Fact #0069: Transformer attention \u2014 note 839"
+  },
+  {
+    "id": 70,
+    "file": "fact-0070.md",
+    "bytes": 3712,
+    "title": "Fact #0070: CRDT \u2014 note 739"
+  },
+  {
+    "id": 71,
+    "file": "fact-0071.md",
+    "bytes": 2775,
+    "title": "Fact #0071: CRDT \u2014 note 902"
+  },
+  {
+    "id": 72,
+    "file": "fact-0072.md",
+    "bytes": 2472,
+    "title": "Fact #0072: V8 garbage collector \u2014 note 444"
+  },
+  {
+    "id": 73,
+    "file": "fact-0073.md",
+    "bytes": 2491,
+    "title": "Fact #0073: Database B+ tree \u2014 note 885"
+  },
+  {
+    "id": 74,
+    "file": "fact-0074.md",
+    "bytes": 3657,
+    "title": "Fact #0074: V8 garbage collector \u2014 note 123"
+  },
+  {
+    "id": 75,
+    "file": "fact-0075.md",
+    "bytes": 3996,
+    "title": "Fact #0075: Compiler loop transformations \u2014 note 917"
+  },
+  {
+    "id": 76,
+    "file": "fact-0076.md",
+    "bytes": 2264,
+    "title": "Fact #0076: Virtual memory \u2014 note 719"
+  },
+  {
+    "id": 77,
+    "file": "fact-0077.md",
+    "bytes": 2105,
+    "title": "Fact #0077: Apache Kafka \u2014 note 481"
+  },
+  {
+    "id": 78,
+    "file": "fact-0078.md",
+    "bytes": 2614,
+    "title": "Fact #0078: Go runtime \u2014 note 24"
+  },
+  {
+    "id": 79,
+    "file": "fact-0079.md",
+    "bytes": 3578,
+    "title": "Fact #0079: TLS 1.3 handshake \u2014 note 957"
+  },
+  {
+    "id": 80,
+    "file": "fact-0080.md",
+    "bytes": 2578,
+    "title": "Fact #0080: WebAssembly \u2014 note 9"
+  },
+  {
+    "id": 81,
+    "file": "fact-0081.md",
+    "bytes": 4013,
+    "title": "Fact #0081: V8 garbage collector \u2014 note 674"
+  },
+  {
+    "id": 82,
+    "file": "fact-0082.md",
+    "bytes": 3903,
+    "title": "Fact #0082: Rust ownership \u2014 note 128"
+  },
+  {
+    "id": 83,
+    "file": "fact-0083.md",
+    "bytes": 3962,
+    "title": "Fact #0083: Rendering pipeline \u2014 note 215"
+  },
+  {
+    "id": 84,
+    "file": "fact-0084.md",
+    "bytes": 2080,
+    "title": "Fact #0084: HTTP/2 \u2014 note 784"
+  },
+  {
+    "id": 85,
+    "file": "fact-0085.md",
+    "bytes": 2407,
+    "title": "Fact #0085: RISC-V Vector Extension \u2014 note 85"
+  },
+  {
+    "id": 86,
+    "file": "fact-0086.md",
+    "bytes": 2440,
+    "title": "Fact #0086: CRDT \u2014 note 543"
+  },
+  {
+    "id": 87,
+    "file": "fact-0087.md",
+    "bytes": 3547,
+    "title": "Fact #0087: WebAssembly \u2014 note 222"
+  },
+  {
+    "id": 88,
+    "file": "fact-0088.md",
+    "bytes": 4043,
+    "title": "Fact #0088: RISC-V Vector Extension \u2014 note 154"
+  },
+  {
+    "id": 89,
+    "file": "fact-0089.md",
+    "bytes": 2391,
+    "title": "Fact #0089: Cache coherence \u2014 note 701"
+  },
+  {
+    "id": 90,
+    "file": "fact-0090.md",
+    "bytes": 3228,
+    "title": "Fact #0090: Database B+ tree \u2014 note 460"
+  },
+  {
+    "id": 91,
+    "file": "fact-0091.md",
+    "bytes": 4772,
+    "title": "Fact #0091: Compiler loop transformations \u2014 note 649"
+  },
+  {
+    "id": 92,
+    "file": "fact-0092.md",
+    "bytes": 3896,
+    "title": "Fact #0092: V8 garbage collector \u2014 note 210"
+  },
+  {
+    "id": 93,
+    "file": "fact-0093.md",
+    "bytes": 3255,
+    "title": "Fact #0093: Linux kernel scheduling \u2014 note 771"
+  },
+  {
+    "id": 94,
+    "file": "fact-0094.md",
+    "bytes": 4012,
+    "title": "Fact #0094: Kubernetes scheduling \u2014 note 140"
+  },
+  {
+    "id": 95,
+    "file": "fact-0095.md",
+    "bytes": 4252,
+    "title": "Fact #0095: Rust ownership \u2014 note 329"
+  },
+  {
+    "id": 96,
+    "file": "fact-0096.md",
+    "bytes": 4888,
+    "title": "Fact #0096: PostgreSQL MVCC \u2014 note 165"
+  },
+  {
+    "id": 97,
+    "file": "fact-0097.md",
+    "bytes": 3748,
+    "title": "Fact #0097: Rendering pipeline \u2014 note 33"
+  },
+  {
+    "id": 98,
+    "file": "fact-0098.md",
+    "bytes": 2546,
+    "title": "Fact #0098: CRDT \u2014 note 570"
+  },
+  {
+    "id": 99,
+    "file": "fact-0099.md",
+    "bytes": 3059,
+    "title": "Fact #0099: TLS 1.3 handshake \u2014 note 42"
+  },
+  {
+    "id": 100,
+    "file": "fact-0100.md",
+    "bytes": 3985,
+    "title": "Fact #0100: libuv \u2014 note 709"
+  },
+  {
+    "id": 101,
+    "file": "fact-0101.md",
+    "bytes": 4210,
+    "title": "Fact #0101: Cryptography AEAD \u2014 note 687"
+  },
+  {
+    "id": 102,
+    "file": "fact-0102.md",
+    "bytes": 4531,
+    "title": "Fact #0102: x86 AVX-512 \u2014 note 342"
+  },
+  {
+    "id": 103,
+    "file": "fact-0103.md",
+    "bytes": 3182,
+    "title": "Fact #0103: Kubernetes scheduling \u2014 note 329"
+  },
+  {
+    "id": 104,
+    "file": "fact-0104.md",
+    "bytes": 2759,
+    "title": "Fact #0104: TCP congestion control \u2014 note 412"
+  },
+  {
+    "id": 105,
+    "file": "fact-0105.md",
+    "bytes": 3195,
+    "title": "Fact #0105: PostgreSQL MVCC \u2014 note 787"
+  },
+  {
+    "id": 106,
+    "file": "fact-0106.md",
+    "bytes": 3203,
+    "title": "Fact #0106: Kubernetes scheduling \u2014 note 835"
+  },
+  {
+    "id": 107,
+    "file": "fact-0107.md",
+    "bytes": 3677,
+    "title": "Fact #0107: TLS 1.3 handshake \u2014 note 180"
+  },
+  {
+    "id": 108,
+    "file": "fact-0108.md",
+    "bytes": 3350,
+    "title": "Fact #0108: TLS 1.3 handshake \u2014 note 590"
+  },
+  {
+    "id": 109,
+    "file": "fact-0109.md",
+    "bytes": 4513,
+    "title": "Fact #0109: PostgreSQL MVCC \u2014 note 111"
+  },
+  {
+    "id": 110,
+    "file": "fact-0110.md",
+    "bytes": 2610,
+    "title": "Fact #0110: TLS 1.3 handshake \u2014 note 539"
+  },
+  {
+    "id": 111,
+    "file": "fact-0111.md",
+    "bytes": 3878,
+    "title": "Fact #0111: TCP congestion control \u2014 note 446"
+  },
+  {
+    "id": 112,
+    "file": "fact-0112.md",
+    "bytes": 2763,
+    "title": "Fact #0112: Virtual memory \u2014 note 619"
+  },
+  {
+    "id": 113,
+    "file": "fact-0113.md",
+    "bytes": 2479,
+    "title": "Fact #0113: Arm SVE \u2014 note 228"
+  },
+  {
+    "id": 114,
+    "file": "fact-0114.md",
+    "bytes": 2377,
+    "title": "Fact #0114: Transformer attention \u2014 note 457"
+  },
+  {
+    "id": 115,
+    "file": "fact-0115.md",
+    "bytes": 3689,
+    "title": "Fact #0115: Compiler loop transformations \u2014 note 129"
+  },
+  {
+    "id": 116,
+    "file": "fact-0116.md",
+    "bytes": 5017,
+    "title": "Fact #0116: Apache Kafka \u2014 note 905"
+  },
+  {
+    "id": 117,
+    "file": "fact-0117.md",
+    "bytes": 2738,
+    "title": "Fact #0117: Rust ownership \u2014 note 262"
+  },
+  {
+    "id": 118,
+    "file": "fact-0118.md",
+    "bytes": 4497,
+    "title": "Fact #0118: CRDT \u2014 note 515"
+  },
+  {
+    "id": 119,
+    "file": "fact-0119.md",
+    "bytes": 2341,
+    "title": "Fact #0119: RISC-V Vector Extension \u2014 note 514"
+  },
+  {
+    "id": 120,
+    "file": "fact-0120.md",
+    "bytes": 2998,
+    "title": "Fact #0120: Virtual memory \u2014 note 503"
+  },
+  {
+    "id": 121,
+    "file": "fact-0121.md",
+    "bytes": 1918,
+    "title": "Fact #0121: TCP congestion control \u2014 note 824"
+  },
+  {
+    "id": 122,
+    "file": "fact-0122.md",
+    "bytes": 2037,
+    "title": "Fact #0122: TLS 1.3 handshake \u2014 note 824"
+  },
+  {
+    "id": 123,
+    "file": "fact-0123.md",
+    "bytes": 3009,
+    "title": "Fact #0123: Kubernetes scheduling \u2014 note 328"
+  },
+  {
+    "id": 124,
+    "file": "fact-0124.md",
+    "bytes": 3902,
+    "title": "Fact #0124: Rendering pipeline \u2014 note 863"
+  },
+  {
+    "id": 125,
+    "file": "fact-0125.md",
+    "bytes": 2381,
+    "title": "Fact #0125: GPU warps \u2014 note 54"
+  },
+  {
+    "id": 126,
+    "file": "fact-0126.md",
+    "bytes": 5188,
+    "title": "Fact #0126: Kubernetes scheduling \u2014 note 648"
+  },
+  {
+    "id": 127,
+    "file": "fact-0127.md",
+    "bytes": 4245,
+    "title": "Fact #0127: Go runtime \u2014 note 768"
+  },
+  {
+    "id": 128,
+    "file": "fact-0128.md",
+    "bytes": 4684,
+    "title": "Fact #0128: RISC-V Vector Extension \u2014 note 271"
+  },
+  {
+    "id": 129,
+    "file": "fact-0129.md",
+    "bytes": 3969,
+    "title": "Fact #0129: Transformer attention \u2014 note 817"
+  },
+  {
+    "id": 130,
+    "file": "fact-0130.md",
+    "bytes": 2688,
+    "title": "Fact #0130: Rendering pipeline \u2014 note 400"
+  },
+  {
+    "id": 131,
+    "file": "fact-0131.md",
+    "bytes": 3248,
+    "title": "Fact #0131: GPU warps \u2014 note 787"
+  },
+  {
+    "id": 132,
+    "file": "fact-0132.md",
+    "bytes": 4641,
+    "title": "Fact #0132: RISC-V Vector Extension \u2014 note 465"
+  },
+  {
+    "id": 133,
+    "file": "fact-0133.md",
+    "bytes": 3233,
+    "title": "Fact #0133: Go runtime \u2014 note 434"
+  },
+  {
+    "id": 134,
+    "file": "fact-0134.md",
+    "bytes": 5149,
+    "title": "Fact #0134: CRDT \u2014 note 85"
+  },
+  {
+    "id": 135,
+    "file": "fact-0135.md",
+    "bytes": 1835,
+    "title": "Fact #0135: Go runtime \u2014 note 604"
+  },
+  {
+    "id": 136,
+    "file": "fact-0136.md",
+    "bytes": 4852,
+    "title": "Fact #0136: Arm SVE \u2014 note 507"
+  },
+  {
+    "id": 137,
+    "file": "fact-0137.md",
+    "bytes": 3962,
+    "title": "Fact #0137: HTTP/2 \u2014 note 371"
+  },
+  {
+    "id": 138,
+    "file": "fact-0138.md",
+    "bytes": 3378,
+    "title": "Fact #0138: Virtual memory \u2014 note 353"
+  },
+  {
+    "id": 139,
+    "file": "fact-0139.md",
+    "bytes": 2454,
+    "title": "Fact #0139: Go runtime \u2014 note 503"
+  },
+  {
+    "id": 140,
+    "file": "fact-0140.md",
+    "bytes": 2424,
+    "title": "Fact #0140: Linux kernel scheduling \u2014 note 410"
+  },
+  {
+    "id": 141,
+    "file": "fact-0141.md",
+    "bytes": 4869,
+    "title": "Fact #0141: Cryptography AEAD \u2014 note 504"
+  },
+  {
+    "id": 142,
+    "file": "fact-0142.md",
+    "bytes": 3190,
+    "title": "Fact #0142: Database B+ tree \u2014 note 659"
+  },
+  {
+    "id": 143,
+    "file": "fact-0143.md",
+    "bytes": 2718,
+    "title": "Fact #0143: Rendering pipeline \u2014 note 98"
+  },
+  {
+    "id": 144,
+    "file": "fact-0144.md",
+    "bytes": 2819,
+    "title": "Fact #0144: HTTP/2 \u2014 note 412"
+  },
+  {
+    "id": 145,
+    "file": "fact-0145.md",
+    "bytes": 4569,
+    "title": "Fact #0145: libuv \u2014 note 197"
+  },
+  {
+    "id": 146,
+    "file": "fact-0146.md",
+    "bytes": 2534,
+    "title": "Fact #0146: Arm SVE \u2014 note 38"
+  },
+  {
+    "id": 147,
+    "file": "fact-0147.md",
+    "bytes": 2484,
+    "title": "Fact #0147: WebAssembly \u2014 note 721"
+  },
+  {
+    "id": 148,
+    "file": "fact-0148.md",
+    "bytes": 2705,
+    "title": "Fact #0148: V8 garbage collector \u2014 note 509"
+  },
+  {
+    "id": 149,
+    "file": "fact-0149.md",
+    "bytes": 3187,
+    "title": "Fact #0149: x86 AVX-512 \u2014 note 28"
+  },
+  {
+    "id": 150,
+    "file": "fact-0150.md",
+    "bytes": 2949,
+    "title": "Fact #0150: HTTP/2 \u2014 note 632"
+  },
+  {
+    "id": 151,
+    "file": "fact-0151.md",
+    "bytes": 2054,
+    "title": "Fact #0151: Transformer attention \u2014 note 540"
+  },
+  {
+    "id": 152,
+    "file": "fact-0152.md",
+    "bytes": 3558,
+    "title": "Fact #0152: WebAssembly \u2014 note 55"
+  },
+  {
+    "id": 153,
+    "file": "fact-0153.md",
+    "bytes": 2328,
+    "title": "Fact #0153: GPU warps \u2014 note 52"
+  },
+  {
+    "id": 154,
+    "file": "fact-0154.md",
+    "bytes": 2600,
+    "title": "Fact #0154: libuv \u2014 note 410"
+  },
+  {
+    "id": 155,
+    "file": "fact-0155.md",
+    "bytes": 3133,
+    "title": "Fact #0155: Virtual memory \u2014 note 223"
+  },
+  {
+    "id": 156,
+    "file": "fact-0156.md",
+    "bytes": 2377,
+    "title": "Fact #0156: Transformer attention \u2014 note 56"
+  },
+  {
+    "id": 157,
+    "file": "fact-0157.md",
+    "bytes": 4771,
+    "title": "Fact #0157: CRDT \u2014 note 955"
+  },
+  {
+    "id": 158,
+    "file": "fact-0158.md",
+    "bytes": 2413,
+    "title": "Fact #0158: HTTP/2 \u2014 note 180"
+  },
+  {
+    "id": 159,
+    "file": "fact-0159.md",
+    "bytes": 3861,
+    "title": "Fact #0159: GPU warps \u2014 note 765"
+  },
+  {
+    "id": 160,
+    "file": "fact-0160.md",
+    "bytes": 2504,
+    "title": "Fact #0160: Database B+ tree \u2014 note 795"
+  },
+  {
+    "id": 161,
+    "file": "fact-0161.md",
+    "bytes": 3819,
+    "title": "Fact #0161: PostgreSQL MVCC \u2014 note 693"
+  },
+  {
+    "id": 162,
+    "file": "fact-0162.md",
+    "bytes": 3678,
+    "title": "Fact #0162: RISC-V Vector Extension \u2014 note 835"
+  },
+  {
+    "id": 163,
+    "file": "fact-0163.md",
+    "bytes": 4113,
+    "title": "Fact #0163: Linux kernel scheduling \u2014 note 286"
+  },
+  {
+    "id": 164,
+    "file": "fact-0164.md",
+    "bytes": 3842,
+    "title": "Fact #0164: Cryptography AEAD \u2014 note 551"
+  },
+  {
+    "id": 165,
+    "file": "fact-0165.md",
+    "bytes": 4013,
+    "title": "Fact #0165: x86 AVX-512 \u2014 note 821"
+  },
+  {
+    "id": 166,
+    "file": "fact-0166.md",
+    "bytes": 4583,
+    "title": "Fact #0166: Cryptography AEAD \u2014 note 276"
+  },
+  {
+    "id": 167,
+    "file": "fact-0167.md",
+    "bytes": 1824,
+    "title": "Fact #0167: TCP congestion control \u2014 note 764"
+  },
+  {
+    "id": 168,
+    "file": "fact-0168.md",
+    "bytes": 3572,
+    "title": "Fact #0168: WebAssembly \u2014 note 700"
+  },
+  {
+    "id": 169,
+    "file": "fact-0169.md",
+    "bytes": 2649,
+    "title": "Fact #0169: Cache coherence \u2014 note 203"
+  },
+  {
+    "id": 170,
+    "file": "fact-0170.md",
+    "bytes": 2644,
+    "title": "Fact #0170: HTTP/2 \u2014 note 227"
+  },
+  {
+    "id": 171,
+    "file": "fact-0171.md",
+    "bytes": 3174,
+    "title": "Fact #0171: Database B+ tree \u2014 note 103"
+  },
+  {
+    "id": 172,
+    "file": "fact-0172.md",
+    "bytes": 3370,
+    "title": "Fact #0172: PostgreSQL MVCC \u2014 note 968"
+  },
+  {
+    "id": 173,
+    "file": "fact-0173.md",
+    "bytes": 3032,
+    "title": "Fact #0173: CRDT \u2014 note 83"
+  },
+  {
+    "id": 174,
+    "file": "fact-0174.md",
+    "bytes": 1832,
+    "title": "Fact #0174: Cryptography AEAD \u2014 note 392"
+  },
+  {
+    "id": 175,
+    "file": "fact-0175.md",
+    "bytes": 3540,
+    "title": "Fact #0175: Rust ownership \u2014 note 370"
+  },
+  {
+    "id": 176,
+    "file": "fact-0176.md",
+    "bytes": 3201,
+    "title": "Fact #0176: TLS 1.3 handshake \u2014 note 626"
+  },
+  {
+    "id": 177,
+    "file": "fact-0177.md",
+    "bytes": 2988,
+    "title": "Fact #0177: Kubernetes scheduling \u2014 note 502"
+  },
+  {
+    "id": 178,
+    "file": "fact-0178.md",
+    "bytes": 1781,
+    "title": "Fact #0178: Transformer attention \u2014 note 824"
+  },
+  {
+    "id": 179,
+    "file": "fact-0179.md",
+    "bytes": 4558,
+    "title": "Fact #0179: libuv \u2014 note 862"
+  },
+  {
+    "id": 180,
+    "file": "fact-0180.md",
+    "bytes": 2024,
+    "title": "Fact #0180: HTTP/2 \u2014 note 646"
+  },
+  {
+    "id": 181,
+    "file": "fact-0181.md",
+    "bytes": 2645,
+    "title": "Fact #0181: Compiler loop transformations \u2014 note 822"
+  },
+  {
+    "id": 182,
+    "file": "fact-0182.md",
+    "bytes": 3057,
+    "title": "Fact #0182: Rust ownership \u2014 note 855"
+  },
+  {
+    "id": 183,
+    "file": "fact-0183.md",
+    "bytes": 3019,
+    "title": "Fact #0183: PostgreSQL MVCC \u2014 note 968"
+  },
+  {
+    "id": 184,
+    "file": "fact-0184.md",
+    "bytes": 3884,
+    "title": "Fact #0184: Go runtime \u2014 note 640"
+  },
+  {
+    "id": 185,
+    "file": "fact-0185.md",
+    "bytes": 3786,
+    "title": "Fact #0185: Go runtime \u2014 note 474"
+  },
+  {
+    "id": 186,
+    "file": "fact-0186.md",
+    "bytes": 3959,
+    "title": "Fact #0186: V8 garbage collector \u2014 note 435"
+  },
+  {
+    "id": 187,
+    "file": "fact-0187.md",
+    "bytes": 5046,
+    "title": "Fact #0187: Compiler loop transformations \u2014 note 125"
+  },
+  {
+    "id": 188,
+    "file": "fact-0188.md",
+    "bytes": 4628,
+    "title": "Fact #0188: Linux kernel scheduling \u2014 note 937"
+  },
+  {
+    "id": 189,
+    "file": "fact-0189.md",
+    "bytes": 3565,
+    "title": "Fact #0189: V8 garbage collector \u2014 note 183"
+  },
+  {
+    "id": 190,
+    "file": "fact-0190.md",
+    "bytes": 3613,
+    "title": "Fact #0190: Cryptography AEAD \u2014 note 757"
+  },
+  {
+    "id": 191,
+    "file": "fact-0191.md",
+    "bytes": 3516,
+    "title": "Fact #0191: Go runtime \u2014 note 48"
+  },
+  {
+    "id": 192,
+    "file": "fact-0192.md",
+    "bytes": 3236,
+    "title": "Fact #0192: Rendering pipeline \u2014 note 907"
+  },
+  {
+    "id": 193,
+    "file": "fact-0193.md",
+    "bytes": 3347,
+    "title": "Fact #0193: Go runtime \u2014 note 17"
+  },
+  {
+    "id": 194,
+    "file": "fact-0194.md",
+    "bytes": 2515,
+    "title": "Fact #0194: GPU warps \u2014 note 759"
+  },
+  {
+    "id": 195,
+    "file": "fact-0195.md",
+    "bytes": 3094,
+    "title": "Fact #0195: HTTP/2 \u2014 note 307"
+  },
+  {
+    "id": 196,
+    "file": "fact-0196.md",
+    "bytes": 3193,
+    "title": "Fact #0196: x86 AVX-512 \u2014 note 718"
+  },
+  {
+    "id": 197,
+    "file": "fact-0197.md",
+    "bytes": 5016,
+    "title": "Fact #0197: WebAssembly \u2014 note 549"
+  },
+  {
+    "id": 198,
+    "file": "fact-0198.md",
+    "bytes": 2729,
+    "title": "Fact #0198: Linux kernel scheduling \u2014 note 184"
+  },
+  {
+    "id": 199,
+    "file": "fact-0199.md",
+    "bytes": 4535,
+    "title": "Fact #0199: Compiler loop transformations \u2014 note 515"
+  },
+  {
+    "id": 200,
+    "file": "fact-0200.md",
+    "bytes": 3771,
+    "title": "Fact #0200: Rendering pipeline \u2014 note 111"
+  },
+  {
+    "id": 201,
+    "file": "fact-0201.md",
+    "bytes": 2550,
+    "title": "Fact #0201: Database B+ tree \u2014 note 455"
+  },
+  {
+    "id": 202,
+    "file": "fact-0202.md",
+    "bytes": 3507,
+    "title": "Fact #0202: PostgreSQL MVCC \u2014 note 640"
+  },
+  {
+    "id": 203,
+    "file": "fact-0203.md",
+    "bytes": 2606,
+    "title": "Fact #0203: Virtual memory \u2014 note 229"
+  },
+  {
+    "id": 204,
+    "file": "fact-0204.md",
+    "bytes": 3963,
+    "title": "Fact #0204: V8 garbage collector \u2014 note 819"
+  },
+  {
+    "id": 205,
+    "file": "fact-0205.md",
+    "bytes": 3625,
+    "title": "Fact #0205: TLS 1.3 handshake \u2014 note 635"
+  },
+  {
+    "id": 206,
+    "file": "fact-0206.md",
+    "bytes": 3268,
+    "title": "Fact #0206: GPU warps \u2014 note 857"
+  },
+  {
+    "id": 207,
+    "file": "fact-0207.md",
+    "bytes": 3963,
+    "title": "Fact #0207: TLS 1.3 handshake \u2014 note 155"
+  },
+  {
+    "id": 208,
+    "file": "fact-0208.md",
+    "bytes": 2402,
+    "title": "Fact #0208: V8 garbage collector \u2014 note 870"
+  },
+  {
+    "id": 209,
+    "file": "fact-0209.md",
+    "bytes": 2661,
+    "title": "Fact #0209: Arm SVE \u2014 note 355"
+  },
+  {
+    "id": 210,
+    "file": "fact-0210.md",
+    "bytes": 2965,
+    "title": "Fact #0210: Compiler loop transformations \u2014 note 786"
+  },
+  {
+    "id": 211,
+    "file": "fact-0211.md",
+    "bytes": 2997,
+    "title": "Fact #0211: Virtual memory \u2014 note 373"
+  },
+  {
+    "id": 212,
+    "file": "fact-0212.md",
+    "bytes": 2599,
+    "title": "Fact #0212: Virtual memory \u2014 note 303"
+  },
+  {
+    "id": 213,
+    "file": "fact-0213.md",
+    "bytes": 4411,
+    "title": "Fact #0213: Kubernetes scheduling \u2014 note 453"
+  },
+  {
+    "id": 214,
+    "file": "fact-0214.md",
+    "bytes": 3366,
+    "title": "Fact #0214: libuv \u2014 note 67"
+  },
+  {
+    "id": 215,
+    "file": "fact-0215.md",
+    "bytes": 2885,
+    "title": "Fact #0215: Virtual memory \u2014 note 369"
+  },
+  {
+    "id": 216,
+    "file": "fact-0216.md",
+    "bytes": 1739,
+    "title": "Fact #0216: LLVM IR \u2014 note 213"
+  },
+  {
+    "id": 217,
+    "file": "fact-0217.md",
+    "bytes": 4868,
+    "title": "Fact #0217: TLS 1.3 handshake \u2014 note 162"
+  },
+  {
+    "id": 218,
+    "file": "fact-0218.md",
+    "bytes": 2692,
+    "title": "Fact #0218: Apache Kafka \u2014 note 966"
+  },
+  {
+    "id": 219,
+    "file": "fact-0219.md",
+    "bytes": 2770,
+    "title": "Fact #0219: Apache Kafka \u2014 note 627"
+  },
+  {
+    "id": 220,
+    "file": "fact-0220.md",
+    "bytes": 4953,
+    "title": "Fact #0220: RISC-V Vector Extension \u2014 note 901"
+  },
+  {
+    "id": 221,
+    "file": "fact-0221.md",
+    "bytes": 2707,
+    "title": "Fact #0221: Arm SVE \u2014 note 347"
+  },
+  {
+    "id": 222,
+    "file": "fact-0222.md",
+    "bytes": 3570,
+    "title": "Fact #0222: RISC-V Vector Extension \u2014 note 482"
+  },
+  {
+    "id": 223,
+    "file": "fact-0223.md",
+    "bytes": 3087,
+    "title": "Fact #0223: Cache coherence \u2014 note 148"
+  },
+  {
+    "id": 224,
+    "file": "fact-0224.md",
+    "bytes": 5336,
+    "title": "Fact #0224: Kubernetes scheduling \u2014 note 755"
+  },
+  {
+    "id": 225,
+    "file": "fact-0225.md",
+    "bytes": 4734,
+    "title": "Fact #0225: Linux kernel scheduling \u2014 note 791"
+  },
+  {
+    "id": 226,
+    "file": "fact-0226.md",
+    "bytes": 3567,
+    "title": "Fact #0226: V8 garbage collector \u2014 note 544"
+  },
+  {
+    "id": 227,
+    "file": "fact-0227.md",
+    "bytes": 5287,
+    "title": "Fact #0227: CRDT \u2014 note 747"
+  },
+  {
+    "id": 228,
+    "file": "fact-0228.md",
+    "bytes": 2161,
+    "title": "Fact #0228: PostgreSQL MVCC \u2014 note 508"
+  },
+  {
+    "id": 229,
+    "file": "fact-0229.md",
+    "bytes": 4292,
+    "title": "Fact #0229: TLS 1.3 handshake \u2014 note 904"
+  },
+  {
+    "id": 230,
+    "file": "fact-0230.md",
+    "bytes": 4007,
+    "title": "Fact #0230: HTTP/2 \u2014 note 759"
+  },
+  {
+    "id": 231,
+    "file": "fact-0231.md",
+    "bytes": 4864,
+    "title": "Fact #0231: Cryptography AEAD \u2014 note 815"
+  },
+  {
+    "id": 232,
+    "file": "fact-0232.md",
+    "bytes": 2330,
+    "title": "Fact #0232: Linux kernel scheduling \u2014 note 231"
+  },
+  {
+    "id": 233,
+    "file": "fact-0233.md",
+    "bytes": 1677,
+    "title": "Fact #0233: Linux kernel scheduling \u2014 note 227"
+  },
+  {
+    "id": 234,
+    "file": "fact-0234.md",
+    "bytes": 2791,
+    "title": "Fact #0234: GPU warps \u2014 note 761"
+  },
+  {
+    "id": 235,
+    "file": "fact-0235.md",
+    "bytes": 3609,
+    "title": "Fact #0235: x86 AVX-512 \u2014 note 483"
+  },
+  {
+    "id": 236,
+    "file": "fact-0236.md",
+    "bytes": 2127,
+    "title": "Fact #0236: RISC-V Vector Extension \u2014 note 423"
+  },
+  {
+    "id": 237,
+    "file": "fact-0237.md",
+    "bytes": 3587,
+    "title": "Fact #0237: TCP congestion control \u2014 note 229"
+  },
+  {
+    "id": 238,
+    "file": "fact-0238.md",
+    "bytes": 3418,
+    "title": "Fact #0238: Cryptography AEAD \u2014 note 976"
+  },
+  {
+    "id": 239,
+    "file": "fact-0239.md",
+    "bytes": 4310,
+    "title": "Fact #0239: V8 garbage collector \u2014 note 968"
+  },
+  {
+    "id": 240,
+    "file": "fact-0240.md",
+    "bytes": 3873,
+    "title": "Fact #0240: libuv \u2014 note 350"
+  },
+  {
+    "id": 241,
+    "file": "fact-0241.md",
+    "bytes": 2614,
+    "title": "Fact #0241: Database B+ tree \u2014 note 997"
+  },
+  {
+    "id": 242,
+    "file": "fact-0242.md",
+    "bytes": 4556,
+    "title": "Fact #0242: RISC-V Vector Extension \u2014 note 211"
+  },
+  {
+    "id": 243,
+    "file": "fact-0243.md",
+    "bytes": 2324,
+    "title": "Fact #0243: PostgreSQL MVCC \u2014 note 551"
+  },
+  {
+    "id": 244,
+    "file": "fact-0244.md",
+    "bytes": 3920,
+    "title": "Fact #0244: GPU warps \u2014 note 348"
+  },
+  {
+    "id": 245,
+    "file": "fact-0245.md",
+    "bytes": 4499,
+    "title": "Fact #0245: Rendering pipeline \u2014 note 181"
+  },
+  {
+    "id": 246,
+    "file": "fact-0246.md",
+    "bytes": 4564,
+    "title": "Fact #0246: LLVM IR \u2014 note 282"
+  },
+  {
+    "id": 247,
+    "file": "fact-0247.md",
+    "bytes": 5013,
+    "title": "Fact #0247: Apache Kafka \u2014 note 994"
+  },
+  {
+    "id": 248,
+    "file": "fact-0248.md",
+    "bytes": 3358,
+    "title": "Fact #0248: Rust ownership \u2014 note 839"
+  },
+  {
+    "id": 249,
+    "file": "fact-0249.md",
+    "bytes": 1992,
+    "title": "Fact #0249: TCP congestion control \u2014 note 760"
+  },
+  {
+    "id": 250,
+    "file": "fact-0250.md",
+    "bytes": 3885,
+    "title": "Fact #0250: Rust ownership \u2014 note 134"
+  },
+  {
+    "id": 251,
+    "file": "fact-0251.md",
+    "bytes": 2980,
+    "title": "Fact #0251: Virtual memory \u2014 note 280"
+  },
+  {
+    "id": 252,
+    "file": "fact-0252.md",
+    "bytes": 2487,
+    "title": "Fact #0252: Database B+ tree \u2014 note 435"
+  },
+  {
+    "id": 253,
+    "file": "fact-0253.md",
+    "bytes": 4116,
+    "title": "Fact #0253: libuv \u2014 note 486"
+  },
+  {
+    "id": 254,
+    "file": "fact-0254.md",
+    "bytes": 3799,
+    "title": "Fact #0254: GPU warps \u2014 note 262"
+  },
+  {
+    "id": 255,
+    "file": "fact-0255.md",
+    "bytes": 3949,
+    "title": "Fact #0255: Linux kernel scheduling \u2014 note 884"
+  },
+  {
+    "id": 256,
+    "file": "fact-0256.md",
+    "bytes": 4599,
+    "title": "Fact #0256: GPU warps \u2014 note 277"
+  },
+  {
+    "id": 257,
+    "file": "fact-0257.md",
+    "bytes": 2323,
+    "title": "Fact #0257: libuv \u2014 note 521"
+  },
+  {
+    "id": 258,
+    "file": "fact-0258.md",
+    "bytes": 2007,
+    "title": "Fact #0258: Go runtime \u2014 note 317"
+  },
+  {
+    "id": 259,
+    "file": "fact-0259.md",
+    "bytes": 4619,
+    "title": "Fact #0259: RISC-V Vector Extension \u2014 note 464"
+  },
+  {
+    "id": 260,
+    "file": "fact-0260.md",
+    "bytes": 3158,
+    "title": "Fact #0260: Database B+ tree \u2014 note 24"
+  },
+  {
+    "id": 261,
+    "file": "fact-0261.md",
+    "bytes": 3045,
+    "title": "Fact #0261: Virtual memory \u2014 note 698"
+  },
+  {
+    "id": 262,
+    "file": "fact-0262.md",
+    "bytes": 2842,
+    "title": "Fact #0262: HTTP/2 \u2014 note 34"
+  },
+  {
+    "id": 263,
+    "file": "fact-0263.md",
+    "bytes": 4204,
+    "title": "Fact #0263: Transformer attention \u2014 note 635"
+  },
+  {
+    "id": 264,
+    "file": "fact-0264.md",
+    "bytes": 2344,
+    "title": "Fact #0264: V8 garbage collector \u2014 note 724"
+  },
+  {
+    "id": 265,
+    "file": "fact-0265.md",
+    "bytes": 3528,
+    "title": "Fact #0265: Linux kernel scheduling \u2014 note 790"
+  },
+  {
+    "id": 266,
+    "file": "fact-0266.md",
+    "bytes": 3064,
+    "title": "Fact #0266: Virtual memory \u2014 note 693"
+  },
+  {
+    "id": 267,
+    "file": "fact-0267.md",
+    "bytes": 2378,
+    "title": "Fact #0267: LLVM IR \u2014 note 541"
+  },
+  {
+    "id": 268,
+    "file": "fact-0268.md",
+    "bytes": 2826,
+    "title": "Fact #0268: Go runtime \u2014 note 780"
+  },
+  {
+    "id": 269,
+    "file": "fact-0269.md",
+    "bytes": 3045,
+    "title": "Fact #0269: TLS 1.3 handshake \u2014 note 789"
+  },
+  {
+    "id": 270,
+    "file": "fact-0270.md",
+    "bytes": 3527,
+    "title": "Fact #0270: Rust ownership \u2014 note 126"
+  },
+  {
+    "id": 271,
+    "file": "fact-0271.md",
+    "bytes": 1989,
+    "title": "Fact #0271: RISC-V Vector Extension \u2014 note 677"
+  },
+  {
+    "id": 272,
+    "file": "fact-0272.md",
+    "bytes": 3768,
+    "title": "Fact #0272: TLS 1.3 handshake \u2014 note 80"
+  },
+  {
+    "id": 273,
+    "file": "fact-0273.md",
+    "bytes": 2960,
+    "title": "Fact #0273: HTTP/2 \u2014 note 82"
+  },
+  {
+    "id": 274,
+    "file": "fact-0274.md",
+    "bytes": 3352,
+    "title": "Fact #0274: Database B+ tree \u2014 note 956"
+  },
+  {
+    "id": 275,
+    "file": "fact-0275.md",
+    "bytes": 4908,
+    "title": "Fact #0275: WebAssembly \u2014 note 84"
+  },
+  {
+    "id": 276,
+    "file": "fact-0276.md",
+    "bytes": 2803,
+    "title": "Fact #0276: HTTP/2 \u2014 note 726"
+  },
+  {
+    "id": 277,
+    "file": "fact-0277.md",
+    "bytes": 3543,
+    "title": "Fact #0277: x86 AVX-512 \u2014 note 424"
+  },
+  {
+    "id": 278,
+    "file": "fact-0278.md",
+    "bytes": 4062,
+    "title": "Fact #0278: Virtual memory \u2014 note 499"
+  },
+  {
+    "id": 279,
+    "file": "fact-0279.md",
+    "bytes": 3599,
+    "title": "Fact #0279: HTTP/2 \u2014 note 221"
+  },
+  {
+    "id": 280,
+    "file": "fact-0280.md",
+    "bytes": 3202,
+    "title": "Fact #0280: Arm SVE \u2014 note 773"
+  },
+  {
+    "id": 281,
+    "file": "fact-0281.md",
+    "bytes": 4473,
+    "title": "Fact #0281: x86 AVX-512 \u2014 note 192"
+  },
+  {
+    "id": 282,
+    "file": "fact-0282.md",
+    "bytes": 4652,
+    "title": "Fact #0282: Rendering pipeline \u2014 note 466"
+  },
+  {
+    "id": 283,
+    "file": "fact-0283.md",
+    "bytes": 3723,
+    "title": "Fact #0283: Virtual memory \u2014 note 525"
+  },
+  {
+    "id": 284,
+    "file": "fact-0284.md",
+    "bytes": 3975,
+    "title": "Fact #0284: Linux kernel scheduling \u2014 note 441"
+  },
+  {
+    "id": 285,
+    "file": "fact-0285.md",
+    "bytes": 3334,
+    "title": "Fact #0285: libuv \u2014 note 958"
+  },
+  {
+    "id": 286,
+    "file": "fact-0286.md",
+    "bytes": 3539,
+    "title": "Fact #0286: Rust ownership \u2014 note 284"
+  },
+  {
+    "id": 287,
+    "file": "fact-0287.md",
+    "bytes": 4000,
+    "title": "Fact #0287: LLVM IR \u2014 note 646"
+  },
+  {
+    "id": 288,
+    "file": "fact-0288.md",
+    "bytes": 2713,
+    "title": "Fact #0288: TCP congestion control \u2014 note 399"
+  },
+  {
+    "id": 289,
+    "file": "fact-0289.md",
+    "bytes": 3006,
+    "title": "Fact #0289: PostgreSQL MVCC \u2014 note 962"
+  },
+  {
+    "id": 290,
+    "file": "fact-0290.md",
+    "bytes": 3030,
+    "title": "Fact #0290: TLS 1.3 handshake \u2014 note 762"
+  },
+  {
+    "id": 291,
+    "file": "fact-0291.md",
+    "bytes": 3841,
+    "title": "Fact #0291: Virtual memory \u2014 note 575"
+  },
+  {
+    "id": 292,
+    "file": "fact-0292.md",
+    "bytes": 4227,
+    "title": "Fact #0292: Linux kernel scheduling \u2014 note 689"
+  },
+  {
+    "id": 293,
+    "file": "fact-0293.md",
+    "bytes": 2628,
+    "title": "Fact #0293: libuv \u2014 note 922"
+  },
+  {
+    "id": 294,
+    "file": "fact-0294.md",
+    "bytes": 4631,
+    "title": "Fact #0294: Rendering pipeline \u2014 note 356"
+  },
+  {
+    "id": 295,
+    "file": "fact-0295.md",
+    "bytes": 2839,
+    "title": "Fact #0295: TLS 1.3 handshake \u2014 note 353"
+  },
+  {
+    "id": 296,
+    "file": "fact-0296.md",
+    "bytes": 3952,
+    "title": "Fact #0296: GPU warps \u2014 note 578"
+  },
+  {
+    "id": 297,
+    "file": "fact-0297.md",
+    "bytes": 4871,
+    "title": "Fact #0297: x86 AVX-512 \u2014 note 958"
+  },
+  {
+    "id": 298,
+    "file": "fact-0298.md",
+    "bytes": 3356,
+    "title": "Fact #0298: Compiler loop transformations \u2014 note 978"
+  },
+  {
+    "id": 299,
+    "file": "fact-0299.md",
+    "bytes": 4749,
+    "title": "Fact #0299: Cryptography AEAD \u2014 note 864"
+  },
+  {
+    "id": 300,
+    "file": "fact-0300.md",
+    "bytes": 4828,
+    "title": "Fact #0300: Cache coherence \u2014 note 966"
+  },
+  {
+    "id": 301,
+    "file": "fact-0301.md",
+    "bytes": 3419,
+    "title": "Fact #0301: libuv \u2014 note 858"
+  },
+  {
+    "id": 302,
+    "file": "fact-0302.md",
+    "bytes": 3248,
+    "title": "Fact #0302: Transformer attention \u2014 note 711"
+  },
+  {
+    "id": 303,
+    "file": "fact-0303.md",
+    "bytes": 4004,
+    "title": "Fact #0303: GPU warps \u2014 note 133"
+  },
+  {
+    "id": 304,
+    "file": "fact-0304.md",
+    "bytes": 2225,
+    "title": "Fact #0304: CRDT \u2014 note 124"
+  },
+  {
+    "id": 305,
+    "file": "fact-0305.md",
+    "bytes": 3591,
+    "title": "Fact #0305: libuv \u2014 note 966"
+  },
+  {
+    "id": 306,
+    "file": "fact-0306.md",
+    "bytes": 3767,
+    "title": "Fact #0306: PostgreSQL MVCC \u2014 note 433"
+  },
+  {
+    "id": 307,
+    "file": "fact-0307.md",
+    "bytes": 1969,
+    "title": "Fact #0307: Go runtime \u2014 note 537"
+  },
+  {
+    "id": 308,
+    "file": "fact-0308.md",
+    "bytes": 3593,
+    "title": "Fact #0308: Database B+ tree \u2014 note 563"
+  },
+  {
+    "id": 309,
+    "file": "fact-0309.md",
+    "bytes": 2148,
+    "title": "Fact #0309: libuv \u2014 note 236"
+  },
+  {
+    "id": 310,
+    "file": "fact-0310.md",
+    "bytes": 4623,
+    "title": "Fact #0310: V8 garbage collector \u2014 note 877"
+  },
+  {
+    "id": 311,
+    "file": "fact-0311.md",
+    "bytes": 3688,
+    "title": "Fact #0311: LLVM IR \u2014 note 268"
+  },
+  {
+    "id": 312,
+    "file": "fact-0312.md",
+    "bytes": 3364,
+    "title": "Fact #0312: Virtual memory \u2014 note 854"
+  },
+  {
+    "id": 313,
+    "file": "fact-0313.md",
+    "bytes": 3644,
+    "title": "Fact #0313: Cryptography AEAD \u2014 note 4"
+  },
+  {
+    "id": 314,
+    "file": "fact-0314.md",
+    "bytes": 3881,
+    "title": "Fact #0314: V8 garbage collector \u2014 note 750"
+  },
+  {
+    "id": 315,
+    "file": "fact-0315.md",
+    "bytes": 3003,
+    "title": "Fact #0315: Virtual memory \u2014 note 217"
+  },
+  {
+    "id": 316,
+    "file": "fact-0316.md",
+    "bytes": 2133,
+    "title": "Fact #0316: TCP congestion control \u2014 note 399"
+  },
+  {
+    "id": 317,
+    "file": "fact-0317.md",
+    "bytes": 1741,
+    "title": "Fact #0317: TLS 1.3 handshake \u2014 note 342"
+  },
+  {
+    "id": 318,
+    "file": "fact-0318.md",
+    "bytes": 2389,
+    "title": "Fact #0318: Virtual memory \u2014 note 868"
+  },
+  {
+    "id": 319,
+    "file": "fact-0319.md",
+    "bytes": 3239,
+    "title": "Fact #0319: CRDT \u2014 note 693"
+  },
+  {
+    "id": 320,
+    "file": "fact-0320.md",
+    "bytes": 3723,
+    "title": "Fact #0320: GPU warps \u2014 note 925"
+  },
+  {
+    "id": 321,
+    "file": "fact-0321.md",
+    "bytes": 4293,
+    "title": "Fact #0321: WebAssembly \u2014 note 583"
+  },
+  {
+    "id": 322,
+    "file": "fact-0322.md",
+    "bytes": 3021,
+    "title": "Fact #0322: Virtual memory \u2014 note 734"
+  },
+  {
+    "id": 323,
+    "file": "fact-0323.md",
+    "bytes": 2129,
+    "title": "Fact #0323: Linux kernel scheduling \u2014 note 958"
+  },
+  {
+    "id": 324,
+    "file": "fact-0324.md",
+    "bytes": 3524,
+    "title": "Fact #0324: GPU warps \u2014 note 84"
+  },
+  {
+    "id": 325,
+    "file": "fact-0325.md",
+    "bytes": 2662,
+    "title": "Fact #0325: TCP congestion control \u2014 note 588"
+  },
+  {
+    "id": 326,
+    "file": "fact-0326.md",
+    "bytes": 1862,
+    "title": "Fact #0326: Database B+ tree \u2014 note 970"
+  },
+  {
+    "id": 327,
+    "file": "fact-0327.md",
+    "bytes": 4350,
+    "title": "Fact #0327: CRDT \u2014 note 444"
+  },
+  {
+    "id": 328,
+    "file": "fact-0328.md",
+    "bytes": 3911,
+    "title": "Fact #0328: Go runtime \u2014 note 989"
+  },
+  {
+    "id": 329,
+    "file": "fact-0329.md",
+    "bytes": 3842,
+    "title": "Fact #0329: PostgreSQL MVCC \u2014 note 738"
+  },
+  {
+    "id": 330,
+    "file": "fact-0330.md",
+    "bytes": 3520,
+    "title": "Fact #0330: libuv \u2014 note 986"
+  },
+  {
+    "id": 331,
+    "file": "fact-0331.md",
+    "bytes": 1961,
+    "title": "Fact #0331: LLVM IR \u2014 note 984"
+  },
+  {
+    "id": 332,
+    "file": "fact-0332.md",
+    "bytes": 3998,
+    "title": "Fact #0332: HTTP/2 \u2014 note 701"
+  },
+  {
+    "id": 333,
+    "file": "fact-0333.md",
+    "bytes": 3674,
+    "title": "Fact #0333: Transformer attention \u2014 note 768"
+  },
+  {
+    "id": 334,
+    "file": "fact-0334.md",
+    "bytes": 4071,
+    "title": "Fact #0334: Rendering pipeline \u2014 note 805"
+  },
+  {
+    "id": 335,
+    "file": "fact-0335.md",
+    "bytes": 2655,
+    "title": "Fact #0335: Go runtime \u2014 note 537"
+  },
+  {
+    "id": 336,
+    "file": "fact-0336.md",
+    "bytes": 2223,
+    "title": "Fact #0336: Transformer attention \u2014 note 509"
+  },
+  {
+    "id": 337,
+    "file": "fact-0337.md",
+    "bytes": 2756,
+    "title": "Fact #0337: Transformer attention \u2014 note 243"
+  },
+  {
+    "id": 338,
+    "file": "fact-0338.md",
+    "bytes": 4420,
+    "title": "Fact #0338: RISC-V Vector Extension \u2014 note 966"
+  },
+  {
+    "id": 339,
+    "file": "fact-0339.md",
+    "bytes": 4026,
+    "title": "Fact #0339: PostgreSQL MVCC \u2014 note 6"
+  },
+  {
+    "id": 340,
+    "file": "fact-0340.md",
+    "bytes": 4098,
+    "title": "Fact #0340: Cryptography AEAD \u2014 note 480"
+  },
+  {
+    "id": 341,
+    "file": "fact-0341.md",
+    "bytes": 3970,
+    "title": "Fact #0341: GPU warps \u2014 note 160"
+  },
+  {
+    "id": 342,
+    "file": "fact-0342.md",
+    "bytes": 4388,
+    "title": "Fact #0342: CRDT \u2014 note 245"
+  },
+  {
+    "id": 343,
+    "file": "fact-0343.md",
+    "bytes": 2265,
+    "title": "Fact #0343: Cache coherence \u2014 note 574"
+  },
+  {
+    "id": 344,
+    "file": "fact-0344.md",
+    "bytes": 3703,
+    "title": "Fact #0344: LLVM IR \u2014 note 745"
+  },
+  {
+    "id": 345,
+    "file": "fact-0345.md",
+    "bytes": 4046,
+    "title": "Fact #0345: Transformer attention \u2014 note 63"
+  },
+  {
+    "id": 346,
+    "file": "fact-0346.md",
+    "bytes": 3634,
+    "title": "Fact #0346: Virtual memory \u2014 note 839"
+  },
+  {
+    "id": 347,
+    "file": "fact-0347.md",
+    "bytes": 3049,
+    "title": "Fact #0347: WebAssembly \u2014 note 27"
+  },
+  {
+    "id": 348,
+    "file": "fact-0348.md",
+    "bytes": 3069,
+    "title": "Fact #0348: Go runtime \u2014 note 641"
+  },
+  {
+    "id": 349,
+    "file": "fact-0349.md",
+    "bytes": 3973,
+    "title": "Fact #0349: HTTP/2 \u2014 note 875"
+  },
+  {
+    "id": 350,
+    "file": "fact-0350.md",
+    "bytes": 2497,
+    "title": "Fact #0350: PostgreSQL MVCC \u2014 note 338"
+  },
+  {
+    "id": 351,
+    "file": "fact-0351.md",
+    "bytes": 3112,
+    "title": "Fact #0351: CRDT \u2014 note 79"
+  },
+  {
+    "id": 352,
+    "file": "fact-0352.md",
+    "bytes": 2995,
+    "title": "Fact #0352: HTTP/2 \u2014 note 672"
+  },
+  {
+    "id": 353,
+    "file": "fact-0353.md",
+    "bytes": 3635,
+    "title": "Fact #0353: TLS 1.3 handshake \u2014 note 418"
+  },
+  {
+    "id": 354,
+    "file": "fact-0354.md",
+    "bytes": 4879,
+    "title": "Fact #0354: PostgreSQL MVCC \u2014 note 846"
+  },
+  {
+    "id": 355,
+    "file": "fact-0355.md",
+    "bytes": 4174,
+    "title": "Fact #0355: Kubernetes scheduling \u2014 note 342"
+  },
+  {
+    "id": 356,
+    "file": "fact-0356.md",
+    "bytes": 3074,
+    "title": "Fact #0356: CRDT \u2014 note 435"
+  },
+  {
+    "id": 357,
+    "file": "fact-0357.md",
+    "bytes": 2977,
+    "title": "Fact #0357: RISC-V Vector Extension \u2014 note 549"
+  },
+  {
+    "id": 358,
+    "file": "fact-0358.md",
+    "bytes": 3073,
+    "title": "Fact #0358: LLVM IR \u2014 note 592"
+  },
+  {
+    "id": 359,
+    "file": "fact-0359.md",
+    "bytes": 3210,
+    "title": "Fact #0359: libuv \u2014 note 794"
+  },
+  {
+    "id": 360,
+    "file": "fact-0360.md",
+    "bytes": 2953,
+    "title": "Fact #0360: libuv \u2014 note 315"
+  },
+  {
+    "id": 361,
+    "file": "fact-0361.md",
+    "bytes": 2842,
+    "title": "Fact #0361: Cryptography AEAD \u2014 note 673"
+  },
+  {
+    "id": 362,
+    "file": "fact-0362.md",
+    "bytes": 3932,
+    "title": "Fact #0362: Linux kernel scheduling \u2014 note 946"
+  },
+  {
+    "id": 363,
+    "file": "fact-0363.md",
+    "bytes": 4337,
+    "title": "Fact #0363: RISC-V Vector Extension \u2014 note 599"
+  },
+  {
+    "id": 364,
+    "file": "fact-0364.md",
+    "bytes": 4385,
+    "title": "Fact #0364: PostgreSQL MVCC \u2014 note 846"
+  },
+  {
+    "id": 365,
+    "file": "fact-0365.md",
+    "bytes": 2240,
+    "title": "Fact #0365: Arm SVE \u2014 note 125"
+  },
+  {
+    "id": 366,
+    "file": "fact-0366.md",
+    "bytes": 3512,
+    "title": "Fact #0366: Virtual memory \u2014 note 174"
+  },
+  {
+    "id": 367,
+    "file": "fact-0367.md",
+    "bytes": 3081,
+    "title": "Fact #0367: Virtual memory \u2014 note 969"
+  },
+  {
+    "id": 368,
+    "file": "fact-0368.md",
+    "bytes": 4773,
+    "title": "Fact #0368: Database B+ tree \u2014 note 178"
+  },
+  {
+    "id": 369,
+    "file": "fact-0369.md",
+    "bytes": 4226,
+    "title": "Fact #0369: WebAssembly \u2014 note 459"
+  },
+  {
+    "id": 370,
+    "file": "fact-0370.md",
+    "bytes": 2510,
+    "title": "Fact #0370: LLVM IR \u2014 note 63"
+  },
+  {
+    "id": 371,
+    "file": "fact-0371.md",
+    "bytes": 2779,
+    "title": "Fact #0371: Apache Kafka \u2014 note 379"
+  },
+  {
+    "id": 372,
+    "file": "fact-0372.md",
+    "bytes": 4408,
+    "title": "Fact #0372: PostgreSQL MVCC \u2014 note 124"
+  },
+  {
+    "id": 373,
+    "file": "fact-0373.md",
+    "bytes": 3734,
+    "title": "Fact #0373: Kubernetes scheduling \u2014 note 621"
+  },
+  {
+    "id": 374,
+    "file": "fact-0374.md",
+    "bytes": 4239,
+    "title": "Fact #0374: Rendering pipeline \u2014 note 105"
+  },
+  {
+    "id": 375,
+    "file": "fact-0375.md",
+    "bytes": 3545,
+    "title": "Fact #0375: Apache Kafka \u2014 note 813"
+  },
+  {
+    "id": 376,
+    "file": "fact-0376.md",
+    "bytes": 4908,
+    "title": "Fact #0376: libuv \u2014 note 492"
+  },
+  {
+    "id": 377,
+    "file": "fact-0377.md",
+    "bytes": 2253,
+    "title": "Fact #0377: x86 AVX-512 \u2014 note 7"
+  },
+  {
+    "id": 378,
+    "file": "fact-0378.md",
+    "bytes": 3707,
+    "title": "Fact #0378: libuv \u2014 note 440"
+  },
+  {
+    "id": 379,
+    "file": "fact-0379.md",
+    "bytes": 2358,
+    "title": "Fact #0379: HTTP/2 \u2014 note 906"
+  },
+  {
+    "id": 380,
+    "file": "fact-0380.md",
+    "bytes": 3049,
+    "title": "Fact #0380: TCP congestion control \u2014 note 932"
+  },
+  {
+    "id": 381,
+    "file": "fact-0381.md",
+    "bytes": 4459,
+    "title": "Fact #0381: Compiler loop transformations \u2014 note 376"
+  },
+  {
+    "id": 382,
+    "file": "fact-0382.md",
+    "bytes": 4519,
+    "title": "Fact #0382: Apache Kafka \u2014 note 58"
+  },
+  {
+    "id": 383,
+    "file": "fact-0383.md",
+    "bytes": 5408,
+    "title": "Fact #0383: Cryptography AEAD \u2014 note 325"
+  },
+  {
+    "id": 384,
+    "file": "fact-0384.md",
+    "bytes": 5270,
+    "title": "Fact #0384: Go runtime \u2014 note 858"
+  },
+  {
+    "id": 385,
+    "file": "fact-0385.md",
+    "bytes": 3378,
+    "title": "Fact #0385: Database B+ tree \u2014 note 381"
+  },
+  {
+    "id": 386,
+    "file": "fact-0386.md",
+    "bytes": 2441,
+    "title": "Fact #0386: Go runtime \u2014 note 299"
+  },
+  {
+    "id": 387,
+    "file": "fact-0387.md",
+    "bytes": 2996,
+    "title": "Fact #0387: HTTP/2 \u2014 note 614"
+  },
+  {
+    "id": 388,
+    "file": "fact-0388.md",
+    "bytes": 2399,
+    "title": "Fact #0388: LLVM IR \u2014 note 972"
+  },
+  {
+    "id": 389,
+    "file": "fact-0389.md",
+    "bytes": 2493,
+    "title": "Fact #0389: TCP congestion control \u2014 note 993"
+  },
+  {
+    "id": 390,
+    "file": "fact-0390.md",
+    "bytes": 4063,
+    "title": "Fact #0390: GPU warps \u2014 note 525"
+  },
+  {
+    "id": 391,
+    "file": "fact-0391.md",
+    "bytes": 2581,
+    "title": "Fact #0391: LLVM IR \u2014 note 928"
+  },
+  {
+    "id": 392,
+    "file": "fact-0392.md",
+    "bytes": 4094,
+    "title": "Fact #0392: Rendering pipeline \u2014 note 433"
+  },
+  {
+    "id": 393,
+    "file": "fact-0393.md",
+    "bytes": 2403,
+    "title": "Fact #0393: LLVM IR \u2014 note 327"
+  },
+  {
+    "id": 394,
+    "file": "fact-0394.md",
+    "bytes": 2709,
+    "title": "Fact #0394: Cryptography AEAD \u2014 note 524"
+  },
+  {
+    "id": 395,
+    "file": "fact-0395.md",
+    "bytes": 2771,
+    "title": "Fact #0395: Apache Kafka \u2014 note 275"
+  },
+  {
+    "id": 396,
+    "file": "fact-0396.md",
+    "bytes": 4325,
+    "title": "Fact #0396: Kubernetes scheduling \u2014 note 92"
+  },
+  {
+    "id": 397,
+    "file": "fact-0397.md",
+    "bytes": 2634,
+    "title": "Fact #0397: Database B+ tree \u2014 note 702"
+  },
+  {
+    "id": 398,
+    "file": "fact-0398.md",
+    "bytes": 3887,
+    "title": "Fact #0398: CRDT \u2014 note 370"
+  },
+  {
+    "id": 399,
+    "file": "fact-0399.md",
+    "bytes": 3993,
+    "title": "Fact #0399: Rust ownership \u2014 note 695"
+  },
+  {
+    "id": 400,
+    "file": "fact-0400.md",
+    "bytes": 2694,
+    "title": "Fact #0400: GPU warps \u2014 note 247"
+  },
+  {
+    "id": 401,
+    "file": "fact-0401.md",
+    "bytes": 3726,
+    "title": "Fact #0401: GPU warps \u2014 note 12"
+  },
+  {
+    "id": 402,
+    "file": "fact-0402.md",
+    "bytes": 4979,
+    "title": "Fact #0402: Kubernetes scheduling \u2014 note 178"
+  },
+  {
+    "id": 403,
+    "file": "fact-0403.md",
+    "bytes": 3034,
+    "title": "Fact #0403: LLVM IR \u2014 note 465"
+  },
+  {
+    "id": 404,
+    "file": "fact-0404.md",
+    "bytes": 3804,
+    "title": "Fact #0404: WebAssembly \u2014 note 40"
+  },
+  {
+    "id": 405,
+    "file": "fact-0405.md",
+    "bytes": 2833,
+    "title": "Fact #0405: RISC-V Vector Extension \u2014 note 414"
+  },
+  {
+    "id": 406,
+    "file": "fact-0406.md",
+    "bytes": 3313,
+    "title": "Fact #0406: Rust ownership \u2014 note 503"
+  },
+  {
+    "id": 407,
+    "file": "fact-0407.md",
+    "bytes": 4025,
+    "title": "Fact #0407: Kubernetes scheduling \u2014 note 789"
+  },
+  {
+    "id": 408,
+    "file": "fact-0408.md",
+    "bytes": 5169,
+    "title": "Fact #0408: Kubernetes scheduling \u2014 note 424"
+  },
+  {
+    "id": 409,
+    "file": "fact-0409.md",
+    "bytes": 2219,
+    "title": "Fact #0409: PostgreSQL MVCC \u2014 note 276"
+  },
+  {
+    "id": 410,
+    "file": "fact-0410.md",
+    "bytes": 4242,
+    "title": "Fact #0410: Transformer attention \u2014 note 12"
+  },
+  {
+    "id": 411,
+    "file": "fact-0411.md",
+    "bytes": 2637,
+    "title": "Fact #0411: libuv \u2014 note 461"
+  },
+  {
+    "id": 412,
+    "file": "fact-0412.md",
+    "bytes": 1512,
+    "title": "Fact #0412: TCP congestion control \u2014 note 586"
+  },
+  {
+    "id": 413,
+    "file": "fact-0413.md",
+    "bytes": 4111,
+    "title": "Fact #0413: Compiler loop transformations \u2014 note 367"
+  },
+  {
+    "id": 414,
+    "file": "fact-0414.md",
+    "bytes": 2546,
+    "title": "Fact #0414: GPU warps \u2014 note 216"
+  },
+  {
+    "id": 415,
+    "file": "fact-0415.md",
+    "bytes": 5339,
+    "title": "Fact #0415: x86 AVX-512 \u2014 note 585"
+  },
+  {
+    "id": 416,
+    "file": "fact-0416.md",
+    "bytes": 2234,
+    "title": "Fact #0416: Kubernetes scheduling \u2014 note 433"
+  },
+  {
+    "id": 417,
+    "file": "fact-0417.md",
+    "bytes": 2617,
+    "title": "Fact #0417: libuv \u2014 note 563"
+  },
+  {
+    "id": 418,
+    "file": "fact-0418.md",
+    "bytes": 3139,
+    "title": "Fact #0418: V8 garbage collector \u2014 note 610"
+  },
+  {
+    "id": 419,
+    "file": "fact-0419.md",
+    "bytes": 5079,
+    "title": "Fact #0419: Kubernetes scheduling \u2014 note 836"
+  },
+  {
+    "id": 420,
+    "file": "fact-0420.md",
+    "bytes": 2303,
+    "title": "Fact #0420: RISC-V Vector Extension \u2014 note 184"
+  },
+  {
+    "id": 421,
+    "file": "fact-0421.md",
+    "bytes": 3039,
+    "title": "Fact #0421: TLS 1.3 handshake \u2014 note 945"
+  },
+  {
+    "id": 422,
+    "file": "fact-0422.md",
+    "bytes": 2528,
+    "title": "Fact #0422: CRDT \u2014 note 75"
+  },
+  {
+    "id": 423,
+    "file": "fact-0423.md",
+    "bytes": 2541,
+    "title": "Fact #0423: Arm SVE \u2014 note 409"
+  },
+  {
+    "id": 424,
+    "file": "fact-0424.md",
+    "bytes": 3381,
+    "title": "Fact #0424: Rendering pipeline \u2014 note 326"
+  },
+  {
+    "id": 425,
+    "file": "fact-0425.md",
+    "bytes": 2420,
+    "title": "Fact #0425: TCP congestion control \u2014 note 380"
+  },
+  {
+    "id": 426,
+    "file": "fact-0426.md",
+    "bytes": 4177,
+    "title": "Fact #0426: Cryptography AEAD \u2014 note 671"
+  },
+  {
+    "id": 427,
+    "file": "fact-0427.md",
+    "bytes": 4112,
+    "title": "Fact #0427: WebAssembly \u2014 note 738"
+  },
+  {
+    "id": 428,
+    "file": "fact-0428.md",
+    "bytes": 2119,
+    "title": "Fact #0428: TLS 1.3 handshake \u2014 note 123"
+  },
+  {
+    "id": 429,
+    "file": "fact-0429.md",
+    "bytes": 4070,
+    "title": "Fact #0429: Database B+ tree \u2014 note 998"
+  },
+  {
+    "id": 430,
+    "file": "fact-0430.md",
+    "bytes": 3464,
+    "title": "Fact #0430: Database B+ tree \u2014 note 40"
+  },
+  {
+    "id": 431,
+    "file": "fact-0431.md",
+    "bytes": 3830,
+    "title": "Fact #0431: Go runtime \u2014 note 726"
+  },
+  {
+    "id": 432,
+    "file": "fact-0432.md",
+    "bytes": 3416,
+    "title": "Fact #0432: Cryptography AEAD \u2014 note 414"
+  },
+  {
+    "id": 433,
+    "file": "fact-0433.md",
+    "bytes": 2475,
+    "title": "Fact #0433: Kubernetes scheduling \u2014 note 702"
+  },
+  {
+    "id": 434,
+    "file": "fact-0434.md",
+    "bytes": 3477,
+    "title": "Fact #0434: LLVM IR \u2014 note 98"
+  },
+  {
+    "id": 435,
+    "file": "fact-0435.md",
+    "bytes": 4634,
+    "title": "Fact #0435: Apache Kafka \u2014 note 354"
+  },
+  {
+    "id": 436,
+    "file": "fact-0436.md",
+    "bytes": 4406,
+    "title": "Fact #0436: Transformer attention \u2014 note 588"
+  },
+  {
+    "id": 437,
+    "file": "fact-0437.md",
+    "bytes": 3503,
+    "title": "Fact #0437: Transformer attention \u2014 note 277"
+  },
+  {
+    "id": 438,
+    "file": "fact-0438.md",
+    "bytes": 2384,
+    "title": "Fact #0438: Transformer attention \u2014 note 126"
+  },
+  {
+    "id": 439,
+    "file": "fact-0439.md",
+    "bytes": 2914,
+    "title": "Fact #0439: Compiler loop transformations \u2014 note 88"
+  },
+  {
+    "id": 440,
+    "file": "fact-0440.md",
+    "bytes": 2605,
+    "title": "Fact #0440: x86 AVX-512 \u2014 note 4"
+  },
+  {
+    "id": 441,
+    "file": "fact-0441.md",
+    "bytes": 5206,
+    "title": "Fact #0441: LLVM IR \u2014 note 531"
+  },
+  {
+    "id": 442,
+    "file": "fact-0442.md",
+    "bytes": 2613,
+    "title": "Fact #0442: PostgreSQL MVCC \u2014 note 583"
+  },
+  {
+    "id": 443,
+    "file": "fact-0443.md",
+    "bytes": 2901,
+    "title": "Fact #0443: Compiler loop transformations \u2014 note 213"
+  },
+  {
+    "id": 444,
+    "file": "fact-0444.md",
+    "bytes": 2238,
+    "title": "Fact #0444: Virtual memory \u2014 note 737"
+  },
+  {
+    "id": 445,
+    "file": "fact-0445.md",
+    "bytes": 4168,
+    "title": "Fact #0445: Database B+ tree \u2014 note 225"
+  },
+  {
+    "id": 446,
+    "file": "fact-0446.md",
+    "bytes": 4136,
+    "title": "Fact #0446: CRDT \u2014 note 149"
+  },
+  {
+    "id": 447,
+    "file": "fact-0447.md",
+    "bytes": 3421,
+    "title": "Fact #0447: GPU warps \u2014 note 952"
+  },
+  {
+    "id": 448,
+    "file": "fact-0448.md",
+    "bytes": 3666,
+    "title": "Fact #0448: GPU warps \u2014 note 739"
+  },
+  {
+    "id": 449,
+    "file": "fact-0449.md",
+    "bytes": 2216,
+    "title": "Fact #0449: WebAssembly \u2014 note 465"
+  },
+  {
+    "id": 450,
+    "file": "fact-0450.md",
+    "bytes": 1948,
+    "title": "Fact #0450: RISC-V Vector Extension \u2014 note 759"
+  },
+  {
+    "id": 451,
+    "file": "fact-0451.md",
+    "bytes": 2334,
+    "title": "Fact #0451: TCP congestion control \u2014 note 702"
+  },
+  {
+    "id": 452,
+    "file": "fact-0452.md",
+    "bytes": 3123,
+    "title": "Fact #0452: Cache coherence \u2014 note 212"
+  },
+  {
+    "id": 453,
+    "file": "fact-0453.md",
+    "bytes": 2823,
+    "title": "Fact #0453: Compiler loop transformations \u2014 note 435"
+  },
+  {
+    "id": 454,
+    "file": "fact-0454.md",
+    "bytes": 2629,
+    "title": "Fact #0454: WebAssembly \u2014 note 795"
+  },
+  {
+    "id": 455,
+    "file": "fact-0455.md",
+    "bytes": 3412,
+    "title": "Fact #0455: Compiler loop transformations \u2014 note 562"
+  },
+  {
+    "id": 456,
+    "file": "fact-0456.md",
+    "bytes": 4917,
+    "title": "Fact #0456: WebAssembly \u2014 note 373"
+  },
+  {
+    "id": 457,
+    "file": "fact-0457.md",
+    "bytes": 3209,
+    "title": "Fact #0457: x86 AVX-512 \u2014 note 387"
+  },
+  {
+    "id": 458,
+    "file": "fact-0458.md",
+    "bytes": 2970,
+    "title": "Fact #0458: WebAssembly \u2014 note 962"
+  },
+  {
+    "id": 459,
+    "file": "fact-0459.md",
+    "bytes": 3854,
+    "title": "Fact #0459: Compiler loop transformations \u2014 note 436"
+  },
+  {
+    "id": 460,
+    "file": "fact-0460.md",
+    "bytes": 3570,
+    "title": "Fact #0460: RISC-V Vector Extension \u2014 note 329"
+  },
+  {
+    "id": 461,
+    "file": "fact-0461.md",
+    "bytes": 4142,
+    "title": "Fact #0461: V8 garbage collector \u2014 note 640"
+  },
+  {
+    "id": 462,
+    "file": "fact-0462.md",
+    "bytes": 1958,
+    "title": "Fact #0462: HTTP/2 \u2014 note 111"
+  },
+  {
+    "id": 463,
+    "file": "fact-0463.md",
+    "bytes": 3675,
+    "title": "Fact #0463: TLS 1.3 handshake \u2014 note 535"
+  },
+  {
+    "id": 464,
+    "file": "fact-0464.md",
+    "bytes": 4399,
+    "title": "Fact #0464: LLVM IR \u2014 note 58"
+  },
+  {
+    "id": 465,
+    "file": "fact-0465.md",
+    "bytes": 3781,
+    "title": "Fact #0465: Rust ownership \u2014 note 97"
+  },
+  {
+    "id": 466,
+    "file": "fact-0466.md",
+    "bytes": 4192,
+    "title": "Fact #0466: TLS 1.3 handshake \u2014 note 246"
+  },
+  {
+    "id": 467,
+    "file": "fact-0467.md",
+    "bytes": 3891,
+    "title": "Fact #0467: V8 garbage collector \u2014 note 145"
+  },
+  {
+    "id": 468,
+    "file": "fact-0468.md",
+    "bytes": 2624,
+    "title": "Fact #0468: libuv \u2014 note 631"
+  },
+  {
+    "id": 469,
+    "file": "fact-0469.md",
+    "bytes": 2653,
+    "title": "Fact #0469: WebAssembly \u2014 note 564"
+  },
+  {
+    "id": 470,
+    "file": "fact-0470.md",
+    "bytes": 4563,
+    "title": "Fact #0470: Database B+ tree \u2014 note 572"
+  },
+  {
+    "id": 471,
+    "file": "fact-0471.md",
+    "bytes": 2483,
+    "title": "Fact #0471: Go runtime \u2014 note 11"
+  },
+  {
+    "id": 472,
+    "file": "fact-0472.md",
+    "bytes": 3826,
+    "title": "Fact #0472: CRDT \u2014 note 617"
+  },
+  {
+    "id": 473,
+    "file": "fact-0473.md",
+    "bytes": 1971,
+    "title": "Fact #0473: RISC-V Vector Extension \u2014 note 11"
+  },
+  {
+    "id": 474,
+    "file": "fact-0474.md",
+    "bytes": 4270,
+    "title": "Fact #0474: TLS 1.3 handshake \u2014 note 24"
+  },
+  {
+    "id": 475,
+    "file": "fact-0475.md",
+    "bytes": 3715,
+    "title": "Fact #0475: LLVM IR \u2014 note 232"
+  },
+  {
+    "id": 476,
+    "file": "fact-0476.md",
+    "bytes": 3714,
+    "title": "Fact #0476: Cryptography AEAD \u2014 note 283"
+  },
+  {
+    "id": 477,
+    "file": "fact-0477.md",
+    "bytes": 3819,
+    "title": "Fact #0477: Go runtime \u2014 note 88"
+  },
+  {
+    "id": 478,
+    "file": "fact-0478.md",
+    "bytes": 3978,
+    "title": "Fact #0478: x86 AVX-512 \u2014 note 203"
+  },
+  {
+    "id": 479,
+    "file": "fact-0479.md",
+    "bytes": 2536,
+    "title": "Fact #0479: Rendering pipeline \u2014 note 362"
+  },
+  {
+    "id": 480,
+    "file": "fact-0480.md",
+    "bytes": 4042,
+    "title": "Fact #0480: Linux kernel scheduling \u2014 note 876"
+  },
+  {
+    "id": 481,
+    "file": "fact-0481.md",
+    "bytes": 2733,
+    "title": "Fact #0481: TLS 1.3 handshake \u2014 note 395"
+  },
+  {
+    "id": 482,
+    "file": "fact-0482.md",
+    "bytes": 3790,
+    "title": "Fact #0482: Go runtime \u2014 note 769"
+  },
+  {
+    "id": 483,
+    "file": "fact-0483.md",
+    "bytes": 3674,
+    "title": "Fact #0483: WebAssembly \u2014 note 269"
+  },
+  {
+    "id": 484,
+    "file": "fact-0484.md",
+    "bytes": 3147,
+    "title": "Fact #0484: TCP congestion control \u2014 note 821"
+  },
+  {
+    "id": 485,
+    "file": "fact-0485.md",
+    "bytes": 5193,
+    "title": "Fact #0485: GPU warps \u2014 note 887"
+  },
+  {
+    "id": 486,
+    "file": "fact-0486.md",
+    "bytes": 5298,
+    "title": "Fact #0486: Compiler loop transformations \u2014 note 806"
+  },
+  {
+    "id": 487,
+    "file": "fact-0487.md",
+    "bytes": 2899,
+    "title": "Fact #0487: CRDT \u2014 note 241"
+  },
+  {
+    "id": 488,
+    "file": "fact-0488.md",
+    "bytes": 2699,
+    "title": "Fact #0488: Cryptography AEAD \u2014 note 131"
+  },
+  {
+    "id": 489,
+    "file": "fact-0489.md",
+    "bytes": 2360,
+    "title": "Fact #0489: TCP congestion control \u2014 note 137"
+  },
+  {
+    "id": 490,
+    "file": "fact-0490.md",
+    "bytes": 4147,
+    "title": "Fact #0490: V8 garbage collector \u2014 note 673"
+  },
+  {
+    "id": 491,
+    "file": "fact-0491.md",
+    "bytes": 4345,
+    "title": "Fact #0491: Rendering pipeline \u2014 note 623"
+  },
+  {
+    "id": 492,
+    "file": "fact-0492.md",
+    "bytes": 3533,
+    "title": "Fact #0492: Rendering pipeline \u2014 note 537"
+  },
+  {
+    "id": 493,
+    "file": "fact-0493.md",
+    "bytes": 3775,
+    "title": "Fact #0493: Rendering pipeline \u2014 note 428"
+  },
+  {
+    "id": 494,
+    "file": "fact-0494.md",
+    "bytes": 3407,
+    "title": "Fact #0494: LLVM IR \u2014 note 6"
+  },
+  {
+    "id": 495,
+    "file": "fact-0495.md",
+    "bytes": 5262,
+    "title": "Fact #0495: V8 garbage collector \u2014 note 208"
+  },
+  {
+    "id": 496,
+    "file": "fact-0496.md",
+    "bytes": 2913,
+    "title": "Fact #0496: x86 AVX-512 \u2014 note 271"
+  },
+  {
+    "id": 497,
+    "file": "fact-0497.md",
+    "bytes": 3151,
+    "title": "Fact #0497: Kubernetes scheduling \u2014 note 273"
+  },
+  {
+    "id": 498,
+    "file": "fact-0498.md",
+    "bytes": 3628,
+    "title": "Fact #0498: Arm SVE \u2014 note 819"
+  },
+  {
+    "id": 499,
+    "file": "fact-0499.md",
+    "bytes": 2328,
+    "title": "Fact #0499: Rendering pipeline \u2014 note 94"
+  }
+]

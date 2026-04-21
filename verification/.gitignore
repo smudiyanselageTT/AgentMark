@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.cache/
+.venv/
+
+# Benchmark run artifacts (regenerable)
+runs/
+traces/
+profiles/
+*.cpuprofile
+*.log

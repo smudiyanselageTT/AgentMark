@@ -1,0 +1,42 @@
+{
+  "$schema": "https://tenstorrent.github.io/agentmark/schemas/bench.schema.json",
+  "id": "rfc2047_header_parse",
+  "gap_candidate_index": 4,
+  "tier": "micro",
+  "weight_band": "b_low",
+  "status": "scaffold",
+  "driving_scenario": "W3a",
+  "rationale": "Encoded-word header parse",
+  "kernels": [
+    "=?UTF-8?B?...?= encoded-word decode"
+  ],
+  "fixtures": [
+    "fixtures/enron-100/headers.txt"
+  ],
+  "sizes": {
+    "mini": {
+      "time_budget_s": 1,
+      "description": "smoke / per-PR CI"
+    },
+    "ref": {
+      "time_budget_s": 30,
+      "description": "canonical reproducible"
+    },
+    "large": {
+      "time_budget_s": 300,
+      "description": "stress shape"
+    }
+  },
+  "metric": {
+    "primary": "wall_seconds",
+    "secondary": []
+  },
+  "determinism": {
+    "seedable": true,
+    "ulp_tolerance": null
+  },
+  "platform_dependencies": [],
+  "blocked_by": null,
+  "optional": false,
+  "measured_finding": null
+}

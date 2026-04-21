@@ -1,0 +1,68 @@
+{
+  "version": "0.2",
+  "_note": "Function-name / module regex → benchmark bucket. Order matters: the first matching pattern wins. Three bucket families: (1) canonical AgentMark kernels (bare IDs like `json_parse`), (2) OC gaps where OpenClaw does real work not modeled by AgentMark (`oc_gap__*`), (3) runtime / environment noise (`runtime__*`). A run's `by_benchmark` roll-up thus separates 'AgentMark-relevant CPU', 'OC-gap CPU', and 'runtime CPU' at a glance. Revised from v0.1 (Apr-17) using P2a live×1 rep-0 empirical data on H-NAT.",
+  "patterns": [
+    {"match": "^\\(idle\\)",                                        "benchmark": "runtime__idle"},
+    {"match": "^\\(garbage collector\\)",                           "benchmark": "runtime__gc"},
+    {"match": "^\\(program\\)",                                     "benchmark": "runtime__program"},
+
+    {"match": "jiti(/|\\\\).+\\.cjs",                               "benchmark": "oc_gap__plugin_bootstrap"},
+    {"match": "createJiti|normalizeAliases",                        "benchmark": "oc_gap__plugin_bootstrap"},
+    {"match": "openclaw/dist/manifest-",                            "benchmark": "oc_gap__plugin_bootstrap"},
+    {"match": "openclaw/dist/sdk-alias-",                           "benchmark": "oc_gap__plugin_bootstrap"},
+    {"match": "openclaw/dist/openclaw-root-",                       "benchmark": "oc_gap__plugin_bootstrap"},
+    {"match": "openclaw/dist/discovery-",                           "benchmark": "oc_gap__plugin_bootstrap"},
+    {"match": "loadPluginManifest|readPluginSdkPackageJson|buildPluginLoaderAliasMap|createPluginLoaderJitiCacheKey", "benchmark": "oc_gap__plugin_bootstrap"},
+    {"match": "parsePackageName|readPackageManifest|discoverInDirectory",   "benchmark": "oc_gap__plugin_bootstrap"},
+
+    {"match": "node:internal/modules/package_json_reader",          "benchmark": "oc_gap__module_resolution"},
+    {"match": "node:internal/modules/esm/",                         "benchmark": "oc_gap__module_resolution"},
+    {"match": "node:internal/modules/cjs/loader",                   "benchmark": "oc_gap__module_resolution"},
+    {"match": "node:internal/bootstrap",                            "benchmark": "runtime__v8_bootstrap"},
+    {"match": "compileForInternalLoader|compileSourceTextModule|wrapSafe", "benchmark": "runtime__v8_bootstrap"},
+
+    {"match": "node:path\\b",                                       "benchmark": "oc_gap__path_ops"},
+    {"match": "node:internal/url|^URL@",                            "benchmark": "oc_gap__path_ops"},
+    {"match": "openclaw/dist/file-identity",                        "benchmark": "oc_gap__path_ops"},
+
+    {"match": "openclaw/node_modules/json5",                        "benchmark": "json_parse"},
+    {"match": "\\bJSON\\.parse\\b",                                 "benchmark": "json_parse"},
+    {"match": "simdjson",                                           "benchmark": "json_parse"},
+    {"match": "\\bJSON\\.stringify\\b",                             "benchmark": "session_serialize"},
+
+    {"match": "openclaw/node_modules/ajv",                          "benchmark": "json_schema_validate"},
+    {"match": "openclaw/node_modules/zod",                          "benchmark": "json_schema_validate"},
+    {"match": "openclaw/dist/schema-validator-",                    "benchmark": "json_schema_validate"},
+    {"match": "compileSchema|validateJsonSchemaValue",              "benchmark": "json_schema_validate"},
+
+    {"match": "\\b(readFileSync|writeFileSync|openSync|closeSync|statSync|lstatSync|fstatSync|existsSync|realpathSync|fsyncSync|readdirSync|readSync)\\b", "benchmark": "runtime__fs_io"},
+    {"match": "\\bnode:fs\\b",                                      "benchmark": "runtime__fs_io"},
+
+    {"match": "node:internal/child_process|spawnSync|execSync|forkSync", "benchmark": "runtime__child_process"},
+    {"match": "node:vm\\b|^Script@node:vm",                         "benchmark": "runtime__v8_bootstrap"},
+
+    {"match": "better[-_]sqlite|node:sqlite",                       "benchmark": "memory_sqlite"},
+    {"match": "openclaw/dist/.*\\bmemory",                          "benchmark": "memory_sqlite"},
+
+    {"match": "openclaw/dist/.*\\bsse|eventsource",                 "benchmark": "sse_stream_parse"},
+    {"match": "openclaw/dist/.*\\btranscript",                      "benchmark": "jsonl_transcript"},
+    {"match": "openclaw/dist/.*\\b(session|conversation)",          "benchmark": "session_serialize"},
+    {"match": "openclaw/dist/.*\\b(prompt|soul)",                   "benchmark": "orchestration_prompt"},
+    {"match": "openclaw/dist/.*\\b(embed|rag)",                     "benchmark": "rag_embedding"},
+    {"match": "openclaw/dist/.*\\b(tool[-_]?call|tool_parse)",      "benchmark": "markdown_tool_extract"},
+    {"match": "openclaw/dist/.*\\b(guardrail|pii)",                 "benchmark": "guardrail_pii_scan"},
+    {"match": "openclaw/dist/.*\\btokeni[sz]",                      "benchmark": "bpe_tokenize"},
+    {"match": "js[-_]?tiktoken|gpt[-_]?tokenizer",                  "benchmark": "bpe_tokenize"},
+    {"match": "openclaw/dist/.*\\bmarkdown|commonmark|\\bmarked\\b", "benchmark": "markdown_parse"},
+    {"match": "openclaw/dist/.*\\bdiff|diff-match-patch",           "benchmark": "diff_patch"},
+    {"match": "tree-sitter",                                        "benchmark": "ast_treesitter"},
+    {"match": "openclaw/dist/.*\\bhtml|node-html-parser|cheerio",   "benchmark": "html_dom_parse"},
+    {"match": "openclaw/dist/.*\\bcompact",                         "benchmark": "context_compaction"},
+    {"match": "openclaw/dist/.*\\bgateway.*ws|\\bws\\b|pubsub",     "benchmark": "ws_message_routing"},
+    {"match": "openclaw/dist/.*\\bprovider",                        "benchmark": "provider_roundtrip"},
+    {"match": "\\bRegExp\\b|\\.match\\b",                           "benchmark": "regex_extract"},
+    {"match": "sharp|stb_image",                                    "benchmark": "image_decode"},
+
+    {"match": "^openclaw/dist/",                                    "benchmark": "oc_unclassified_bundle"}
+  ]
+}

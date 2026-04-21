@@ -1,0 +1,42 @@
+{
+  "$schema": "https://tenstorrent.github.io/agentmark/schemas/bench.schema.json",
+  "id": "thread_by_message_id",
+  "gap_candidate_index": 6,
+  "tier": "component",
+  "weight_band": "b_high",
+  "status": "scaffold",
+  "driving_scenario": "W3b",
+  "rationale": "Hash / graph threading distinct from conversation_tree",
+  "kernels": [
+    "JWZ-style threading via Message-ID/References"
+  ],
+  "fixtures": [
+    "fixtures/enron-100/*.eml"
+  ],
+  "sizes": {
+    "mini": {
+      "time_budget_s": 1,
+      "description": "smoke / per-PR CI"
+    },
+    "ref": {
+      "time_budget_s": 30,
+      "description": "canonical reproducible"
+    },
+    "large": {
+      "time_budget_s": 300,
+      "description": "stress shape"
+    }
+  },
+  "metric": {
+    "primary": "wall_seconds",
+    "secondary": []
+  },
+  "determinism": {
+    "seedable": true,
+    "ulp_tolerance": null
+  },
+  "platform_dependencies": [],
+  "blocked_by": null,
+  "optional": false,
+  "measured_finding": null
+}

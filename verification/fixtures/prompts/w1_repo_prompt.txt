@@ -1,0 +1,13 @@
+[[BENCH-W1-repo-a72f99]]
+Task: In workspace/lodash-4.17.21/, analyze the file fp/_baseConvert.js and produce a short markdown summary at workspace/REPORT.md that covers:
+
+1. What _baseConvert does at a high level (2-3 sentences).
+2. The list of top-level function names it exports (as a bullet list).
+3. One concrete test-coverage or refactor suggestion, with a file path where the improvement would go.
+
+You may only create or modify files under workspace/REPORT.md. Do not modify any file inside workspace/lodash-4.17.21/.
+
+When REPORT.md exists and contains all three sections, produce the literal one-line output:
+"W1-repo-DONE"
+
+Do not explain in prose. Use the read, edit, and shell tools only.

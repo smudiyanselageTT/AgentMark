@@ -1,0 +1,13 @@
+[[BENCH-W2-researcher-b41c8e]]
+Task: In workspace/web/pages/ you will find 50 Wikipedia articles as .html files. Pick any FIVE of them whose filenames mention distinct subjects (e.g. "Rust", "Docker", "Python", etc.) and produce a combined brief at workspace/BRIEF.md that:
+
+1. Lists the 5 chosen article titles (use the <title> from each file).
+2. Provides a 2-3 sentence summary of each article's main topic, extracted only from the visible body text.
+3. Ends with a 100-word synthesis connecting themes across the 5 articles.
+
+You may only create workspace/BRIEF.md. Do not modify any .html file.
+
+When BRIEF.md exists and contains all three sections, produce the literal one-line output:
+"W2-researcher-DONE"
+
+Do not explain in prose. Use read, edit, and shell tools only.

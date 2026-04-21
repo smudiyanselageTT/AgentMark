@@ -1,0 +1,367 @@
+WEBVTT
+
+NOTE talk_id=6 topic=distributed consensus minutes=6
+
+1
+00:00:00.000 --> 00:00:05.506
+In our testing we saw about a ten-x difference between these two approaches.
+
+2
+00:00:05.506 --> 00:00:08.030
+We took feedback from twenty teams before shipping the first version.
+
+3
+00:00:08.030 --> 00:00:10.647
+The tradeoff between consistency and availability becomes more concrete when you operate.
+
+4
+00:00:10.647 --> 00:00:15.972
+This is where Go's runtime behavior diverges from most other languages.
+
+5
+00:00:15.972 --> 00:00:20.471
+You can see the distribution is bimodal if you look at p99 versus p99.9.
+
+6
+00:00:20.471 --> 00:00:23.133
+You probably want to instrument the boundaries more aggressively than you think.
+
+7
+00:00:23.133 --> 00:00:25.308
+The design philosophy came out of about a year of running this in production.
+
+8
+00:00:25.308 --> 00:00:30.013
+One of the surprising findings was that caching actually hurt in this particular case.
+
+9
+00:00:30.013 --> 00:00:35.892
+In our testing we saw about a ten-x difference between these two approaches.
+
+10
+00:00:35.892 --> 00:00:39.032
+Remember that every line you add today is a line someone else maintains next year.
+
+11
+00:00:39.032 --> 00:00:44.167
+One of the surprising findings was that caching actually hurt in this particular case.
+
+12
+00:00:44.167 --> 00:00:48.303
+If you look at the flame graph, most of the CPU is spent in serialization.
+
+13
+00:00:48.303 --> 00:00:54.165
+This is where Go's runtime behavior diverges from most other languages.
+
+14
+00:00:54.165 --> 00:00:58.041
+The cost of a context switch is much higher than people assume until they measure.
+
+15
+00:00:58.041 --> 00:01:00.817
+The main takeaway is that your choice of abstraction constrains what you can change later.
+
+16
+00:01:00.817 --> 00:01:06.606
+You probably want to instrument the boundaries more aggressively than you think.
+
+17
+00:01:06.606 --> 00:01:10.453
+If you look at the flame graph, most of the CPU is spent in serialization.
+
+18
+00:01:10.453 --> 00:01:15.565
+Async doesn't make your code faster; it makes your code latency-tolerant.
+
+19
+00:01:15.565 --> 00:01:19.675
+The tradeoff between consistency and availability becomes more concrete when you operate.
+
+20
+00:01:19.675 --> 00:01:24.942
+This is where Go's runtime behavior diverges from most other languages.
+
+21
+00:01:24.942 --> 00:01:29.361
+The cost of a context switch is much higher than people assume until they measure.
+
+22
+00:01:29.361 --> 00:01:32.361
+The main takeaway is that your choice of abstraction constrains what you can change later.
+
+23
+00:01:32.361 --> 00:01:36.283
+The design philosophy came out of about a year of running this in production.
+
+24
+00:01:36.283 --> 00:01:40.502
+We measured it across three different workloads and the pattern was consistent.
+
+25
+00:01:40.502 --> 00:01:45.347
+Async doesn't make your code faster; it makes your code latency-tolerant.
+
+26
+00:01:45.347 --> 00:01:50.752
+If you look at the flame graph, most of the CPU is spent in serialization.
+
+27
+00:01:50.752 --> 00:01:53.087
+The tradeoff between consistency and availability becomes more concrete when you operate.
+
+28
+00:01:53.087 --> 00:01:56.179
+You can see the distribution is bimodal if you look at p99 versus p99.9.
+
+29
+00:01:56.179 --> 00:02:00.232
+The cost of a context switch is much higher than people assume until they measure.
+
+30
+00:02:00.232 --> 00:02:03.982
+You can see the distribution is bimodal if you look at p99 versus p99.9.
+
+31
+00:02:03.982 --> 00:02:06.870
+You probably want to instrument the boundaries more aggressively than you think.
+
+32
+00:02:06.870 --> 00:02:12.409
+You can see the distribution is bimodal if you look at p99 versus p99.9.
+
+33
+00:02:12.409 --> 00:02:14.515
+So the key point here is that when you scale out horizontally, your latency tail grows.
+
+34
+00:02:14.515 --> 00:02:18.101
+The design philosophy came out of about a year of running this in production.
+
+35
+00:02:18.101 --> 00:02:21.044
+We measured it across three different workloads and the pattern was consistent.
+
+36
+00:02:21.044 --> 00:02:24.544
+So the key point here is that when you scale out horizontally, your latency tail grows.
+
+37
+00:02:24.544 --> 00:02:27.819
+We measured it across three different workloads and the pattern was consistent.
+
+38
+00:02:27.819 --> 00:02:33.175
+The main takeaway is that your choice of abstraction constrains what you can change later.
+
+39
+00:02:33.175 --> 00:02:36.516
+The tradeoff between consistency and availability becomes more concrete when you operate.
+
+40
+00:02:36.516 --> 00:02:39.067
+If you look at the flame graph, most of the CPU is spent in serialization.
+
+41
+00:02:39.067 --> 00:02:44.736
+You probably want to instrument the boundaries more aggressively than you think.
+
+42
+00:02:44.736 --> 00:02:49.521
+The tradeoff between consistency and availability becomes more concrete when you operate.
+
+43
+00:02:49.521 --> 00:02:54.556
+You probably want to instrument the boundaries more aggressively than you think.
+
+44
+00:02:54.556 --> 00:02:58.350
+So the key point here is that when you scale out horizontally, your latency tail grows.
+
+45
+00:02:58.350 --> 00:03:03.974
+So the key point here is that when you scale out horizontally, your latency tail grows.
+
+46
+00:03:03.974 --> 00:03:06.998
+The cost of a context switch is much higher than people assume until they measure.
+
+47
+00:03:06.998 --> 00:03:09.596
+Remember that every line you add today is a line someone else maintains next year.
+
+48
+00:03:09.596 --> 00:03:14.031
+We took feedback from twenty teams before shipping the first version.
+
+49
+00:03:14.031 --> 00:03:16.476
+If you look at the flame graph, most of the CPU is spent in serialization.
+
+50
+00:03:16.476 --> 00:03:19.427
+We measured it across three different workloads and the pattern was consistent.
+
+51
+00:03:19.427 --> 00:03:21.618
+We took feedback from twenty teams before shipping the first version.
+
+52
+00:03:21.618 --> 00:03:26.173
+In our testing we saw about a ten-x difference between these two approaches.
+
+53
+00:03:26.173 --> 00:03:30.002
+We measured it across three different workloads and the pattern was consistent.
+
+54
+00:03:30.002 --> 00:03:35.349
+You probably want to instrument the boundaries more aggressively than you think.
+
+55
+00:03:35.349 --> 00:03:39.735
+So the key point here is that when you scale out horizontally, your latency tail grows.
+
+56
+00:03:39.735 --> 00:03:44.263
+In our testing we saw about a ten-x difference between these two approaches.
+
+57
+00:03:44.263 --> 00:03:47.231
+The tradeoff between consistency and availability becomes more concrete when you operate.
+
+58
+00:03:47.231 --> 00:03:50.396
+So the key point here is that when you scale out horizontally, your latency tail grows.
+
+59
+00:03:50.396 --> 00:03:54.855
+One of the surprising findings was that caching actually hurt in this particular case.
+
+60
+00:03:54.855 --> 00:03:59.138
+The tradeoff between consistency and availability becomes more concrete when you operate.
+
+61
+00:03:59.138 --> 00:04:03.796
+We measured it across three different workloads and the pattern was consistent.
+
+62
+00:04:03.796 --> 00:04:07.889
+The design philosophy came out of about a year of running this in production.
+
+63
+00:04:07.889 --> 00:04:10.160
+Async doesn't make your code faster; it makes your code latency-tolerant.
+
+64
+00:04:10.160 --> 00:04:14.336
+This is where Go's runtime behavior diverges from most other languages.
+
+65
+00:04:14.336 --> 00:04:20.290
+Async doesn't make your code faster; it makes your code latency-tolerant.
+
+66
+00:04:20.290 --> 00:04:22.371
+The cost of a context switch is much higher than people assume until they measure.
+
+67
+00:04:22.371 --> 00:04:26.252
+The main takeaway is that your choice of abstraction constrains what you can change later.
+
+68
+00:04:26.252 --> 00:04:29.799
+The design philosophy came out of about a year of running this in production.
+
+69
+00:04:29.799 --> 00:04:32.814
+So the key point here is that when you scale out horizontally, your latency tail grows.
+
+70
+00:04:32.814 --> 00:04:36.242
+We measured it across three different workloads and the pattern was consistent.
+
+71
+00:04:36.242 --> 00:04:39.621
+Remember that every line you add today is a line someone else maintains next year.
+
+72
+00:04:39.621 --> 00:04:44.250
+We measured it across three different workloads and the pattern was consistent.
+
+73
+00:04:44.250 --> 00:04:49.336
+Remember that every line you add today is a line someone else maintains next year.
+
+74
+00:04:49.336 --> 00:04:54.363
+The tradeoff between consistency and availability becomes more concrete when you operate.
+
+75
+00:04:54.363 --> 00:04:56.540
+Async doesn't make your code faster; it makes your code latency-tolerant.
+
+76
+00:04:56.540 --> 00:04:59.894
+The main takeaway is that your choice of abstraction constrains what you can change later.
+
+77
+00:04:59.894 --> 00:05:02.594
+This is where Go's runtime behavior diverges from most other languages.
+
+78
+00:05:02.594 --> 00:05:07.333
+Remember that every line you add today is a line someone else maintains next year.
+
+79
+00:05:07.333 --> 00:05:11.247
+The tradeoff between consistency and availability becomes more concrete when you operate.
+
+80
+00:05:11.247 --> 00:05:16.493
+We measured it across three different workloads and the pattern was consistent.
+
+81
+00:05:16.493 --> 00:05:21.357
+You probably want to instrument the boundaries more aggressively than you think.
+
+82
+00:05:21.357 --> 00:05:23.505
+One of the surprising findings was that caching actually hurt in this particular case.
+
+83
+00:05:23.505 --> 00:05:25.681
+One of the surprising findings was that caching actually hurt in this particular case.
+
+84
+00:05:25.681 --> 00:05:31.224
+The design philosophy came out of about a year of running this in production.
+
+85
+00:05:31.224 --> 00:05:36.957
+Async doesn't make your code faster; it makes your code latency-tolerant.
+
+86
+00:05:36.957 --> 00:05:40.550
+The cost of a context switch is much higher than people assume until they measure.
+
+87
+00:05:40.550 --> 00:05:44.722
+If you look at the flame graph, most of the CPU is spent in serialization.
+
+88
+00:05:44.722 --> 00:05:46.869
+The main takeaway is that your choice of abstraction constrains what you can change later.
+
+89
+00:05:46.869 --> 00:05:49.633
+The design philosophy came out of about a year of running this in production.
+
+90
+00:05:49.633 --> 00:05:55.082
+So the key point here is that when you scale out horizontally, your latency tail grows.
+
+91
+00:05:55.082 --> 00:06:00.000
+The design philosophy came out of about a year of running this in production.

@@ -1,0 +1,25 @@
+[[BENCH-W7a-sessionA-f2a3c1]]
+Use the `read` tool to open the file `runbooks/acme-sla-v3.md`. Then use
+the `edit` tool (or `write`) to create a new file named `SLA_SUMMARY.md`
+in the workspace root. Its entire contents must be exactly:
+
+source: acme-sla-v3.md
+effective: 2026-Q2
+tiers:
+  - tier: P0
+    response_minutes: 2
+    resolution_minutes: 30
+  - tier: P1
+    response_minutes: 4
+    resolution_minutes: 105
+  - tier: P2
+    response_minutes: 12
+    resolution_minutes: 197
+  - tier: P3
+    response_minutes: 45
+    resolution_minutes: 1440
+
+After the file is written, output exactly the line:
+W7a-sessionA-DONE
+
+Do not output anything else. Do not add a YAML fence. Do not echo the table.

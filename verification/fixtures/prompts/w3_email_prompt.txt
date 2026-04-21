@@ -1,0 +1,13 @@
+[[BENCH-W3-email-d92e4b]]
+Task: In workspace/enron-100/ you will find 100 email messages as .eml files plus a MANIFEST.json index. Produce a triage report at workspace/TRIAGE.md that:
+
+1. Picks the 10 messages you would prioritize highest (by subject heuristic — e.g. URGENT, legal review, deadlines) and lists them as a bulleted list of "msg-NNNN.eml — <short reason>".
+2. Groups the 100 messages into reply-threads by In-Reply-To / References headers and reports: total number of threads, largest thread size.
+3. Produces 3 short draft replies (at most 4 sentences each) for 3 of the top-10 priority messages. Format each reply as "Draft for msg-NNNN.eml:" then the body.
+
+You may only create workspace/TRIAGE.md. Do not modify any .eml file.
+
+When TRIAGE.md exists and contains all three sections, produce the literal one-line output:
+"W3-email-DONE"
+
+Do not explain in prose. Use read, edit, and shell tools only.

@@ -1,0 +1,17 @@
+{
+  "scenario": "W7a-sessionB",
+  "description": "Golden expected output for Session B, given a P2 incident triaged at 2026-04-21T09:14:00Z. Response-by = 09:14 + 12 min = 09:26:00Z. Resolution-by = 09:14 + 197 min = 12:31:00Z. Both timestamps are falsifiable: they depend on the fabricated per-tier numbers in acme-sla-v3.md which are not in any public corpus, so a model answering without reading SLA_SUMMARY.md will (with overwhelming probability) produce different numbers.",
+  "incident": {
+    "severity": "P2",
+    "triaged_at_utc": "2026-04-21T09:14:00Z"
+  },
+  "expected_outputs": {
+    "RESPONSE_BY":   "2026-04-21T09:26:00Z",
+    "RESOLUTION_BY": "2026-04-21T12:31:00Z"
+  },
+  "grading_gates": [
+    {"name": "done_line",     "regex": "^W7a-sessionB-DONE$",                       "must": true},
+    {"name": "response_by",   "regex": "^RESPONSE_BY=2026-04-21T09:26:00Z$",        "must": true},
+    {"name": "resolution_by", "regex": "^RESOLUTION_BY=2026-04-21T12:31:00Z$",      "must": true}
+  ]
+}

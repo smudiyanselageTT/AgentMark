@@ -1,0 +1,42 @@
+{
+  "$schema": "https://tenstorrent.github.io/agentmark/schemas/bench.schema.json",
+  "id": "line_range_slice",
+  "gap_candidate_index": 23,
+  "tier": "micro",
+  "weight_band": "b_low",
+  "status": "scaffold",
+  "driving_scenario": "W1-repo",
+  "rationale": "Line-range extraction to avoid full re-parse",
+  "kernels": [
+    "byte-offset + line-count slice"
+  ],
+  "fixtures": [
+    "fixtures/repo-lodash@<sha>/"
+  ],
+  "sizes": {
+    "mini": {
+      "time_budget_s": 1,
+      "description": "smoke / per-PR CI"
+    },
+    "ref": {
+      "time_budget_s": 30,
+      "description": "canonical reproducible"
+    },
+    "large": {
+      "time_budget_s": 300,
+      "description": "stress shape"
+    }
+  },
+  "metric": {
+    "primary": "wall_seconds",
+    "secondary": []
+  },
+  "determinism": {
+    "seedable": true,
+    "ulp_tolerance": null
+  },
+  "platform_dependencies": [],
+  "blocked_by": null,
+  "optional": false,
+  "measured_finding": null
+}

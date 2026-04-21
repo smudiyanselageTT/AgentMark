@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "count": 32,
+  "scaffolds": [
+    {
+      "index": 1,
+      "name": "mime_parse",
+      "slug": "01-mime-parse",
+      "tier": "component",
+      "driving_scenario": "W3a",
+      "weight_band": "b_high",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 2,
+      "name": "qp_decode",
+      "slug": "02-qp-decode",
+      "tier": "micro",
+      "driving_scenario": "W3a",
+      "weight_band": "b_med",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 3,
+      "name": "base64_decode_bulk",
+      "slug": "03-base64-decode-bulk",
+      "tier": "micro",
+      "driving_scenario": "W3a",
+      "weight_band": "b_med",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 4,
+      "name": "rfc2047_header_parse",
+      "slug": "04-rfc2047-header-parse",
+      "tier": "micro",
+      "driving_scenario": "W3a",
+      "weight_band": "b_low",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 5,
+      "name": "address_list_parse",
+      "slug": "05-address-list-parse",
+      "tier": "micro",
+      "driving_scenario": "W3a",
+      "weight_band": "b_low",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 6,
+      "name": "thread_by_message_id",
+      "slug": "06-thread-by-message-id",
+      "tier": "component",
+      "driving_scenario": "W3b",
+      "weight_band": "b_high",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 7,
+      "name": "quoted_reply_strip",
+      "slug": "07-quoted-reply-strip",
+      "tier": "micro",
+      "driving_scenario": "W3b",
+      "weight_band": "b_low",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 8,
+      "name": "url_normalize",
+      "slug": "08-url-normalize",
+      "tier": "micro",
+      "driving_scenario": "W2",
+      "weight_band": "b_low",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 9,
+      "name": "robots_sitemap_parse",
+      "slug": "09-robots-sitemap-parse",
+      "tier": "micro",
+      "driving_scenario": "W2",
+      "weight_band": "b_low",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 10,
+      "name": "readability_extract",
+      "slug": "10-readability-extract",
+      "tier": "component",
+      "driving_scenario": "W2",
+      "weight_band": "b_high",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 11,
+      "name": "charset_detect",
+      "slug": "11-charset-detect",
+      "tier": "micro",
+      "driving_scenario": "W2",
+      "weight_band": "b_low",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 12,
+      "name": "simhash_dedup",
+      "slug": "12-simhash-dedup",
+      "tier": "micro",
+      "driving_scenario": "W2",
+      "weight_band": "b_med",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 13,
+      "name": "webvtt_srt_parse",
+      "slug": "13-webvtt-srt-parse",
+      "tier": "micro",
+      "driving_scenario": "W4a",
+      "weight_band": "b_low",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 14,
+      "name": "whisper_encoder",
+      "slug": "14-whisper-encoder",
+      "tier": "component",
+      "driving_scenario": "W4b",
+      "weight_band": "b_high",
+      "status": "hypothesized",
+      "blocked": true
+    },
+    {
+      "index": 15,
+      "name": "whisper_decoder",
+      "slug": "15-whisper-decoder",
+      "tier": "component",
+      "driving_scenario": "W4b",
+      "weight_band": "b_high",
+      "status": "hypothesized",
+      "blocked": true
+    },
+    {
+      "index": 16,
+      "name": "opus_decode",
+      "slug": "16-opus-decode",
+      "tier": "micro",
+      "driving_scenario": "W4b",
+      "weight_band": "b_med",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 17,
+      "name": "aac_decode",
+      "slug": "17-aac-decode",
+      "tier": "micro",
+      "driving_scenario": "W4b",
+      "weight_band": "b_med",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 18,
+      "name": "media_demux",
+      "slug": "18-media-demux",
+      "tier": "component",
+      "driving_scenario": "W4b",
+      "weight_band": "b_med",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 19,
+      "name": "scene_change_detect",
+      "slug": "19-scene-change-detect",
+      "tier": "component",
+      "driving_scenario": "W4b",
+      "weight_band": "b_med",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 20,
+      "name": "speaker_diarize",
+      "slug": "20-speaker-diarize",
+      "tier": "component",
+      "driving_scenario": "W4b",
+      "weight_band": "b_low",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 21,
+      "name": "git_pack_read",
+      "slug": "21-git-pack-read",
+      "tier": "component",
+      "driving_scenario": "W1-repo",
+      "weight_band": "b_med",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 22,
+      "name": "ripgrep_stream_scan",
+      "slug": "22-ripgrep-stream-scan",
+      "tier": "micro",
+      "driving_scenario": "W1-repo",
+      "weight_band": "b_med",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 23,
+      "name": "line_range_slice",
+      "slug": "23-line-range-slice",
+      "tier": "micro",
+      "driving_scenario": "W1-repo",
+      "weight_band": "b_low",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 24,
+      "name": "tool_docker_sandbox",
+      "slug": "24-tool-docker-sandbox",
+      "tier": "component",
+      "driving_scenario": "W1-repo / W3",
+      "weight_band": "b_high",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 25,
+      "name": "jwt_hmac_verify",
+      "slug": "25-jwt-hmac-verify",
+      "tier": "micro",
+      "driving_scenario": "W6",
+      "weight_band": "b_low",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 26,
+      "name": "ws_backpressure",
+      "slug": "26-ws-backpressure",
+      "tier": "component",
+      "driving_scenario": "W6",
+      "weight_band": "b_med",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 27,
+      "name": "embedding_cache_hit",
+      "slug": "27-embedding-cache-hit",
+      "tier": "micro",
+      "driving_scenario": "W5a",
+      "weight_band": "b_low",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 28,
+      "name": "memory_promote_rank",
+      "slug": "28-memory-promote-rank",
+      "tier": "component",
+      "driving_scenario": "W5a",
+      "weight_band": "b_med",
+      "status": "hypothesized",
+      "blocked": false
+    },
+    {
+      "index": 29,
+      "name": "node_plugin_bootstrap",
+      "slug": "29-node-plugin-bootstrap",
+      "tier": "component",
+      "driving_scenario": "P1 / P2a / P2b (primitives)",
+      "weight_band": "b_critical",
+      "status": "measured",
+      "blocked": false
+    },
+    {
+      "index": 30,
+      "name": "node_module_resolution",
+      "slug": "30-node-module-resolution",
+      "tier": "micro",
+      "driving_scenario": "P1 / P2a / P2b",
+      "weight_band": "b_high",
+      "status": "measured",
+      "blocked": false
+    },
+    {
+      "index": 31,
+      "name": "node_path_ops",
+      "slug": "31-node-path-ops",
+      "tier": "micro",
+      "driving_scenario": "P1 / P2a / P2b",
+      "weight_band": "b_med",
+      "status": "measured",
+      "blocked": false
+    },
+    {
+      "index": 32,
+      "name": "node_fs_module_load",
+      "slug": "32-node-fs-module-load",
+      "tier": "micro",
+      "driving_scenario": "P1 / P2a / P2b",
+      "weight_band": "b_med",
+      "status": "measured",
+      "blocked": false
+    }
+  ]
+}

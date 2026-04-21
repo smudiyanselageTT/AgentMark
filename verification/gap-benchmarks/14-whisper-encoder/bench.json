@@ -1,0 +1,42 @@
+{
+  "$schema": "https://tenstorrent.github.io/agentmark/schemas/bench.schema.json",
+  "id": "whisper_encoder",
+  "gap_candidate_index": 14,
+  "tier": "component",
+  "weight_band": "b_high",
+  "status": "scaffold",
+  "driving_scenario": "W4b",
+  "rationale": "Whisper ASR encoder (attention + conv). 40-60% of W4 ASR mode",
+  "kernels": [
+    "Whisper encoder forward (mel-spectrogram \u2192 80\u00d7Tx hidden)"
+  ],
+  "fixtures": [
+    "fixtures/videos/audio/*.opus"
+  ],
+  "sizes": {
+    "mini": {
+      "time_budget_s": 1,
+      "description": "smoke / per-PR CI"
+    },
+    "ref": {
+      "time_budget_s": 30,
+      "description": "canonical reproducible"
+    },
+    "large": {
+      "time_budget_s": 300,
+      "description": "stress shape"
+    }
+  },
+  "metric": {
+    "primary": "wall_seconds",
+    "secondary": []
+  },
+  "determinism": {
+    "seedable": true,
+    "ulp_tolerance": null
+  },
+  "platform_dependencies": [],
+  "blocked_by": "no local audio provider in OpenClaw \u2014 see verification/findings/(s10)",
+  "optional": false,
+  "measured_finding": null
+}

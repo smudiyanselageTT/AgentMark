@@ -1,0 +1,44 @@
+{
+  "$schema": "https://tenstorrent.github.io/agentmark/schemas/bench.schema.json",
+  "id": "tool_docker_sandbox",
+  "gap_candidate_index": 24,
+  "tier": "component",
+  "weight_band": "b_high",
+  "status": "scaffold",
+  "driving_scenario": "W1-repo / W3",
+  "rationale": "Docker subprocess sandbox distinct from WASM",
+  "kernels": [
+    "docker run + cgroup setup + stdio piping"
+  ],
+  "fixtures": [
+    "any container image; reference busybox:latest"
+  ],
+  "sizes": {
+    "mini": {
+      "time_budget_s": 1,
+      "description": "smoke / per-PR CI"
+    },
+    "ref": {
+      "time_budget_s": 30,
+      "description": "canonical reproducible"
+    },
+    "large": {
+      "time_budget_s": 300,
+      "description": "stress shape"
+    }
+  },
+  "metric": {
+    "primary": "wall_seconds",
+    "secondary": []
+  },
+  "determinism": {
+    "seedable": true,
+    "ulp_tolerance": null
+  },
+  "platform_dependencies": [
+    "requires docker daemon"
+  ],
+  "blocked_by": null,
+  "optional": false,
+  "measured_finding": null
+}

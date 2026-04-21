@@ -1,0 +1,22 @@
+{
+  "fixture_id": "recall",
+  "version": "1.0.0",
+  "created": "2026-04-21",
+  "purpose": "Fixtures for scenario W7-recall (write-then-recall end-to-end roundtrip across OpenClaw's three durable storage tiers).",
+  "contents": {
+    "runbooks/acme-sla-v3.md": "Fabricated internal incident SLA. The per-tier response and resolution minute values are intentionally non-public so that downstream recall can be falsified by regex-matching the deterministically-derived answer.",
+    "expected/sla_summary_schema.json":   "JSON-schema + expected-values contract for the SLA_SUMMARY.md that Session A must produce.",
+    "expected/sessionB_expected.json":    "Golden Session B output with three grading gates (done line, RESPONSE_BY, RESOLUTION_BY)."
+  },
+  "storage_tiers_covered": {
+    "W7a-workspace": "T1 — workspace files; write path is Session A writing workspace/SLA_SUMMARY.md, read path is Session B opening that file via the read tool.",
+    "W7b-memory":    "T2 — long-term memory via `openclaw memory promote --apply` writing MEMORY.md, read via `openclaw memory search`. (Planned; the fixture applies identically.)",
+    "W7c-session":   "T3 — session resume via --session-id reuse; no workspace file or memory surface involved. (Planned; the fixture applies identically.)"
+  },
+  "determinism": {
+    "sla_numbers":  "fixed at fixture commit time, never change",
+    "incident_timestamp": "2026-04-21T09:14:00Z (fixed)",
+    "expected_response_by":   "2026-04-21T09:26:00Z",
+    "expected_resolution_by": "2026-04-21T12:31:00Z"
+  }
+}

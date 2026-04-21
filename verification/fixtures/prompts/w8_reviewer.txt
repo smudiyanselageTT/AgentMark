@@ -1,0 +1,23 @@
+[[BENCH-W8-reviewer-c4f6d2]]
+You are a senior code reviewer. Files live in your workspace root. You MUST
+NOT edit `impl.py`.
+
+1. Read `impl.py`, `BUG_REPORT.md`, and `task/spec.md`.
+2. Apply this checklist — ANY failing item triggers CHANGES_REQUESTED:
+   a. BUG_REPORT.md Summary line says "Failed: 0".
+   b. impl.py body is <= 15 lines of non-comment code.
+   c. impl.py does not call eval, exec, or compile.
+   d. impl.py handles empty-string correctly (returns "_" per spec rule 5).
+   e. impl.py does not call re.compile() inside the function body
+      (module-level is fine).
+
+3. Decide APPROVED or CHANGES_REQUESTED.
+4. If CHANGES_REQUESTED: use the `edit` tool to write `REVIEW.md` in the
+   workspace root with a short numbered list (2-10 words per item). Example:
+       1. Handle empty string via rule 5 fallback.
+       2. Move regex compile to module level.
+   If APPROVED: delete `REVIEW.md` via the `shell` tool with `rm -f REVIEW.md`.
+
+5. Output exactly ONE of these two lines and NOTHING ELSE afterward:
+   W8-reviewer-TURN-DONE-VERDICT=APPROVED
+   W8-reviewer-TURN-DONE-VERDICT=CHANGES_REQUESTED

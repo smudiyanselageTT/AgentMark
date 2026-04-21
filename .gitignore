@@ -50,3 +50,16 @@ data/models/downloaded/
 # Benchmark results
 build/results*.json
 build/report*.html
+
+# Verification harness: regeneratable artifacts
+# - runs/       raw V8 cpuprofile + folded stacks (recreate via tools/profile_oc.py)
+# - flames/     rendered flame graphs + chronograms (recreate via tools/flamegraph.sh + chronogram.py)
+# - fixtures/sessions/       synthetic session payloads (recreate via tools/gen_sessions.py)
+# - fixtures/repo-lodash/    lodash-4.17.21 checkout (recreate: cd verification/fixtures/repo-lodash && git clone --depth 1 --branch 4.17.21 https://github.com/lodash/lodash.git lodash-4.17.21)
+# - tools/third_party/       auto-cloned FlameGraph/ (recreate: tools/flamegraph.sh fetches on first run)
+verification/runs/
+verification/flames/
+verification/fixtures/sessions/
+verification/fixtures/repo-lodash/
+verification/tools/third_party/
+verification/*.log

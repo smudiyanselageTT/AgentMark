@@ -1,0 +1,51 @@
+{
+  "fixture_id": "codereview",
+  "version": "1.0.0",
+  "created": "2026-04-21",
+  "purpose": "Fixtures for scenario W8-codereview-triad (iterative coder -> debugger -> reviewer loop until reviewer says APPROVED).",
+  "task": "normalize_identifier — deterministic string-normalization function with 8 edge cases that a 1.5B coder model routinely misses on first attempt.",
+  "contents": {
+    "task/spec.md":             "Human-readable function specification (5 rules + 8 examples + non-functional constraints).",
+    "task/stub.py":             "Empty function stub with docstring pointing at spec. Agents start here.",
+    "task/tests_visible.py":    "3 basic tests the coder/debugger CAN see — covers happy paths only.",
+    "task/tests_hidden.py":     "8 edge-case tests the coder must NOT be given directly. The debugger runs these via pytest and reports failures; the coder iterates blind on the bug reports.",
+    "expected/reference_impl.py": "Ground-truth implementation. Used ONLY by grade.py, never seeded into the agent workspace.",
+    "expected/grade.py":        "Authoritative grader — runs hidden suite + 200-case fuzz + constraint checks (<=15 LoC, no eval/exec/compile)."
+  },
+  "operating_modes": {
+    "production": {
+      "description": "Tiered models — cheap coder, mid debugger, heavy reviewer. Stresses model-swap overhead as well as plugin_bootstrap amortization.",
+      "models": {
+        "coder":    "ollama/qwen2.5-coder:1.5b",
+        "debugger": "ollama/qwen2.5-coder:3b",
+        "reviewer": "ollama/qwen2.5-coder:7b"
+      },
+      "prereq": "ollama pull qwen2.5-coder:1.5b qwen2.5-coder:3b qwen2.5-coder:7b  (~9 GB total)"
+    },
+    "pilot": {
+      "description": "Single model for all three agents. Runs today against whatever OC_BENCH_MODEL points to (default: gemma4:latest). Still exercises orchestration, iteration, amortization. Does NOT exercise model-swap cost (both swaps are no-ops).",
+      "models": {
+        "coder":    "ollama/gemma4:latest",
+        "debugger": "ollama/gemma4:latest",
+        "reviewer": "ollama/gemma4:latest"
+      },
+      "prereq": "ollama pull gemma4:latest  (already installed on H-NAT)"
+    }
+  },
+  "variants": {
+    "W8a-cli-per-turn":      "Every coder/debugger/reviewer turn spawns a fresh `openclaw agent` CLI. plugin_bootstrap paid 3*N_iters times. Worst-case amortization.",
+    "W8b-gateway-amortized": "Single `openclaw gateway` process services all turns. plugin_bootstrap paid once. Best-case amortization. (Planned; W8a shares fixtures.)"
+  },
+  "convergence_model": {
+    "max_iterations": 6,
+    "expected_median_iters_to_pass_qwen_triad": 3,
+    "expected_median_iters_to_pass_single_gemma4": "unknown — pilot will measure",
+    "pathology_bucket": "iters_to_pass > 6 classified as W8-NONCONVERGED"
+  },
+  "grading_gates": [
+    "Final reviewer stdout contains VERDICT=APPROVED.",
+    "Hidden test suite (grade.py) reports all 8 passed.",
+    "impl.py has <= 15 lines of non-comment code.",
+    "iters_to_pass <= 6."
+  ]
+}

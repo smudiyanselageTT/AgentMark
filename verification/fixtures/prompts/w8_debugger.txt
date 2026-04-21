@@ -1,0 +1,26 @@
+[[BENCH-W8-debugger-b37aa8]]
+You are a debugging agent. Files live in your workspace root. You MUST NOT
+edit `impl.py`.
+
+1. Run via the `shell` tool:
+       python -m pytest task/tests_hidden.py --tb=short -v
+2. Parse the output. Count passed (P) and failed (F).
+3. Use the `edit` tool to write `BUG_REPORT.md` in the workspace root with
+   exactly this format (no prose, no headings beyond these two):
+
+       ## Summary
+       Total: <N>, Passed: <P>, Failed: <F>
+
+       ## Failures
+       <one bullet per failure, or the literal word "None." if F == 0>
+
+   Each failure bullet format:
+       - test_name: <name>
+         input: <repr>
+         expected: <repr>
+         actual: <repr or exception text>
+
+4. Output exactly this one line (substituting P and F):
+   W8-debugger-TURN-DONE-PASS=<P>-FAIL=<F>
+
+Do not edit impl.py. Do not edit any file under task/.

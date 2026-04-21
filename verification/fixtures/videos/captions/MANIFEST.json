@@ -1,0 +1,72 @@
+[
+  {
+    "file": "talk-00.vtt",
+    "id": 0,
+    "minutes": 8,
+    "cues": 120,
+    "bytes": 13889
+  },
+  {
+    "file": "talk-01.vtt",
+    "id": 1,
+    "minutes": 8,
+    "cues": 122,
+    "bytes": 13943
+  },
+  {
+    "file": "talk-02.vtt",
+    "id": 2,
+    "minutes": 11,
+    "cues": 164,
+    "bytes": 18831
+  },
+  {
+    "file": "talk-03.vtt",
+    "id": 3,
+    "minutes": 11,
+    "cues": 164,
+    "bytes": 18869
+  },
+  {
+    "file": "talk-04.vtt",
+    "id": 4,
+    "minutes": 12,
+    "cues": 178,
+    "bytes": 20486
+  },
+  {
+    "file": "talk-05.vtt",
+    "id": 5,
+    "minutes": 7,
+    "cues": 108,
+    "bytes": 12464
+  },
+  {
+    "file": "talk-06.vtt",
+    "id": 6,
+    "minutes": 6,
+    "cues": 91,
+    "bytes": 10529
+  },
+  {
+    "file": "talk-07.vtt",
+    "id": 7,
+    "minutes": 13,
+    "cues": 193,
+    "bytes": 22075
+  },
+  {
+    "file": "talk-08.vtt",
+    "id": 8,
+    "minutes": 13,
+    "cues": 202,
+    "bytes": 23203
+  },
+  {
+    "file": "talk-09.vtt",
+    "id": 9,
+    "minutes": 16,
+    "cues": 249,
+    "bytes": 28499
+  }
+]

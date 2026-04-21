@@ -1,0 +1,13 @@
+[[BENCH-W4-captions-f08a71]]
+Task: In workspace/videos/captions/ you will find 10 WebVTT caption files (talk-00.vtt ... talk-09.vtt) and companion .json metadata files. Produce a summary volume at workspace/SUMMARIES.md that:
+
+1. Contains one top-level H2 section per talk (10 sections total), named "## Talk <NN>".
+2. Under each H2, include a single paragraph summarizing the main thesis of that talk based only on the VTT cue text (ignore timestamps).
+3. End the file with a single H2 "## Cross-talk themes" section listing up to 3 themes that appear in multiple talks.
+
+You may only create workspace/SUMMARIES.md. Do not modify any .vtt or .json file.
+
+When SUMMARIES.md exists and contains all 11 sections (10 talk summaries + 1 cross-talk themes), produce the literal one-line output:
+"W4-captions-DONE"
+
+Do not explain in prose. Use read, edit, and shell tools only.

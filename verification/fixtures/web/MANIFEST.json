@@ -1,0 +1,256 @@
+{
+  "source": "https://en.wikipedia.org",
+  "fetched_at": "2026-04-21",
+  "pages": [
+    {
+      "file": "ARM_architecture_family.html",
+      "bytes": 762540,
+      "sha256": "cee4eb3be17598607bfee0f5e5b139e8cef5605f9454082f960d042c4177124f"
+    },
+    {
+      "file": "Advanced_Encryption_Standard.html",
+      "bytes": 268664,
+      "sha256": "6408c8202a13839a11f98d062d7b441c6145e5ac4c035037137d3228d82d3cb0"
+    },
+    {
+      "file": "Anthropic.html",
+      "bytes": 325899,
+      "sha256": "1fb65224f493c2c895e93614e1babbdd34c4ff08c25d8e11713217348b9f4551"
+    },
+    {
+      "file": "Apache_Kafka.html",
+      "bytes": 132914,
+      "sha256": "970a3385fe35e18d906efcdea30ab48ed540b9fede1ad8dcaf3e62e4b535e9f7"
+    },
+    {
+      "file": "Apache_Spark.html",
+      "bytes": 217408,
+      "sha256": "fdcdbdfd7a952ac3f2780645cd3cc4dda58acdd26e584b9c2b9e42fe968359c6"
+    },
+    {
+      "file": "Attention_machine_learning.html",
+      "bytes": 321828,
+      "sha256": "bac2245993f431fb643fbfadedc5aaf2161264ec9758ae4a8a81f6957c11c58f"
+    },
+    {
+      "file": "CUDA.html",
+      "bytes": 488998,
+      "sha256": "112da385a53555ff0e94baca06ec26a55fc34660484330d2f1b10ed34c4cf4c8"
+    },
+    {
+      "file": "Central_processing_unit.html",
+      "bytes": 472925,
+      "sha256": "8611fd9206d96c8d178aa1036dc38923f53ec273742bf9a7f6abb1d4a6bc86f6"
+    },
+    {
+      "file": "Clang.html",
+      "bytes": 188069,
+      "sha256": "753fd9750b86594e436c4de48773db419c7a13bc865973f37a8df480205d1430"
+    },
+    {
+      "file": "Docker_software.html",
+      "bytes": 219089,
+      "sha256": "0d0c3cf1317ac3ba7bf5e927df5bb97ff50b62be2252657c6242184afa4888a2"
+    },
+    {
+      "file": "Elasticsearch.html",
+      "bytes": 131925,
+      "sha256": "a42404fdeedcb6f72b315622c0ac1aa6be29189347a982dd51cc9133f8a5d406"
+    },
+    {
+      "file": "FreeBSD.html",
+      "bytes": 478263,
+      "sha256": "1273fd02a9af6dd2818afc04a4e83b6e1fb931bd6266c2cf08602f92d9bdda58"
+    },
+    {
+      "file": "GNU_Compiler_Collection.html",
+      "bytes": 299093,
+      "sha256": "b2dbe200d47a81120bdb6cca6cd826acb4ca34a3609be997d0fc8e2b37ebd4ee"
+    },
+    {
+      "file": "Git.html",
+      "bytes": 364053,
+      "sha256": "7669091d521ae5ac6fd229a367f0dc31f52faff7d9c01f5a38b49844d43242a8"
+    },
+    {
+      "file": "Go_programming_language.html",
+      "bytes": 438673,
+      "sha256": "4f5552ef61d6994066d72f72b6f332a4e9b05d281c2193e6fb1ae7ea748f7722"
+    },
+    {
+      "file": "Google_DeepMind.html",
+      "bytes": 679979,
+      "sha256": "20e345cef54985cd0a0f631ad0b1370a77b1bc06ff274d5244356849ebf0e28e"
+    },
+    {
+      "file": "Graphics_processing_unit.html",
+      "bytes": 372922,
+      "sha256": "5c7809d2ddad9a8a685528d70acf44db2618db174c0e9e9ef0ef4f3f392a7523"
+    },
+    {
+      "file": "HTTP-2.html",
+      "bytes": 263390,
+      "sha256": "a6a45f8c86ecd9a1356c6389ba510270fba2a1192a737c9dc6a45a6ca1a70db3"
+    },
+    {
+      "file": "HTTP-3.html",
+      "bytes": 189657,
+      "sha256": "76d45b60b9e3bff470d133cbdbd2364e7293b78ae2616ed75bc4ad24ddc2b494"
+    },
+    {
+      "file": "Hypervisor.html",
+      "bytes": 161560,
+      "sha256": "1b88b93f45126dc9f3c548c65f9b416b6ebf66b958d02ef0fd7990deafb4e7e4"
+    },
+    {
+      "file": "Kubernetes.html",
+      "bytes": 381949,
+      "sha256": "c30e466dd57ee4a3fcbaea2a63d153cfa0853f6eebfcee4a3f588dcf06e08b05"
+    },
+    {
+      "file": "LLVM.html",
+      "bytes": 200838,
+      "sha256": "5a59a00184abff52da34bbdc9a4fe5c11fc2672a1d3df4d7504f54bd192aa8b6"
+    },
+    {
+      "file": "Large_language_model.html",
+      "bytes": 666448,
+      "sha256": "d403f6785069e9ee4a96e91e6a84da68cd0ff23fe54e49020b6e59cf2595fa25"
+    },
+    {
+      "file": "Linux_kernel.html",
+      "bytes": 879224,
+      "sha256": "c4711e7457e5941c6a6fd6d5b58ae8295a0acd4e170822753237fda84e819044"
+    },
+    {
+      "file": "MacOS.html",
+      "bytes": 824866,
+      "sha256": "f77ab22e9bf2f225e6bcad87c211669680096098ba3293cb65f2d974fd74d2fa"
+    },
+    {
+      "file": "Mercurial.html",
+      "bytes": 147476,
+      "sha256": "fbf50db93c19b507e36060ac24aa9d60f5547321088f2a961443d00129de9fb0"
+    },
+    {
+      "file": "Node.js.html",
+      "bytes": 259694,
+      "sha256": "053547daa3fac8b4906c28d70f6855f1953ed05454f6f3057f046b763f92009c"
+    },
+    {
+      "file": "OpenAI.html",
+      "bytes": 756547,
+      "sha256": "cc964488084150b94e7e0afd5cd2f8ac02d67a0b7b6e0d173472d751c4d8beb8"
+    },
+    {
+      "file": "OpenCL.html",
+      "bytes": 495585,
+      "sha256": "6b0c76f3ed10be32c35f5fdf7a51f7d745efbb6f78f28788f95c7158111995db"
+    },
+    {
+      "file": "PostgreSQL.html",
+      "bytes": 558682,
+      "sha256": "e09e6a2582e362380a483c929cba1eac22f14b65bdb5fb5e30a8e6eff33ebe6f"
+    },
+    {
+      "file": "Public-key_cryptography.html",
+      "bytes": 214228,
+      "sha256": "80e7134a4c284f0ddba2916037fd4990e09a8103d10ada09015d435106247bb8"
+    },
+    {
+      "file": "Python_programming_language.html",
+      "bytes": 616758,
+      "sha256": "69fb9b60cde923c85784f8955d61d09fb2cb070a96b67a15dce69d3425e02a13"
+    },
+    {
+      "file": "QEMU.html",
+      "bytes": 226913,
+      "sha256": "1e18ac2a098e81ae11c670458e658c0ca2e433c0144c2d694f898a1a59bd5a13"
+    },
+    {
+      "file": "RISC-V.html",
+      "bytes": 628900,
+      "sha256": "ef0a8349308f958b8d5dd12218f375a7d4a38805fc5efc09aa71095f8a6aa03c"
+    },
+    {
+      "file": "Redis.html",
+      "bytes": 191807,
+      "sha256": "97e338b9c9fa2ce06f2ac34a3e8044ebafd04582fc684b7522ba618b4537797f"
+    },
+    {
+      "file": "Retrieval-augmented_generation.html",
+      "bytes": 181275,
+      "sha256": "d365135ec1c9969aa483def8c3a9cd32ba4febca45c6133b54d6bbf8adc11825"
+    },
+    {
+      "file": "Rust_programming_language.html",
+      "bytes": 591060,
+      "sha256": "ec6e8d76f04ede4455b3a8353aa41cefc60cddb762defc51918aaeb7d519a2fb"
+    },
+    {
+      "file": "SHA-2.html",
+      "bytes": 280903,
+      "sha256": "a292fbd44f593553bada694cfcee36969c65fd2cefb97cfec4d4983ae81a7932"
+    },
+    {
+      "file": "SQLite.html",
+      "bytes": 236630,
+      "sha256": "e66d0af68a7864ef430430a8b424f53d96198f0cb917396bf2bc7b6ca68739f9"
+    },
+    {
+      "file": "Transformer_machine_learning_model.html",
+      "bytes": 714088,
+      "sha256": "292e0ee003ed43b2bb4d82339f63d41694679404e31b2fecf2986be020a6d167"
+    },
+    {
+      "file": "Transmission_Control_Protocol.html",
+      "bytes": 472022,
+      "sha256": "c6a5383edbe261cf882e30b9512c493da0bc8d68d4c605638d25fa733152de84"
+    },
+    {
+      "file": "Transport_Layer_Security.html",
+      "bytes": 873077,
+      "sha256": "b168a0dd7aa671eb2d570065a9bcb250fe48cf69f44793e01bd0c2db09c057e2"
+    },
+    {
+      "file": "TypeScript.html",
+      "bytes": 278625,
+      "sha256": "91aeebac6867db0f02ac46f3a3440dd0edf20970c06cebfc7301a3f18e0b3374"
+    },
+    {
+      "file": "V8_JavaScript_engine.html",
+      "bytes": 152654,
+      "sha256": "ae067dec13e81ad209a552d915a4523d3f549bbd12051868312c0e394ce25ad8"
+    },
+    {
+      "file": "Virtualization.html",
+      "bytes": 190767,
+      "sha256": "b41aa92701bb15c99319ae6e4a3ff2df9698828e29eab1e876a30e557296f45b"
+    },
+    {
+      "file": "Vulkan_API.html",
+      "bytes": 308683,
+      "sha256": "68dd93b6daaf9c2755b299255e1e93e72811f31ef832eb55830624101f973969"
+    },
+    {
+      "file": "WebAssembly.html",
+      "bytes": 390351,
+      "sha256": "7f093597cf63bcb79c0566eb68dd5a86852f09a205bd1b599a9665a8d0689e80"
+    },
+    {
+      "file": "WebSocket.html",
+      "bytes": 330483,
+      "sha256": "216d87f987150d76c16734be170c109ad0981e3cef69b80b27cc5529064c909d"
+    },
+    {
+      "file": "Whisper_speech_recognition_system.html",
+      "bytes": 168227,
+      "sha256": "1b2e3949da48660ab3bbbf2d7b07fd08e9764251bcca18f4fb8e2a3665071916"
+    },
+    {
+      "file": "X86-64.html",
+      "bytes": 432448,
+      "sha256": "2e9847837acc4936a8725ce765fa9653d3c86a19e0105ffd1850646b58474741"
+    }
+  ]
+}
